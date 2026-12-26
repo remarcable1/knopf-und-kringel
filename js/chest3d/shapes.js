@@ -1,45 +1,43 @@
 /* Bausteine für die Truhe in 3D. Maße in Millimetern: x nach rechts, y nach hinten, z nach oben. */
 import * as T from '../vendor/three.module.min.js';
+import { comic } from './comic.js';
 
-/** Holzmaserung, immer gleich (fester Zufall). */
-function woodTexture() {
+/** Holzmaserung: ein paar geschwungene Striche und Astlöcher, immer gleich (fester Zufall). Hell = Strich. */
+function woodGrain() {
   const c = document.createElement('canvas'),
     g = c.getContext('2d');
   let seed = 7;
   const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   c.width = 1024;
   c.height = 256;
-  g.fillStyle = '#b5753f';
+  g.fillStyle = '#000';
   g.fillRect(0, 0, 1024, 256);
-  for (let i = 0; i < 170; i++) {
+  g.lineCap = 'round';
+  for (let i = 0; i < 30; i++) {
     const y = r() * 256,
-      a = 2 + r() * 7,
-      p = r() * 6;
-    g.strokeStyle =
-      r() < 0.55 ? `rgba(84,44,16,${0.08 + r() * 0.2})` : `rgba(240,180,120,${0.05 + r() * 0.13})`;
-    g.lineWidth = 0.6 + r() * 2.4;
+      a = 3 + r() * 5,
+      p = r() * 6,
+      from = r() * 700,
+      to = from + 140 + r() * 380;
+    g.strokeStyle = `rgba(255,255,255,${0.45 + r() * 0.55})`;
+    g.lineWidth = 2.5 + r() * 2.5;
     g.beginPath();
-    for (let x = 0; x <= 1024; x += 16)
-      g.lineTo(
-        x,
-        y + Math.sin((x / 1024) * Math.PI * 2 + p) * a + Math.sin((x / 1024) * Math.PI * 6 + p) * a * 0.3,
-      );
+    for (let x = from; x <= to; x += 12) g.lineTo(x, y + Math.sin(x / 95 + p) * a);
     g.stroke();
   }
-  for (let i = 0; i < 5; i++) {
-    const x = r() * 1024,
-      y = r() * 256;
-    for (let k = 5; k > 0; k--) {
-      g.strokeStyle = `rgba(74,36,12,${0.12 + 0.05 * (5 - k)})`;
-      g.lineWidth = 2;
+  g.strokeStyle = '#fff';
+  g.lineWidth = 3;
+  for (let i = 0; i < 4; i++) {
+    const x = 60 + r() * 900,
+      y = 30 + r() * 200;
+    [5, 13].forEach(k => {
       g.beginPath();
-      g.ellipse(x, y, k * 7, k * 3, 0, 0, 7);
+      g.ellipse(x, y, k * 1.9, k * 0.8, 0, 0, 7);
       g.stroke();
-    }
+    });
   }
   const t = new T.CanvasTexture(c);
   t.wrapS = t.wrapT = T.RepeatWrapping;
-  t.colorSpace = T.SRGBColorSpace;
   t.anisotropy = 4;
   return t;
 }
@@ -48,19 +46,14 @@ let kit;
 /** Holz in drei Tönen, Innenholz und Gold. Wird einmal angelegt und von allen Truhen benutzt. */
 export function materials() {
   if (kit) return kit;
-  const map = woodTexture(),
-    wood = color => new T.MeshStandardMaterial({ map, color, roughness: 0.62, envMapIntensity: 0.4 });
+  const grain = woodGrain(),
+    wood = color => comic(color, { grain, light: color });
   return (kit = {
-    wood: [wood('#e2c4a8'), wood('#d2b093'), wood('#c5a083')],
-    inner: wood('#c49c7c'),
-    gold: new T.MeshStandardMaterial({
-      color: '#f0b429',
-      roughness: 0.32,
-      metalness: 0.75,
-      envMapIntensity: 0.95,
-    }),
-    black: new T.MeshStandardMaterial({ color: '#3a2208', roughness: 0.8 }),
-    paper: new T.MeshStandardMaterial({ color: '#f6efdf', roughness: 0.85 }),
+    wood: [wood('#c47d42'), wood('#b9713a'), wood('#ad6731')],
+    inner: wood('#9c5f33'),
+    gold: comic('#f7c331', { light: '#ffe993', mid: '#e2a820', dark: '#b98214' }),
+    black: comic('#3a2208', { light: '#3a2208', mid: '#3a2208', dark: '#3a2208' }),
+    paper: comic('#fff8e6', { light: '#fff8e6' }),
   });
 }
 
@@ -129,11 +122,6 @@ export function cut(shape, points) {
 
 /* ---------- Körper ---------- */
 
-const solid = mesh => {
-  mesh.castShadow = mesh.receiveShadow = true;
-  return mesh;
-};
-
 /** Maserung in Millimetern auftragen, damit alle Bretter gleich grob gemasert sind. */
 function grain(g, seed) {
   const p = g.attributes.position,
@@ -161,7 +149,7 @@ export function extrude(shape, z0, z1, material, bevel = 0.5, seed = 0) {
     curveSegments: 16,
   });
   g.translate(0, 0, z0 + bevel);
-  return solid(new T.Mesh(grain(g, seed), material));
+  return new T.Mesh(grain(g, seed), material);
 }
 
 /** Umriss in x und z, nach vorn von y1 bis y0 (vorn = kleineres y). */
@@ -180,7 +168,7 @@ export const SIDEWAYS = new T.Matrix4().makeBasis(
 );
 
 export function box(w, d, h, x, y, z, material) {
-  const m = solid(new T.Mesh(new T.BoxGeometry(w, d, h), material));
+  const m = new T.Mesh(new T.BoxGeometry(w, d, h), material);
   m.position.set(x, y, z);
   return m;
 }
@@ -188,13 +176,13 @@ export function box(w, d, h, x, y, z, material) {
 export function nail(x, y, z, front, size = 1) {
   const g = new T.SphereGeometry(2.3 * size, 14, 8);
   g.scale(1, 1, 0.55);
-  const m = solid(new T.Mesh(g, materials().gold));
+  const m = new T.Mesh(g, materials().gold);
   m.position.set(x, y, z);
   if (front) m.rotation.x = Math.PI / 2;
   return m;
 }
 
-export const mesh = (geometry, material) => solid(new T.Mesh(geometry, material));
+export const mesh = (geometry, material) => new T.Mesh(geometry, material);
 
 /** Alle unbewegten Teile einer Gruppe zu einem Körper je Material verschmelzen. Das zeichnet sich viel schneller. */
 export function fuse(group) {
@@ -226,7 +214,7 @@ export function fuse(group) {
       g.setAttribute(name, new T.BufferAttribute(all, size));
     }
     list.forEach(q => q.dispose());
-    out.add(solid(new T.Mesh(g, material)));
+    out.add(new T.Mesh(g, material));
   }
   return out;
 }

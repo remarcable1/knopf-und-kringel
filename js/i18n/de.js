@@ -59,6 +59,7 @@ export const de = {
   lockedTask: 'Sichere zuerst einen Schatz davor.',
   solvedOf: '{a} von {b} gesichert',
   purse: '{g} Gold, {s} Silber, {b} Bronze',
+  purseShell: '{m} Muscheln',
   coinName: ['Muschel', 'Bronze', 'Silber', 'Gold'],
   stOpen: 'wartet auf dich',
   stLocked: 'noch zu',
@@ -67,7 +68,7 @@ export const de = {
   keyGold: 'ohne Hilfe',
   keySilver: 'mit einer Hilfe',
   keyBronze: 'mit mehr Hilfe',
-  keyShell: 'nur angesehen',
+  keyShell: 'Lösung angesehen',
   lvReplay: 'Insel neu spielen',
   lvReplayQ: '{lv} neu spielen?',
   lvReplayP: 'Dann warten alle Schätze dieser Insel wieder auf dich, und deine Münzen von hier sind weg.',
@@ -235,7 +236,7 @@ export const de = {
 
   /* Riegel */
   barsH: 'Deine zehn Riegel',
-  barsP: 'Jeder hat zwei Seiten. Tippe auf einen Riegel, um ihn umzudrehen.',
+  barsP: 'Jeder hat zwei Seiten. Tippe auf einen Riegel oder dreh ihn mit dem Finger.',
   colorH: 'Welche Farbe hat dein Riegel {n}?',
   camBtn: 'Farbe vom echten Riegel aufnehmen',
   camH: 'Halte Riegel {n} in den Kreis',

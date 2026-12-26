@@ -11,7 +11,7 @@ export const BAR = { l: 130, w: 19.4, knob: 4, ring: 7.5, hole: 5.2 };
 const field = i => (i - 2) * PITCH;
 
 /** Auf sehr dunklen Riegeln muss der Ring heller werden, sonst sieht man ihn nicht. */
-const tones = color => {
+export const tones = color => {
   const dark = luminance(color) < 70;
   return {
     edge: shade(color, dark ? 0.35 : 0.32),

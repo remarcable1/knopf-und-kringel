@@ -10,7 +10,7 @@ import { colorOf } from '../ui/theme.js';
 /** Riegel zum Umdrehen. id unterscheidet Liste und Fenster. */
 export function turnBar(n, id = n) {
   const side = app.sides[id] | 0;
-  if (id === 's' && viewer3d())
+  if (viewer3d())
     return `<div class="turnbar live" data-act="turnBar" data-n="${n}" data-id="${id}" role="button" tabindex="0" aria-label="${esc(`${t('stick', { n })}, ${t('turnIt')}`)}"><div class="gl" data-keep data-gl="${esc(JSON.stringify({ kind: 'bar', bar: n, color: colorOf(n), side }))}"></div></div>`;
   return `<button class="turnbar" data-act="turnBar" data-n="${n}" data-id="${id}" aria-label="${esc(`${t('stick', { n })}, ${t('turnIt')}`)}"><span class="tb${side ? ' back' : ''}">${barPicture(n, 0)}${barPicture(n, 1)}</span></button>`;
 }

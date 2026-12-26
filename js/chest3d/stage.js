@@ -9,6 +9,7 @@
 import * as T from '../vendor/three.module.min.js';
 import { setPainters } from '../chest/painters.js';
 import { calm } from '../core/state.js';
+import { ComicRenderer, picture } from './comic.js';
 import { HINGE, buildBar, buildChest, placeBar } from './model.js';
 
 const RAD = Math.PI / 180;
@@ -21,32 +22,11 @@ const EYE = 900,
 const views = new WeakMap();
 let gl,
   scene,
-  sun,
-  holder,
+  pen,
   ground,
   quality = 1;
 
-/* ---------- Licht ---------- */
-
-/** Helle Flächen ringsum, die sich in Gold und Riegeln spiegeln. */
-function surroundings() {
-  const s = new T.Scene(),
-    light = (color, power, size, pos) => {
-      const m = new T.Mesh(
-        new T.BoxGeometry(...size),
-        new T.MeshBasicMaterial({ color: new T.Color(color).multiplyScalar(power) }),
-      );
-      m.position.set(...pos);
-      s.add(m);
-    };
-  s.background = new T.Color('#7d7468');
-  light('#ffffff', 5, [5, 0.2, 5], [0, 7, 1]);
-  light('#fff2da', 9, [0.2, 4, 4], [-7, 2, 3]);
-  light('#dff1ff', 6, [0.2, 4, 4], [7, 2, 2]);
-  light('#ffffff', 5, [6, 3, 0.2], [0, 3, 8]);
-  light('#5a4632', 1, [14, 0.2, 14], [0, -7, 0]);
-  return s;
-}
+/* ---------- Zeichner ---------- */
 
 /** Weicher Schatten unter der Truhe. */
 function softShadow() {
@@ -56,56 +36,34 @@ function softShadow() {
   g.filter = 'blur(9px)';
   g.fillStyle = 'rgba(40, 18, 4, .55)';
   g.fillRect(24, 24, 80, 80);
-  const map = new T.CanvasTexture(c);
-  map.colorSpace = T.SRGBColorSpace;
-  return new T.Mesh(
-    new T.PlaneGeometry(232, 232),
-    new T.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false }),
-  );
+  return new T.Mesh(new T.PlaneGeometry(232, 232), picture(c));
 }
 
 function start() {
-  gl = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+  gl = new T.WebGLRenderer({ alpha: true, powerPreference: 'low-power' });
   gl.setPixelRatio(1);
-  gl.shadowMap.enabled = true;
-  gl.shadowMap.type = T.PCFSoftShadowMap;
-  gl.toneMapping = T.ACESFilmicToneMapping;
-  gl.toneMappingExposure = 0.9;
+  gl.autoClear = false;
   gl.setScissorTest(true);
+  pen = new ComicRenderer(gl);
   scene = new T.Scene();
-  const pmrem = new T.PMREMGenerator(gl);
-  scene.environment = pmrem.fromScene(surroundings(), 0.04).texture;
-  pmrem.dispose();
-  sun = new T.DirectionalLight('#fff6e8', 1.6);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.5;
-  sun.shadow.radius = 4;
-  Object.assign(sun.shadow.camera, { left: -210, right: 210, top: 210, bottom: -210, near: 50, far: 1100 });
-  const fill = new T.DirectionalLight('#e6f0ff', 1.1);
-  fill.position.set(300, 120, 260);
-  holder = new T.Group();
   ground = softShadow();
-  scene.add(sun, sun.target, fill, new T.HemisphereLight('#ffffff', '#a77b4f', 0.35), holder);
+  ground.renderOrder = -1;
 }
 
-/** Zeichnet object mit camera und legt das Bild in canvas ab. */
-function paint(object, camera, canvas, w, h, light) {
+/** Bildpunkte je CSS-Pixel. Auch auf groben Bildschirmen etwas feiner, damit die Linien glatt sind. */
+const sharpness = () => clamp(window.devicePixelRatio || 1, 1.6, 2);
+
+/** Zeichnet object mit camera und legt das Bild in canvas ab. dist: Abstand der Kamera, mm: Bildpunkte je Millimeter. */
+function paint(object, camera, canvas, w, h, dist, mm) {
   const size = gl.getDrawingBufferSize(new T.Vector2());
   if (size.x < w || size.y < h) gl.setSize(Math.max(size.x, w), Math.max(size.y, h), false);
   if (canvas.width !== w || canvas.height !== h) {
     canvas.width = w;
     canvas.height = h;
   }
-  holder.clear();
-  holder.add(object);
-  sun.position.set(...light);
-  gl.setViewport(0, 0, w, h);
-  gl.setScissor(0, 0, w, h);
-  gl.setClearColor(0, 0);
-  gl.clear();
-  gl.render(scene, camera);
+  scene.clear();
+  scene.add(object);
+  pen.draw(scene, camera, w, h, { dist, width: Math.max(0.8, mm * 0.36) });
   const g = canvas.getContext('2d');
   g.clearRect(0, 0, w, h);
   g.drawImage(gl.domElement, 0, gl.domElement.height - h, w, h, 0, 0, w, h);
@@ -155,9 +113,6 @@ function tick(now) {
   slow = performance.now() - began > 34 ? slow + 1 : 0;
   if (slow > 5 && quality > 0.5) {
     quality = quality > 0.75 ? 0.75 : 0.5;
-    sun.shadow.mapSize.set(1024, 1024);
-    sun.shadow.map?.dispose();
-    sun.shadow.map = null;
     slow = 0;
   }
   if (running.size && !frame) frame = requestAnimationFrame(tick);
@@ -335,7 +290,7 @@ class FoldView extends View {
         : fold.clientWidth + roomy,
       y0 = Math.max(-roomy, ((fold.closest('.view') || fold).getBoundingClientRect().top - box.top) / zoom),
       y1 = Math.min(fold.clientHeight + roomy, (room.bottom - box.top) / zoom),
-      sharp = Math.min(2, (window.devicePixelRatio || 1) * zoom) * quality,
+      sharp = Math.min(2, sharpness() * zoom) * quality,
       near = 100,
       k = near / (EYE * mm);
     Object.assign(canvas.style, {
@@ -387,7 +342,8 @@ class FoldView extends View {
       canvas,
       Math.max(1, Math.round((x1 - x0) * sharp)),
       Math.max(1, Math.round((y1 - y0) * sharp)),
-      [-190, 120, 500],
+      EYE,
+      mm * sharp,
     );
   }
 
@@ -496,38 +452,47 @@ class DrawerView extends View {
       [w, h] = [host.clientWidth, host.clientHeight];
     if (!w) return false;
     const t = !data.pull ? 0 : calm() ? 1 : part(now, this.began + 900, 1100),
-      sharp = Math.min(2, window.devicePixelRatio || 1) * quality,
+      sharp = sharpness() * quality,
       chest = chestFor(data),
-      busy = this.turning(now);
+      busy = this.turning(now),
+      far = w > h * 1.15 ? 610 : 690;
     paint(
       pose(chest, { pull: 105 * smooth(t) }),
       photo(w, h, {
         yaw: -32 - this.yaw,
         pitch: 27 + this.tilt,
-        dist: w > h * 1.15 ? 610 : 690,
+        dist: far,
         y: -30 * smooth(t),
         z: -8 * smooth(t),
       }),
       this.canvas,
       Math.round(w * sharp),
       Math.round(h * sharp),
-      [-190, -260, 420],
+      far,
+      ((h * sharp) / far) * 2.35,
     );
     return busy || (!!data.pull && t < 1);
   }
 }
 
-/** Ein einzelner Riegel zum Drehen in der Hand. Nach dem Loslassen zeigt er wieder eine seiner zwei Seiten. */
+/** Ein einzelner Riegel. Antippen rollt ihn auf die andere Seite, Ziehen dreht ihn frei.
+    Nach dem Loslassen liegt er wieder gerade und zeigt eine seiner zwei Seiten. */
 class BarView extends View {
   constructor(host) {
     super(host);
+    this.roll = 0;
     new ResizeObserver(() => this.redraw()).observe(host);
-    freeTurn(
-      this,
+    onDrag(
       host,
-      dy => (this.tilt = clamp(this.tilt + dy * 0.6, -50, 24)),
+      6,
+      (dx, dy) => {
+        this.fall = null;
+        this.yaw = clamp(this.yaw + dx * 0.35, -38, 38);
+        this.roll += dy * 1.1;
+        this.redraw();
+      },
       () => {
-        const half = Math.round(this.yaw / 180);
+        const half = Math.round(this.roll / 180);
         this.settle(half * 180);
         if (Math.abs(half % 2) !== this.data.side)
           host.dispatchEvent(new CustomEvent('side', { bubbles: true }));
@@ -535,44 +500,44 @@ class BarView extends View {
     );
   }
   settle(goal) {
-    this.fall = { yaw: this.yaw, tilt: this.tilt, goal, at: performance.now() };
+    this.fall = { yaw: this.yaw, roll: this.roll, goal, at: performance.now() };
     this.redraw();
   }
   update(data) {
     const first = !this.data,
-      at = this.fall ? this.fall.goal : this.yaw,
-      half = Math.round(at / 180);
+      half = Math.round((this.fall ? this.fall.goal : this.roll) / 180);
     this.data = data;
-    if (first) this.yaw = data.side * 180;
-    else if (Math.abs(half % 2) !== data.side) this.settle((half - 1) * 180);
+    if (first) this.roll = data.side * 180;
+    else if (Math.abs(half % 2) !== data.side) this.settle((half + 1) * 180);
     this.redraw();
   }
   step(now) {
-    const { host, data, fall } = this,
-      [w, h] = [host.clientWidth, host.clientHeight];
+    const { canvas, data, fall } = this,
+      [w, h] = [canvas.clientWidth, canvas.clientHeight];
     if (!w) return false;
     let busy = false;
     if (fall) {
-      const t = calm() ? 1 : part(now, fall.at, 520),
+      const t = calm() ? 1 : part(now, fall.at, 620),
         e = smooth(t);
-      this.yaw = fall.yaw + (fall.goal - fall.yaw) * e;
-      this.tilt = fall.tilt * (1 - e);
+      this.roll = fall.roll + (fall.goal - fall.roll) * e;
+      this.yaw = fall.yaw * (1 - e);
       busy = t < 1;
       if (!busy) this.fall = null;
     }
-    const sharp = Math.min(2, window.devicePixelRatio || 1) * quality,
-      g = new T.Group(),
+    const sharp = sharpness() * quality,
+      turned = new T.Group(),
       bar = buildBar(data.bar, data.color);
-    bar.rotation.y = -this.yaw * RAD;
-    g.add(bar);
-    g.rotation.x = this.tilt * RAD;
+    bar.rotation.x = this.roll * RAD;
+    turned.add(bar);
+    turned.rotation.z = this.yaw * RAD;
     paint(
-      g,
-      photo(w, h, { yaw: 0, pitch: 56, dist: 560, fov: (2 * Math.atan((72 * h) / w / 560)) / RAD, z: 0 }),
-      this.canvas,
+      turned,
+      photo(w, h, { yaw: 0, pitch: 58, dist: 560, fov: (2 * Math.atan((70 * h) / w / 560)) / RAD, z: 0 }),
+      canvas,
       Math.round(w * sharp),
       Math.round(h * sharp),
-      [-160, -200, 420],
+      560,
+      (w * sharp) / 140,
     );
     return busy;
   }
@@ -596,10 +561,10 @@ function freeTurn(view, host, tilt, done) {
 /* ---------- Standbilder ---------- */
 
 const stills = new Map();
-function still(key, w, h, object, camera, light) {
+function still(key, w, h, object, camera, dist, mm) {
   if (!stills.has(key)) {
     const c = document.createElement('canvas');
-    paint(object(), camera, c, w, h, light);
+    paint(object(), camera, c, w, h, dist, mm);
     stills.set(key, c.toDataURL('image/png'));
   }
   return stills.get(key);
@@ -622,13 +587,14 @@ function barStill(rod, side, turn, color) {
     () => {
       const g = new T.Group(),
         bar = buildBar(rod, color);
-      bar.rotation.y = side ? Math.PI : 0;
+      bar.rotation.x = side ? Math.PI : 0;
       g.add(bar);
       g.rotation.z = -turn * RAD;
       return g;
     },
     cam,
-    [-160, 120, 420],
+    400,
+    5,
   );
 }
 
@@ -667,7 +633,8 @@ function chestStill(name, flat, drawer, colors) {
           bars: p.bars ? SHOWN.map(([k, r, s, f]) => ({ k, r, s, f, c: colors[r - 1] })) : [],
         }),
       photo(w, h, p.cam),
-      [-190, -260, 420],
+      p.cam.dist,
+      (h / p.cam.dist) * 2.35,
     );
   return { src, w, h };
 }

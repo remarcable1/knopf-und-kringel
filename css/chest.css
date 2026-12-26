@@ -341,11 +341,22 @@
 .live .gl {
   height: 116px;
 }
+/* In der Liste rollt man die Seite mit dem Finger hoch und runter, quer dreht den Riegel */
+.brow .live .gl {
+  height: 0;
+  padding-bottom: 19%;
+  touch-action: pan-y;
+}
 .gl.show canvas,
 .live canvas {
   inset: 0;
   width: 100%;
   height: 100%;
+}
+/* Ein schräg gedrehter Riegel ragt über seine Zeile hinaus */
+.brow .live canvas {
+  inset: -60px 0;
+  height: calc(100% + 120px);
 }
 
 /* Plätze, Riegel und Markierungen */

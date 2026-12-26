@@ -59,6 +59,7 @@ export const en = {
   lockedTask: 'Save one of the treasures before it first.',
   solvedOf: '{a} of {b} saved',
   purse: '{g} gold, {s} silver, {b} bronze',
+  purseShell: '{m} shells',
   coinName: ['Shell', 'Bronze', 'Silver', 'Gold'],
   stOpen: 'waiting for you',
   stLocked: 'still locked',
@@ -236,7 +237,7 @@ export const en = {
 
   /* Riegel */
   barsH: 'Your ten bars',
-  barsP: 'Each one has two sides. Tap a bar to turn it over.',
+  barsP: 'Each one has two sides. Tap a bar or turn it with your finger.',
   colorH: 'What colour is your bar {n}?',
   camBtn: 'Take the colour from the real bar',
   camH: 'Hold bar {n} in the circle',

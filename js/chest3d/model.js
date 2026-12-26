@@ -3,7 +3,9 @@
    Es gibt alle vier Truhen: Deckel rund oder flach, mit oder ohne Geheimfach. */
 import * as T from '../vendor/three.module.min.js';
 import { RODS } from '../config.js';
-import { ink, shade } from '../lib/color.js';
+import { tones } from '../chest/bar.js';
+import { glow, shade } from '../lib/color.js';
+import { comic, picture } from './comic.js';
 import {
   SIDEWAYS,
   box,
@@ -38,7 +40,7 @@ const OUTER = [
 export function placeBar(bar, s) {
   const turned = new T.Group(),
     out = new T.Group();
-  bar.rotation.y = s.side ? Math.PI : 0;
+  bar.rotation.x = s.side ? Math.PI : 0;
   turned.add(bar);
   turned.rotation.z = s.flip ? Math.PI : 0;
   out.add(turned);
@@ -66,7 +68,7 @@ function label(rod, side, isNumber, color) {
     g = c.getContext('2d');
   c.width = 130;
   c.height = 190;
-  g.fillStyle = g.strokeStyle = ink(color) === '#fff' ? '#fff' : '#2a1c10';
+  g.fillStyle = g.strokeStyle = tones(color).ink;
   g.lineWidth = 16;
   g.textAlign = 'center';
   if (isNumber) {
@@ -85,13 +87,7 @@ function label(rod, side, isNumber, color) {
     g.lineTo(108, 147);
     g.fill();
   }
-  const map = new T.CanvasTexture(c);
-  map.colorSpace = T.SRGBColorSpace;
-  map.anisotropy = 4;
-  const m = new T.Mesh(
-    new T.PlaneGeometry(9.7, 14.2),
-    new T.MeshStandardMaterial({ map, transparent: true, roughness: 0.5 }),
-  );
+  const m = new T.Mesh(new T.PlaneGeometry(9.7, 14.2), picture(c));
   m.position.set(isNumber ? 58.2 : -58, 0, 2.56);
   return m;
 }
@@ -103,19 +99,23 @@ const KNOB = [
   [3.3, 7],
   [0, 7],
 ];
+/* Ring außen und oben, danach die Wand im Loch */
 const RING = [
-  [4.9, 0],
-  [4.9, 5.6],
-  [5.05, 6.3],
-  [5.45, 6.95],
-  [6.05, 7.3],
-  [6.4, 7.35],
-  [6.75, 7.3],
-  [7.35, 6.95],
-  [7.75, 6.3],
-  [7.9, 5.6],
   [7.9, 0],
-].reverse();
+  [7.9, 5.6],
+  [7.75, 6.3],
+  [7.35, 6.95],
+  [6.75, 7.3],
+  [6.4, 7.35],
+  [6.05, 7.3],
+  [5.45, 6.95],
+  [5.05, 6.3],
+];
+const WELL = [
+  [5.05, 6.3],
+  [4.9, 5.6],
+  [4.9, 0],
+];
 
 const bars = new Map();
 
@@ -123,14 +123,12 @@ const bars = new Map();
 export function buildBar(rod, color) {
   const key = rod + color;
   if (!bars.has(key)) {
-    /* etwas dunkler anlegen, damit die Farbe im Licht wieder so aussieht wie gewählt */
-    const material = new T.MeshStandardMaterial({
-        color: new T.Color(color).multiplyScalar(0.62),
-        roughness: 0.5,
-        envMapIntensity: 0.3,
-        toneMapped: false,
-      }),
-      hole = new T.MeshStandardMaterial({ color: shade(color, 0.3), roughness: 0.8 }),
+    /* dieselben Farbtöne wie in der Zeichnung für Heft und Karten */
+    const t = tones(color),
+      skin = comic(color, { bar: true, light: glow(color, 0.3), dark: shade(color, 0.24) }),
+      knob = comic(t.rim, { bar: true, light: glow(color, 0.62), dark: shade(color, 0.2) }),
+      rim = comic(glow(color, 0.34), { bar: true, light: glow(color, 0.66), dark: shade(color, 0.16) }),
+      hole = comic(t.hole, { bar: true, light: t.hole, dark: t.hole }),
       body = new T.Group(),
       labels = new T.Group(),
       [l, w] = [65, 9.7],
@@ -147,21 +145,25 @@ export function buildBar(rod, color) {
     [0, 1].forEach(side => {
       const half = new T.Group(),
         signs = new T.Group();
-      half.add(extrude(polygon(outline), 0, 2.5, material, 0.7));
+      half.add(extrude(polygon(outline), 0, 2.5, skin, 0.7));
       [...RODS[rod][side]].forEach((bit, i) => {
-        const x = (i - 2) * PITCH,
-          stud = mesh(bit === '1' ? lathe(KNOB, 28) : lathe(RING, 40), material);
-        stud.rotation.x = Math.PI / 2;
-        stud.position.x = x;
-        half.add(stud);
-        if (bit === '0') {
-          const floor = mesh(new T.CircleGeometry(4.95, 28), hole);
-          floor.position.set(x, 0, 2.6);
-          half.add(floor);
-        }
+        const parts =
+          bit === '1'
+            ? [mesh(lathe(KNOB, 28), knob)]
+            : [
+                mesh(lathe(RING, 40), rim),
+                mesh(lathe(WELL, 40), hole),
+                mesh(new T.CircleGeometry(4.95, 28), hole),
+              ];
+        parts.forEach(part => {
+          const flat = part.geometry.type === 'CircleGeometry';
+          if (!flat) part.rotation.x = Math.PI / 2;
+          part.position.set((i - 2) * PITCH, 0, flat ? 2.6 : 0);
+          half.add(part);
+        });
       });
       signs.add(label(rod, side, false, color), label(rod, side, true, color));
-      half.rotation.y = signs.rotation.y = side ? Math.PI : 0;
+      half.rotation.x = signs.rotation.x = side ? Math.PI : 0;
       body.add(half);
       labels.add(signs);
     });
@@ -336,9 +338,7 @@ function cardTop() {
   dot(620, 120, '#fff8e6');
   dot(620, 94, '#8b5cf6');
   dot(620, 50, '#fff8e6');
-  const map = new T.CanvasTexture(c);
-  map.colorSpace = T.SRGBColorSpace;
-  const m = mesh(new T.PlaneGeometry(95, 67), new T.MeshStandardMaterial({ map, roughness: 0.7 }));
+  const m = mesh(new T.PlaneGeometry(95, 67), picture(c));
   m.position.set(0, 17.4, -13.9);
   return m;
 }

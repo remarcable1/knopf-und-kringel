@@ -12,11 +12,12 @@ export const gameName = () => esc(NAME[app.data.lang]);
 
 /** Gold, Silber und Bronze mit Anzahl. */
 export function purse(counts) {
-  const [, b, s, g] = counts;
-  return `<span class="purse" role="img" aria-label="${esc(t('purse', { g, s, b }))}">${[
+  const [m, b, s, g] = counts;
+  return `<span class="purse" role="img" aria-label="${esc(t('purse', { g, s, b }) + (m ? `, ${t('purseShell', { m })}` : ''))}">${[
     [3, g],
     [2, s],
     [1, b],
+    ...(m ? [[0, m]] : []),
   ]
     .map(([v, n]) => `<i>${coin(v)}${n}</i>`)
     .join('')}</span>`;
