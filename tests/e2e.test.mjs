@@ -31,6 +31,7 @@ async function open({
   height = 844,
   motion = 'reduce',
   scheme = 'light',
+  model = false,
 } = {}) {
   const context = await browser.newContext({
     viewport: { width, height },
@@ -60,7 +61,8 @@ async function open({
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => m.type() === 'error' && errors.push(m.text()));
-  await page.goto(url + hash);
+  /* Die gezeichnete Truhe ist im Test schneller, das 3D-Modell hat eigene Tests */
+  await page.goto(url + (model ? '' : '?3d=0') + hash);
   await page.waitForSelector('#app > *');
   await page.evaluate(async () => {
     const [router, state, tasks] = await Promise.all([
@@ -375,25 +377,33 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await a.close();
   });
 
-  test('Funkspiel zeigt immer nur eine Hälfte', async () => {
-    const a = await open({ data: saved() });
-    await a.tap('[data-act=duoNext]');
-    await a.tap('[data-act=duoNextStep]');
-    assert.equal(await a.page.locator('.half.lid .laid').count(), 0);
-    assert.ok(await a.page.locator('.half.box .laid').count());
-    await a.tap('[data-act=duoNextStep]');
-    assert.equal(await a.page.locator('.half').count(), 0);
-    await a.tap('[data-act=duoNextStep]');
-    assert.ok(await a.page.locator('.half.lid .laid').count());
-    assert.equal(await a.page.locator('.half.box .laid').count(), 0);
-    await a.tap('[data-act=duoNextStep]');
-    /* Zum Schluss vergleichen beide: Jetzt ist die ganze Truhe zu sehen */
-    for (const half of ['box', 'lid']) await a.page.waitForSelector(`.half.${half}`, { state: 'visible' });
-    await a.tap('[data-act=duoEnd]');
-    await closeSheet(a.page);
-    await a.page.waitForSelector('.dock [data-act=check]');
-    await a.close();
-  });
+  for (const model of [false, true])
+    test(`Funkspiel zeigt immer nur eine Hälfte, ${model ? '3D' : 'gezeichnet'}`, async () => {
+      const a = await open({ data: saved(), model });
+      if (model) await a.page.waitForSelector('html.gl-on');
+      await a.tap('[data-act=duoNext]');
+      await a.tap('[data-act=duoNextStep]');
+      assert.equal(await a.page.locator('.half.lid .laid').count(), 0);
+      assert.ok(await a.page.locator('.half.box .laid').count());
+      await a.tap('[data-act=duoNextStep]');
+      assert.equal(await a.page.locator('.half').count(), 0);
+      await a.tap('[data-act=duoNextStep]');
+      assert.ok(await a.page.locator('.half.lid .laid').count());
+      assert.equal(await a.page.locator('.half.box .laid').count(), 0);
+      assert.equal(
+        await a.page.locator('.fold > :is(.gl, .table3d)').count(),
+        2,
+        'nichts Altes bleibt stehen',
+      );
+      assert.equal(await a.page.locator('.fold .gl svg').count(), 0);
+      await a.tap('[data-act=duoNextStep]');
+      /* Zum Schluss vergleichen beide: Jetzt ist die ganze Truhe zu sehen */
+      for (const half of ['box', 'lid']) await a.page.waitForSelector(`.half.${half}`, { state: 'visible' });
+      await a.tap('[data-act=duoEnd]');
+      await closeSheet(a.page);
+      await a.page.waitForSelector('.dock [data-act=check]');
+      await a.close();
+    });
 
   test('Animationen laufen auch am PC ohne Windows-Effekte ruhig, mit und ohne Maus', async () => {
     const a = await open({ motion: 'no-preference', width: 1440, height: 900 });
@@ -415,6 +425,57 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     assert.deepEqual(await endless(), []);
     await a.close();
   });
+
+  for (const lid of ['arch', 'flat'])
+    for (const drawer of [true, false])
+      test(`3D-Truhe: drehen und danach genau treffen, ${lid}, ${drawer ? 'mit' : 'ohne'} Geheimfach`, async () => {
+        const a = await open({ data: { ...saved(), lid, drawer }, model: true }),
+          { page } = a;
+        await page.waitForSelector('html.gl-on');
+        await page.evaluate(() => {
+          Object.assign(T.taskState(T.TASKS[0]), { setup: 99, clear: 1 });
+          T.go('task', { i: 0 });
+        });
+        await page.waitForSelector('.fold .gl canvas');
+        /* Farbe des Modells an einer Stelle der Seite */
+        const colorAt = sel =>
+          page.evaluate(q => {
+            const c = document.querySelector('.fold .gl canvas'),
+              r = c.getBoundingClientRect(),
+              s = document.querySelector(q).getBoundingClientRect(),
+              px = ((s.x + s.width * 0.5 - r.x) / r.width) * c.width,
+              py = ((s.y + s.height * 0.5 - r.y) / r.height) * c.height;
+            return [...c.getContext('2d').getImageData(px, py, 1, 1).data];
+          }, sel);
+        const blue = async () => {
+          const [r, , b, alpha] = await colorAt('.half.lid .laid[data-k=V3]');
+          return alpha === 255 && b > r * 1.6;
+        };
+        assert.ok(await blue(), 'Riegel 3 ist im Modell da, wo man tippt');
+        const f = await page.locator('#chest .fold').boundingBox(),
+          [x, y] = [f.x + f.width / 2, f.y + f.height * 0.8];
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x - 50, y - 10, { steps: 5 });
+        await page.mouse.up();
+        await page.waitForTimeout(400);
+        assert.notEqual(
+          await page.evaluate(() => document.querySelector('.fold').style.getPropertyValue('--yaw')),
+          '0.00deg',
+        );
+        assert.equal(await page.locator('#sheet.on').count(), 0, 'Drehen ist kein Antippen');
+        assert.ok(await blue(), 'auch gedreht');
+        await page.click('[data-act=spin]');
+        await page.waitForFunction(
+          () => document.querySelector('.fold').style.getPropertyValue('--yaw') === '0.00deg',
+        );
+        await a.tap('.dock [data-act=check]');
+        await a.tap('[data-act=shutYes]');
+        await page.waitForFunction(
+          () => document.querySelector('.fold').style.getPropertyValue('--lid') === '-180.00deg',
+        );
+        await a.close();
+      });
 
   test('geteilter Link öffnet die Aufgabe', async () => {
     const a = await open({ data: saved(), hash: '#a57' });

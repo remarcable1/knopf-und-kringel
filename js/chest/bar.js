@@ -1,6 +1,7 @@
 import { RODS } from '../config.js';
 import { glow, luminance, shade } from '../lib/color.js';
 import { colorOf } from '../ui/theme.js';
+import { painters } from './painters.js';
 
 /* Alle Maße in Millimetern, wie in den Druckdateien: Raster 22, Riegel 130 x 19,4, Knopf 8, Ring 15 / 10,4.
    Zahl und Zeichen sitzen wie am echten Riegel 58 mm neben der Mitte. Sie sind nur etwas größer (dort 5,6 hoch), damit man sie auf dem Handy lesen kann. */
@@ -79,6 +80,13 @@ export function studs(rod, side, level) {
 
 /** Einzelner Riegel als Bild. turn: Drehung in Grad (0 = Zeichen links, 90 = Zeichen oben). */
 export function barPicture(rod, side, turn = 0) {
+  if (!painters.bar) return barDrawing(rod, side, turn);
+  const up = turn % 180 !== 0;
+  return `<img class="barpic${up ? ' up' : ''}" src="${painters.bar(rod, side, turn, colorOf(rod))}" alt="" width="${up ? 24 : 134}" height="${up ? 134 : 24}">`;
+}
+
+/** Dasselbe als Zeichnung, für Heft und Karten. */
+export function barDrawing(rod, side, turn = 0) {
   const flat = turn % 180 === 0,
     box = flat ? '-67 -12 134 24' : '-12 -67 24 134';
   return `<svg class="barpic${flat ? '' : ' up'}" viewBox="${box}" aria-hidden="true"><g transform="rotate(${turn})">${bar(rod, side)}</g></svg>`;

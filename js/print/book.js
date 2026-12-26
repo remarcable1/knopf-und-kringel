@@ -1,7 +1,7 @@
 import { captain, gull, island, octopus, waves } from '../art/figures.js';
-import { barPicture } from '../chest/bar.js';
+import { barDrawing } from '../chest/bar.js';
 import { crossSection } from '../chest/chest.js';
-import { chestPicture } from '../chest/pictures.js';
+import { chestPhoto } from '../chest/pictures.js';
 import { MW_URL } from '../config.js';
 import { app } from '../core/state.js';
 import { publicURL } from '../core/shared-link.js';
@@ -52,7 +52,7 @@ export function bookPages() {
     firstSolution = 6 + taskPages;
 
   add(
-    `${gull('g1')}${gull('g2')}<h1>${gameName()}</h1><h2>${T.book}</h2><p>${T.bookSub}</p>${chestPicture('open')}${captain('cap')}${octopus('oct')}${waves()}`,
+    `${gull('g1')}${gull('g2')}<h1>${gameName()}</h1><h2>${T.book}</h2><p>${T.bookSub}</p>${chestPhoto('open')}${captain('cap')}${octopus('oct')}${waves()}`,
     'cover',
     '',
   );
@@ -65,7 +65,7 @@ export function bookPages() {
 
   const rule = (n, art = '') => `<div class="rulep"><h2>${t(`r${n}h`)}</h2><p>${t(`r${n}p`)}</p>${art}</div>`;
   add(
-    `<h1>${t('rulesH')}</h1><div class="two">${rule(1, chestPicture('closed'))}${rule(2, fitsRow())}${rule(4, `<div class="sides">${barPicture(7, 0)}${barPicture(7, 1)}</div>`)}${rule(5)}${rule(6)}${rule(7)}</div>
+    `<h1>${t('rulesH')}</h1><div class="two">${rule(1, chestPhoto('closed'))}${rule(2, fitsRow())}${rule(4, `<div class="sides">${barDrawing(7, 0)}${barDrawing(7, 1)}</div>`)}${rule(5)}${rule(6)}${rule(7)}</div>
     <div class="safe"><b>${t('safeH')}</b><p>${t('safeP')}</p></div>`,
     'rulespage',
   );
@@ -88,7 +88,7 @@ export function bookPages() {
   );
 
   add(
-    `<h1>${t('barsH')}</h1><p class="lead">${T.colors}</p><div class="allbars">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<div>${barPicture(n, 0)}${barPicture(n, 1)}</div>`).join('')}</div>`,
+    `<h1>${t('barsH')}</h1><p class="lead">${T.colors}</p><div class="allbars">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<div>${barDrawing(n, 0)}${barDrawing(n, 1)}</div>`).join('')}</div>`,
     'barspage',
   );
 
@@ -116,7 +116,7 @@ export function bookPages() {
         .map(x => `<div ${levelStyle(x.lv)}><b>${x.n}</b>${solvedChest(x)}</div>`)
         .join(
           '',
-        )}${last && app.data.drawer !== false ? `<div class="psst">${chestPicture('drawer')}<div><h2>${t('secretH')}</h2><p>${t('secretPrint')}</p></div></div>` : ''}</div>`,
+        )}${last && app.data.drawer !== false ? `<div class="psst">${chestPhoto('drawer')}<div><h2>${t('secretH')}</h2><p>${t('secretPrint')}</p></div></div>` : ''}</div>`,
       '',
       T.solutions,
     );

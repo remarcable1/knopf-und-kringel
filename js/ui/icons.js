@@ -10,6 +10,7 @@ export const ICONS = {
     '<path d="M12 19.500V5M5.500 11.500L12 5l6.500 6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
   redo: '<path d="M5 12a7 7 0 1 0 2.300-5.200M5 4.500V9h4.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>',
 
+  spin: '<path d="M12 4v16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1.500 4"/><path d="M8 16.200c-3-.7-5-2.300-5-4.200 0-2.800 4-5 9-5s9 2.200 9 5-4 5-9 5M12 13.200 8.500 16.800 12 20.200" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>',
   home: '<path d="M4.5 11.2 12 4.5l7.5 6.7V19a1 1 0 0 1-1 1h-4v-5.5h-5V20h-4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   play: '<path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" fill="currentColor"/>',
   map: '<g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.500l5-2 6 2 5-2v13l-5 2-6-2-5 2z"/><path d="M8 13.500l1.500-2M12 10.500h1.500M15 13l3 3M18 13l-3 3"/></g>',

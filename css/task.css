@@ -6,6 +6,8 @@
   color: var(--onsea);
 }
 .thd {
+  position: relative;
+  z-index: 1;
   padding: calc(var(--safe-t) + 6px) 10px 0;
 }
 .left {
@@ -215,7 +217,7 @@
   border-radius: 14px;
   padding: 7px;
 }
-.facts .fpic svg {
+.facts .fpic .barpic {
   width: 100%;
   height: auto;
 }
@@ -223,7 +225,9 @@
   flex: 0 0 60px;
   padding: 5px 0;
 }
-.facts .fpic.V svg {
+.facts .fpic.V .barpic {
+  width: auto;
+  margin: 0 auto;
   height: 124px;
 }
 .facts ul {
@@ -405,6 +409,8 @@
     min-height: 0;
   }
   .thd {
+    position: relative;
+    z-index: 1;
     grid-column: 1 / -1;
     display: flex;
     align-items: center;

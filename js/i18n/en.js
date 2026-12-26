@@ -17,11 +17,12 @@ export const en = {
   with: 'with',
   without: 'without',
   drawerH: 'Psst! Does your chest have a secret?',
-  drawerP: 'Keep the lid closed and pull the lock at the front. Does a drawer open at the bottom?',
+  drawerP:
+    'Keep the lid closed and the golden latch open. Then pull the lock at the front. Does a drawer open at the bottom?',
   drawerYes: 'Yes, a secret drawer!',
   drawerNo: 'No, nothing there',
   secretPrint:
-    'Some chests have a secret drawer. It only opens when you have saved the treasure correctly. Pull the lock at the front!',
+    'Some chests have a secret drawer. It only opens when you have saved the treasure correctly. Leave the golden latch open and pull the lock at the front!',
   noChest: 'I don’t have a chest',
   noChestH: 'You need the chest',
   noChestP:
@@ -125,7 +126,8 @@ export const en = {
   rodHereFull: 'This is how bar {n} should lie. Lay it in your chest the same way.',
   showSolution: 'Show the whole solution',
   showSolutionP: 'You get a shell for this, not a coin.',
-  tapTurn: 'Tap the bar to turn it over.',
+  tapTurn: 'Tap the bar or turn it with your finger.',
+  spin: 'Turn the chest',
   turnIt: 'turn over',
 
   /* Zuklappen */
@@ -133,7 +135,7 @@ export const en = {
   shutP:
     'All ten bars must be inside. Close the lid without pressing hard. Does it lie flat all the way round?',
   shutP2:
-    'Close the lid all the way without pressing hard. Then pull the lock at the front. If the secret drawer opens, everything is right.',
+    'Close the lid all the way without pressing hard. Leave the golden latch open. Then pull the lock at the front. If the secret drawer opens, everything is right.',
   shutYes: 'Yes, closed!',
   shutNo: 'It’s stuck',
   jamH: 'Is the lid stuck? No problem!',
@@ -191,8 +193,13 @@ export const en = {
   peekShut: 'Close it',
   secretH: 'Psst, a secret!',
   secretP: 'Your chest has a secret drawer. It only opens when you have saved the treasure correctly.',
-  secretSteps: ['Keep the lid closed.', 'Pull the lock at the front.', 'Hide something small inside!'],
-  secretNote: 'Won’t it open? Then a bar is missing, or the chest isn’t standing level.',
+  secretSteps: [
+    'Keep the lid closed and the golden latch open.',
+    'Pull the lock at the front.',
+    'Hide something small inside!',
+  ],
+  secretNote:
+    'Won’t it open? Then the golden latch is shut, a bar is missing, or the chest isn’t standing level.',
   secretGo: 'That’s amazing!',
 
   /* Zu zweit */
@@ -253,7 +260,7 @@ export const en = {
   r7h: 'For two: Captain’s orders!',
   r7p: 'You play with one chest. One child is the captain, sees the plan and calls it out. The other is the sailor and lays without looking. Halfway through you swap. At the end you compare and solve it together.',
   r8h: 'The secret drawer',
-  r8p: 'When the lid is closed and all ten bars are in correctly, pull the lock at the front. Do your cards live in there too? Pull the drawer all the way out and lift them by the golden handle before you open the lid. You can always push the drawer back in. The chest must stand level.',
+  r8p: 'When the lid is closed and all ten bars are in correctly, pull the lock at the front. The golden latch must be open. Do your cards live in there too? Pull the drawer all the way out and lift them by the golden handle before you open the lid. You can always push the drawer back in. The chest must stand level.',
   r8hNo: 'Does the chest have a secret?',
   r8pNo: 'Who knows! Save your first treasure and you’ll find out.',
   demoShut: 'Close the lid',
@@ -265,7 +272,7 @@ export const en = {
   /* Für Erwachsene */
   safeH: 'Safety',
   safeP:
-    'Not for children under 3, because there are small parts that can come off. The chest needs a level table. Check the screws, lock and gold parts from time to time. Slide the golden latch on the lid shut for storage and open it again to play.',
+    'Not for children under 3, because there are small parts that can come off. The chest needs a level table. Check the screws, lock and gold parts from time to time. Slide the golden latch on the lid shut for storage and open it again to play. While it is shut, a secret drawer stays locked too.',
   treatH: 'Tip: hide a surprise',
   treatP:
     'Some chests have a secret drawer at the bottom, which the app only reveals after the first treasure. The printed gold coins fit in the front, the cards lie on the card lifter at the back. Sweets only if wrapped. The drawer clicks in when the chest is open.',
@@ -278,9 +285,9 @@ export const en = {
   cardsOne: 'With a pretty back',
   cardsKind: 'Kind of cards',
   cardsTwoP:
-    '72 cards on 9 sheets, one treasure on each side. The whole stack fits into the chest if the paper is no thicker than 0.3 mm.',
+    '72 cards on 9 sheets, one treasure on each side. The whole stack fits into the chest if the paper is no heavier than 200 gsm. You’ll find that on the pack. 160 to 200 gsm feels nice and sturdy.',
   cardsOneP:
-    '144 cards on 18 sheets, all with the same back. With 0.3 mm paper half of them fit into the chest, with 0.15 mm or thinner the whole stack does.',
+    '144 cards on 18 sheets, all with the same back. With 160 to 200 gsm paper half of them fit into the chest, with 100 gsm or lighter the whole stack does. The weight is on the pack, normal printer paper is 80 gsm.',
   fixH: 'Print out of place?',
   fixP: 'Front and back don’t line up? Print one test sheet, measure it and shift the print here. The direction is as you see the page in the print preview.',
   fixFront: 'Front',

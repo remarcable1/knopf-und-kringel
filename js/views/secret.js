@@ -1,12 +1,20 @@
 import { captain, octopus } from '../art/figures.js';
-import { chestPicture } from '../chest/pictures.js';
+import { chestPicture, isFlat } from '../chest/pictures.js';
+import { viewer3d } from '../chest/viewer.js';
 import { app } from '../core/state.js';
 import { t } from '../i18n/index.js';
+import { esc } from '../lib/text.js';
 import { sayButton } from '../ui/chrome.js';
 import { ic } from '../ui/icons.js';
 
 const page = (cls, pictures, moods, card) =>
   `<main class="full sea secret ${cls}"><div class="scenec"><i class="rays"></i><div class="flipc">${pictures}</div>${captain('peek l', moods[0])}${octopus('peek', moods[1])}</div><div class="wcard">${card}</div></main>`;
+
+/** Die eigene Truhe zum Drehen. pull: Das Geheimfach geht auf. */
+const model3d = pull =>
+  viewer3d()
+    ? `<div class="gl show" data-keep data-gl="${esc(JSON.stringify({ kind: 'drawer', flat: isFlat(), drawer: pull || !isFlat(), pull }))}"></div>`
+    : '';
 
 const head = key => `<div class="shead"><h1 data-say>${t(key)}</h1>${sayButton()}</div>`;
 
@@ -14,7 +22,7 @@ const head = key => `<div class="shead"><h1 data-say>${t(key)}</h1>${sayButton()
 const ask = () =>
   page(
     'ask',
-    chestPicture('closed', 'a'),
+    model3d(false) || chestPicture('closed', 'a'),
     ['think', 'think'],
     `${head('drawerH')}<p data-say>${t('drawerP')}</p>
     <button class="btn pri wide" data-act="drawer" data-v="1">${ic('check')}${t('drawerYes')}</button>
@@ -26,7 +34,7 @@ export function viewSecret() {
   if (app.data.drawer === null) return ask();
   return page(
     '',
-    chestPicture('closed', 'a') + chestPicture('drawer', 'b'),
+    model3d(true) || chestPicture('closed', 'a') + chestPicture('drawer', 'b'),
     ['worry', 'happy'],
     `${head('secretH')}<p data-say>${t('secretP')}</p>
     <ol class="mini">${t('secretSteps')

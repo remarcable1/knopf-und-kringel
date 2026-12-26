@@ -187,8 +187,32 @@ const ROOF_FLAT = '<i class="roof" style="--y:148.4;--z:-3.4;--l:147;--r:180deg;
  * Die Truhe in der App, schräg von vorn wie am Tisch. Der Deckel lässt sich wirklich zuklappen (css/chest.css).
  * half: nur diese Hälfte zeigt Plätze und Riegel. Riegel mit der Klasse in werden sichtbar eingelegt.
  */
+let laying = 0;
 export function chestHTML(o = {}) {
-  const { bars = [], state = '', half, pair, clash } = o;
+  const { bars = [], state = '', half, pair, clash, step } = o,
+    moves = bars.some(b => /\bin\b/.test(b.cls || '')),
+    /* Angaben für die 3D-Ansicht (js/chest3d/stage.js) */
+    model = {
+      kind: 'fold',
+      flat: isFlat(),
+      drawer: app.data.drawer === null ? !isFlat() : app.data.drawer,
+      shut: /\bshut\b/.test(state),
+      closing: /\bclosing\b/.test(state),
+      half,
+      step,
+      /* neu zählen, damit das Einlegen auch ein zweites Mal gezeigt wird */
+      laying: moves ? ++laying : 0,
+      bars: bars
+        .filter(b => b.kind !== 'help1')
+        .map(({ s, cls = '', delay = 0 }) => ({
+          k: s.ax + s.pos,
+          r: s.rod,
+          s: s.side,
+          f: s.flip,
+          c: colorOf(s.rod),
+          in: /\bin\b/.test(cls) ? delay : undefined,
+        })),
+    };
   const part = (name, extra) => {
     const shown = !half || half === name,
       mine = shown ? bars.filter(b => inHalf(name, b.s.ax)) : [],
@@ -209,7 +233,7 @@ export function chestHTML(o = {}) {
       still.filter(b => b.kind !== 'help1'),
     )}</div><div class="pieces">${moving.map(b => piece(name, b, o)).join('')}</div>${frame(name, 'marks', marks(name, pair, clash))}${extra}</div>`;
   };
-  return `<div class="table3d"><div class="chest ${state}${isFlat() ? ` flat${app.data.drawer ? '' : ' low'}` : ''}${half ? ` just-${half}` : ''}">${part('lid', `${isFlat() ? ROOF_FLAT : ROOF}<i class="lidfront"></i>`)}${part('box', '<i class="front"></i>')}</div></div>`;
+  return `<div class="gl" data-keep data-gl="${esc(JSON.stringify(model))}"></div><div class="table3d"><div class="chest ${state}${isFlat() ? ` flat${app.data.drawer ? '' : ' low'}` : ''}${half ? ` just-${half}` : ''}">${part('lid', `${isFlat() ? ROOF_FLAT : ROOF}<i class="lidfront"></i>`)}${part('box', '<i class="front"></i>')}</div></div>`;
 }
 
 /** An welchen Feldern treffen zwei Knöpfe oder zwei Ringe aufeinander? */

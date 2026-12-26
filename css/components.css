@@ -471,14 +471,17 @@ button.chip:active {
   transform: translateY(3px);
   box-shadow: 0 1px 0 #5d3a22;
 }
-.pics svg {
+.pics .barpic {
   width: 100%;
   height: auto;
 }
 .pics.V {
   grid-template-columns: repeat(4, 1fr);
 }
-.pics.V svg {
+.pics.V .barpic {
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
   height: min(290px, calc(var(--vh) * 0.4));
 }
 .sc .pic {

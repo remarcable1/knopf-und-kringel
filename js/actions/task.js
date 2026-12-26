@@ -8,6 +8,7 @@ import { slotName, symChar, t } from '../i18n/index.js';
 import { buzz, sfx } from '../lib/feedback.js';
 import { patch } from '../lib/dom.js';
 import { cap, esc } from '../lib/text.js';
+import { viewer3d } from '../chest/viewer.js';
 import { closeSheet, openSheet, sheetOpen } from '../ui/sheet.js';
 import { confetti, toast } from '../ui/toast.js';
 import { demoChest } from '../views/rules.js';
@@ -175,6 +176,15 @@ Object.assign(ACTIONS, {
     show();
   },
 
+  /* Gedrehte Truhe wieder gerade stellen. Steht sie schon gerade, zeigt sie kurz, dass man sie drehen kann. */
+  spin() {
+    const view = viewer3d() && viewer3d().viewOf(document.getElementById('chest'));
+    if (!view) return;
+    sfx.turn();
+    if (view.yaw || view.tilt) view.straighten();
+    else view.wave();
+  },
+
   peek() {
     sfx.turn();
     show({ opened: !app.ui.opened });
@@ -183,6 +193,10 @@ Object.assign(ACTIONS, {
   demoShut() {
     const d = app.ui.demo || {};
     app.ui.demo = { ...d, shut: !d.shut };
+    if (viewer3d()) {
+      redrawDemo();
+      return app.ui.demo.shut ? sfx.close() : sfx.turn();
+    }
     const chest = document.querySelector('#demo .chest');
     chest.classList.toggle('shut', app.ui.demo.shut);
     if (app.ui.demo.shut) sfx.close();
@@ -245,7 +259,9 @@ Object.assign(ACTIONS, {
 
   turnBar(d, el) {
     const side = (app.sides[d.id] = app.sides[d.id] ? 0 : 1);
-    el.firstElementChild.classList.toggle('back', !!side);
+    const model = el.querySelector('.gl');
+    if (model) model.dataset.gl = JSON.stringify({ ...JSON.parse(model.dataset.gl), side });
+    else el.firstElementChild.classList.toggle('back', !!side);
     sfx.tap();
     buzz(8);
     const label = document.getElementById(`sd${d.id}`);
@@ -468,3 +484,9 @@ function fieldAt(el, e) {
     i = f === undefined ? 2 : +f;
   return k[0] === 'V' ? [i, +k[1]] : [+k[1], i];
 }
+
+/* Riegel mit dem Finger umgedreht: Beschriftung mitnehmen */
+document.addEventListener('side', e => {
+  const el = e.target.closest('[data-act=turnBar]');
+  if (el) ACTIONS.turnBar({ ...el.dataset }, el);
+});

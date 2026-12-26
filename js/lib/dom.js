@@ -1,10 +1,16 @@
 /* Kleine Helfer, damit beim Neuzeichnen nichts flackert. */
 
 function sameAttributes(from, to) {
-  for (const { name } of [...from.attributes]) if (!to.hasAttribute(name)) from.removeAttribute(name);
+  /* data-live: Stil und Klassen dieses Elements setzt die 3D-Ansicht */
+  const live = from.hasAttribute('data-live');
+  for (const { name } of [...from.attributes])
+    if (!to.hasAttribute(name) && !(live && name === 'style')) from.removeAttribute(name);
   for (const { name, value } of [...to.attributes])
-    if (from.getAttribute(name) !== value) from.setAttribute(name, value);
+    if (!(live && name === 'class') && from.getAttribute(name) !== value) from.setAttribute(name, value);
 }
+
+/* Elemente der 3D-Ansicht nie aus einem anderen Element umbauen, sonst bliebe dessen Inhalt darin stehen */
+const kin = (a, b) => ['data-keep', 'data-live'].every(n => a.hasAttribute(n) === b.hasAttribute(n));
 
 function sync(from, to) {
   const old = [...from.childNodes],
@@ -15,9 +21,11 @@ function sync(from, to) {
     else if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) o.replaceWith(n);
     else if (o.nodeType !== 1) {
       if (o.data !== n.data) o.data = n.data;
-    } else {
+    } else if (!kin(o, n)) o.replaceWith(n);
+    else {
       sameAttributes(o, n);
-      sync(o, n);
+      /* data-keep: Der Inhalt gehört der 3D-Ansicht */
+      if (!n.hasAttribute('data-keep')) sync(o, n);
     }
   });
   old.slice(next.length).forEach(n => n.remove());

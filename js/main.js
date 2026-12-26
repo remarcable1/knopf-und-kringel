@@ -7,6 +7,7 @@ import './actions/print.js';
 import './actions/backup.js';
 import './actions/players.js';
 import './actions/settings.js';
+import { loadViewer } from './chest/viewer.js';
 import { render } from './core/router.js';
 import { app } from './core/state.js';
 import { startOffline, UPDATED } from './core/offline.js';
@@ -136,3 +137,6 @@ try {
 } catch (e) {}
 
 startOffline();
+
+/* Von 3D kommen auch die Bilder der Riegel, deshalb danach einmal neu zeichnen. Eine offene Karte bleibt stehen. */
+loadViewer(() => render(false));

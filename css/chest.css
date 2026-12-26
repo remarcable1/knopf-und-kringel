@@ -132,9 +132,9 @@
   background-image: url('../assets/img/lidfront-flat.webp');
   transform: translateZ(calc(-3.4 * var(--mm))) rotateX(90deg);
 }
-/* Flacher Deckel mit Geheimfach: Schloss ohne Bügel, das Bild hat oben 3 mm Luft für die Fuge */
+/* Flacher Deckel mit Geheimfach: Der Bügel für die Schließe ragt über die Kante */
 .flat:not(.low) .front {
-  --up: 4;
+  --up: 9;
   background-image: url('../assets/img/front-flat-drawer.webp'), linear-gradient(#5d3016, #5d3016);
 }
 .low .front {
@@ -251,6 +251,99 @@
   }
 }
 
+/* ---------- 3D-Ansicht (js/chest3d/stage.js) ----------
+   Das Modell liegt auf einer Leinwand. Von der gezeichneten Truhe bleiben nur Plätze, Nummern und Markierungen,
+   sie drehen sich mit: --yaw, --tilt, --lid und --lift setzt die 3D-Ansicht bei jedem Bild. */
+.gl {
+  display: none;
+}
+.gl-on .gl {
+  display: block;
+}
+.gl canvas {
+  display: block;
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+.gl-on .fold {
+  cursor: grab;
+}
+.gl-on .fold:active {
+  cursor: grabbing;
+}
+.gl-on #chest .fold {
+  touch-action: none;
+}
+.gl-on .demo {
+  touch-action: pan-y;
+}
+.gl-on .fold .chest {
+  transition: none;
+  transform: translateY(calc(var(--lift, 0) * -1 * var(--mm))) rotateX(calc(38deg + var(--tilt, 0deg)))
+    translateY(calc(68.3 * var(--mm))) rotateZ(var(--yaw, 0deg)) translateY(calc(-68.3 * var(--mm)));
+}
+.gl-on .fold .half.lid {
+  animation: none;
+  transition: none;
+  transform: rotateX(var(--lid, -84deg));
+}
+/* Die Riegel liegen ein kleines Stück tiefer als das Scharnier */
+.gl-on .fold .ch,
+.gl-on .fold .marks {
+  transform: translateZ(calc(-2.4 * var(--mm)));
+}
+.gl-on .fold .marks {
+  transform: translateZ(calc(2.4 * var(--mm)));
+}
+.gl-on .fold :is(.ch image, .bar, .reliefs, .pieces, .roof, .lidfront, .front) {
+  display: none;
+}
+
+/* Der Platz leuchtet nur am Rand, damit der Riegel seine Farbe behält */
+.gl-on .slot.hl rect {
+  fill: rgba(255, 197, 51, 0.14);
+}
+
+/* Knopf zum Drehen */
+.spin {
+  display: none;
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  justify-content: center;
+}
+.gl-on .spin {
+  display: inline-flex;
+}
+.spin svg {
+  width: 27px;
+}
+
+/* Truhe mit Geheimfach und einzelner Riegel, frei drehbar */
+.gl.show,
+.live .gl {
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+}
+.gl.show {
+  width: 100%;
+  height: 100%;
+}
+.live {
+  cursor: grab;
+}
+.live .gl {
+  height: 116px;
+}
+.gl.show canvas,
+.live canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 /* Plätze, Riegel und Markierungen */
 .ch text {
   user-select: none;
@@ -311,8 +404,8 @@
   stroke-width: 3;
   stroke-dasharray: none;
 }
-.slot:focus-visible,
-.laid:focus-visible {
+.slot:focus,
+.laid:focus {
   outline: none;
 }
 .slot:focus-visible rect,
@@ -347,6 +440,8 @@
 }
 .barpic {
   display: block;
+  width: 100%;
+  height: auto;
   overflow: visible;
 }
 
@@ -365,13 +460,13 @@
 .tb.back {
   transform: rotateX(180deg);
 }
-.tb svg {
+.tb > * {
   width: 100%;
   height: auto;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.tb svg + svg {
+.tb > * + * {
   position: absolute;
   inset: 0;
   transform: rotateX(180deg);

@@ -17,11 +17,12 @@ export const es = {
   with: 'con',
   without: 'sin',
   drawerH: '¡Chis! ¿Tu cofre tiene un secreto?',
-  drawerP: 'Deja la tapa cerrada y tira del candado de delante. ¿Se abre un cajón abajo?',
+  drawerP:
+    'Deja la tapa cerrada y el pestillo dorado abierto. Luego tira del candado de delante. ¿Se abre un cajón abajo?',
   drawerYes: '¡Sí, un cajón secreto!',
   drawerNo: 'No, no hay nada',
   secretPrint:
-    'Algunos cofres tienen un cajón secreto. Solo se abre si has guardado bien el tesoro. ¡Tira del candado de delante!',
+    'Algunos cofres tienen un cajón secreto. Solo se abre si has guardado bien el tesoro. ¡Deja abierto el pestillo dorado y tira del candado de delante!',
   noChest: 'No tengo cofre',
   noChestH: 'Necesitas el cofre',
   noChestP:
@@ -124,7 +125,8 @@ export const es = {
   rodHereFull: 'Así se pone la barra {n}. Ponla igual en tu cofre.',
   showSolution: 'Ver toda la solución',
   showSolutionP: 'Te llevas una concha, no una moneda.',
-  tapTurn: 'Toca la barra para darle la vuelta.',
+  tapTurn: 'Toca la barra o gírala con el dedo.',
+  spin: 'Girar el cofre',
   turnIt: 'dar la vuelta',
 
   /* Zuklappen */
@@ -132,7 +134,7 @@ export const es = {
   shutP:
     'Las diez barras tienen que estar dentro. Cierra la tapa sin apretar fuerte. ¿Queda bien apoyada por todos lados?',
   shutP2:
-    'Cierra la tapa del todo, sin apretar fuerte. Luego tira del candado de delante. Si se abre el cajón secreto, todo está bien.',
+    'Cierra la tapa del todo, sin apretar fuerte. El pestillo dorado se queda abierto. Luego tira del candado de delante. Si se abre el cajón secreto, todo está bien.',
   shutYes: '¡Sí, cerrada!',
   shutNo: 'Se atasca',
   jamH: '¿La tapa se atasca? ¡No pasa nada!',
@@ -190,8 +192,13 @@ export const es = {
   peekShut: 'Cerrar',
   secretH: '¡Chis, un secreto!',
   secretP: 'Tu cofre tiene un cajón secreto. Solo se abre si has guardado bien el tesoro.',
-  secretSteps: ['Deja la tapa cerrada.', 'Tira del candado de delante.', '¡Esconde dentro algo pequeño!'],
-  secretNote: '¿No se abre? Entonces falta una barra, o el cofre está torcido.',
+  secretSteps: [
+    'Deja la tapa cerrada y el pestillo dorado abierto.',
+    'Tira del candado de delante.',
+    '¡Esconde dentro algo pequeño!',
+  ],
+  secretNote:
+    '¿No se abre? Entonces el pestillo dorado está cerrado, falta una barra, o el cofre está torcido.',
   secretGo: '¡Qué pasada!',
 
   /* Zu zweit */
@@ -252,7 +259,7 @@ export const es = {
   r7h: 'A dos: ¡a la orden, capitán!',
   r7p: 'Jugáis con un solo cofre. Uno es capitán, ve el plano y lo dicta. El otro es marinero y pone sin mirar. A la mitad cambiáis. Al final comparáis y pensáis juntos.',
   r8h: 'El cajón secreto',
-  r8p: 'Con la tapa cerrada y las diez barras bien puestas, tira del candado de delante. ¿Guardas ahí también tus tarjetas? Abre el cajón hasta el tope y levántalas por el asa dorada antes de abrir la tapa. El cajón siempre se puede volver a meter. El cofre tiene que estar recto.',
+  r8p: 'Con la tapa cerrada y las diez barras bien puestas, tira del candado de delante. El pestillo dorado tiene que estar abierto. ¿Guardas ahí también tus tarjetas? Abre el cajón hasta el tope y levántalas por el asa dorada antes de abrir la tapa. El cajón siempre se puede volver a meter. El cofre tiene que estar recto.',
   r8hNo: '¿Tiene el cofre un secreto?',
   r8pNo: '¡Quién sabe! Salva tu primer tesoro y lo descubrirás.',
   demoShut: 'Cerrar la tapa',
@@ -264,7 +271,7 @@ export const es = {
   /* Für Erwachsene */
   safeH: 'Seguridad',
   safeP:
-    'No apto para menores de 3 años, porque hay piezas pequeñas que se pueden soltar. El cofre necesita una mesa plana. Conviene revisar de vez en cuando los tornillos, el candado y las piezas doradas. Para guardar el cofre, cerrar el pestillo dorado de la tapa; abrirlo otra vez para jugar.',
+    'No apto para menores de 3 años, porque hay piezas pequeñas que se pueden soltar. El cofre necesita una mesa plana. Conviene revisar de vez en cuando los tornillos, el candado y las piezas doradas. Para guardar el cofre, cerrar el pestillo dorado de la tapa; abrirlo otra vez para jugar. Mientras está cerrado, el cajón secreto también queda bloqueado.',
   treatH: 'Idea: esconder una sorpresa',
   treatP:
     'Algunos cofres tienen abajo un cajón secreto que la app solo descubre después del primer tesoro. Delante caben las monedas de oro impresas y detrás van las tarjetas, sobre el elevador de tarjetas. Dulces solo si van envueltos. Con el cofre abierto, el cajón queda encajado.',
@@ -277,9 +284,9 @@ export const es = {
   cardsOne: 'Con un dorso bonito',
   cardsKind: 'Tipo de tarjetas',
   cardsTwoP:
-    '72 tarjetas en 9 hojas, un tesoro por cada lado. Todo el mazo cabe en el cofre si el papel tiene como máximo 0,3 mm de grosor.',
+    '72 tarjetas en 9 hojas, un tesoro por cada lado. Todo el mazo cabe en el cofre si el papel pesa como máximo 200 g/m². Lo pone en el paquete. Con 160 a 200 g/m² quedan bien firmes.',
   cardsOneP:
-    '144 tarjetas en 18 hojas, todas con el mismo dorso. Con papel de 0,3 mm cabe la mitad en el cofre; hasta 0,15 mm, el mazo entero.',
+    '144 tarjetas en 18 hojas, todas con el mismo dorso. Con papel de 160 a 200 g/m² cabe la mitad en el cofre; hasta 100 g/m², el mazo entero. El peso lo pone en el paquete, el papel normal de impresora tiene 80 g/m².',
   fixH: '¿Impresión desplazada?',
   fixP: '¿No coinciden las dos caras? Imprime una hoja de prueba, mide y desplaza aquí. La dirección es la que ves en la vista previa.',
   fixFront: 'Cara',

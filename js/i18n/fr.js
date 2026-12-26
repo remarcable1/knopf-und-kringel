@@ -17,11 +17,12 @@ export const fr = {
   with: 'avec',
   without: 'sans',
   drawerH: 'Chut ! Ton coffre a-t-il un secret ?',
-  drawerP: 'Laisse le couvercle fermé et tire le cadenas devant. Un tiroir s’ouvre en bas ?',
+  drawerP:
+    'Laisse le couvercle fermé et le verrou doré ouvert. Puis tire le cadenas devant. Un tiroir s’ouvre en bas ?',
   drawerYes: 'Oui, un tiroir secret !',
   drawerNo: 'Non, il n’y a rien',
   secretPrint:
-    'Certains coffres ont un tiroir secret. Il ne s’ouvre que si tu as bien sauvé le trésor. Tire le cadenas devant !',
+    'Certains coffres ont un tiroir secret. Il ne s’ouvre que si tu as bien sauvé le trésor. Laisse le verrou doré ouvert et tire le cadenas devant !',
   noChest: 'Je n’ai pas de coffre',
   noChestH: 'Il te faut le coffre',
   noChestP:
@@ -124,14 +125,15 @@ export const fr = {
   rodHereFull: 'Voilà comment poser la barre {n}. Fais pareil dans ton coffre.',
   showSolution: 'Montrer toute la solution',
   showSolutionP: 'Tu reçois un coquillage, pas de pièce.',
-  tapTurn: 'Touche la barre pour la retourner.',
+  tapTurn: 'Touche la barre ou tourne-la avec le doigt.',
+  spin: 'Tourner le coffre',
   turnIt: 'retourner',
 
   /* Zuklappen */
   shutH: 'Le couvercle est-il bien fermé ?',
   shutP: 'Les dix barres doivent être dedans. Ferme le couvercle sans forcer. Est-il bien posé tout autour ?',
   shutP2:
-    'Ferme le couvercle en entier, sans forcer. Puis tire le cadenas devant. Si le tiroir secret s’ouvre, tout est juste.',
+    'Ferme le couvercle en entier, sans forcer. Le verrou doré reste ouvert. Puis tire le cadenas devant. Si le tiroir secret s’ouvre, tout est juste.',
   shutYes: 'Oui, fermé !',
   shutNo: 'Il coince',
   jamH: 'Le couvercle coince ? Pas grave !',
@@ -189,8 +191,13 @@ export const fr = {
   peekShut: 'Refermer',
   secretH: 'Chut, un secret !',
   secretP: 'Ton coffre a un tiroir secret. Il ne s’ouvre que si tu as bien sauvé le trésor.',
-  secretSteps: ['Laisse le couvercle fermé.', 'Tire le cadenas devant.', 'Caches-y un petit objet !'],
-  secretNote: 'Il ne s’ouvre pas ? Alors il manque une barre, ou le coffre n’est pas bien droit.',
+  secretSteps: [
+    'Laisse le couvercle fermé et le verrou doré ouvert.',
+    'Tire le cadenas devant.',
+    'Caches-y un petit objet !',
+  ],
+  secretNote:
+    'Il ne s’ouvre pas ? Alors le verrou doré est fermé, il manque une barre, ou le coffre n’est pas bien droit.',
   secretGo: 'C’est génial !',
 
   /* Zu zweit */
@@ -251,7 +258,7 @@ export const fr = {
   r7h: 'À deux : à vos ordres, capitaine !',
   r7p: 'Vous jouez avec un seul coffre. Un enfant est capitaine, voit le plan et le décrit. L’autre est matelot et pose sans regarder. Au milieu, vous échangez. À la fin, vous comparez et cherchez ensemble.',
   r8h: 'Le tiroir secret',
-  r8p: 'Quand le couvercle est fermé et que les dix barres sont bien posées, tire le cadenas devant. Tes cartes y sont rangées aussi ? Ouvre le tiroir jusqu’au bout et soulève-les par la poignée dorée avant d’ouvrir le couvercle. Tu peux toujours repousser le tiroir. Le coffre doit être bien droit.',
+  r8p: 'Quand le couvercle est fermé et que les dix barres sont bien posées, tire le cadenas devant. Le verrou doré doit être ouvert. Tes cartes y sont rangées aussi ? Ouvre le tiroir jusqu’au bout et soulève-les par la poignée dorée avant d’ouvrir le couvercle. Tu peux toujours repousser le tiroir. Le coffre doit être bien droit.',
   r8hNo: 'Le coffre a-t-il un secret ?',
   r8pNo: 'Qui sait ! Sauve ton premier trésor et tu le sauras.',
   demoShut: 'Fermer le couvercle',
@@ -263,7 +270,7 @@ export const fr = {
   /* Für Erwachsene */
   safeH: 'Sécurité',
   safeP:
-    'Ne convient pas aux enfants de moins de 3 ans, car de petites pièces peuvent se détacher. Le coffre a besoin d’une table bien plane. Vérifiez de temps en temps les vis, le cadenas et les pièces dorées. Pour ranger le coffre, fermer le verrou doré du couvercle ; le rouvrir pour jouer.',
+    'Ne convient pas aux enfants de moins de 3 ans, car de petites pièces peuvent se détacher. Le coffre a besoin d’une table bien plane. Vérifiez de temps en temps les vis, le cadenas et les pièces dorées. Pour ranger le coffre, fermer le verrou doré du couvercle ; le rouvrir pour jouer. Tant qu’il est fermé, un tiroir secret reste bloqué aussi.',
   treatH: 'Astuce : cacher une surprise',
   treatP:
     'Certains coffres ont en bas un tiroir secret, que l’appli ne révèle qu’après le premier trésor. Les pièces d’or imprimées vont devant, les cartes derrière, sur le lève-cartes. Des bonbons seulement emballés. Le tiroir s’enclenche quand le coffre est ouvert.',
@@ -277,9 +284,9 @@ export const fr = {
   cardsOne: 'Avec un joli dos',
   cardsKind: 'Type de cartes',
   cardsTwoP:
-    '72 cartes sur 9 feuilles, un trésor de chaque côté. Tout le paquet tient dans le coffre si le papier ne dépasse pas 0,3 mm d’épaisseur.',
+    '72 cartes sur 9 feuilles, un trésor de chaque côté. Tout le paquet tient dans le coffre si le papier ne dépasse pas 200 g/m². C’est écrit sur le paquet. Entre 160 et 200 g/m², les cartes sont bien solides.',
   cardsOneP:
-    '144 cartes sur 18 feuilles, toutes avec le même dos. Avec du papier de 0,3 mm, la moitié tient dans le coffre ; jusqu’à 0,15 mm, tout le paquet.',
+    '144 cartes sur 18 feuilles, toutes avec le même dos. Avec du papier de 160 à 200 g/m², la moitié tient dans le coffre ; jusqu’à 100 g/m², tout le paquet. Le poids est écrit sur l’emballage, le papier d’imprimante normal fait 80 g/m².',
   fixH: 'Impression décalée ?',
   fixP: 'Le recto et le verso ne tombent pas juste ? Imprime une feuille d’essai, mesure et décale ici. Le sens est celui de l’aperçu avant impression.',
   fixFront: 'Recto',

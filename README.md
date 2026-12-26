@@ -23,6 +23,8 @@ Die App ist eine Web-App ohne Framework und ohne Build-Schritt. Was hier liegt, 
 | `js/views/`        | was auf den Seiten und in den Fenstern steht                     |
 | `js/actions/`      | was die Knöpfe tun                                               |
 | `js/chest/`        | Zeichnung der Riegel und der Truhe                               |
+| `js/chest3d/`      | Truhe und Riegel als drehbares 3D-Modell                         |
+| `js/vendor/`       | fremde Bausteine (three.js)                                      |
 | `js/art/`          | Logo, Figuren, Inseln, Münzen                                    |
 | `js/features/`     | Teilen, Farben, Sichern                                          |
 | `js/print/`        | Heft und Karten zum Ausdrucken, wird erst bei Bedarf geladen     |
@@ -52,8 +54,14 @@ Die App ist eine Web-App ohne Framework und ohne Build-Schritt. Was hier liegt, 
 - Auf den Karten keine CSS-Verläufe verwenden, sondern Verläufe im SVG. Sonst entsteht ein weißer Strich, wenn jemand das PDF verschiebt.
 - Die Geschichte: Schätze vor den Möwen schützen. Von einer Flut ist nirgends die Rede.
 - Die Landschaften der Inseln (`js/art/scenes.js`) stehen auf den Karten und in der App, die Farben dazu in `css/land.css`.
-- Die Truhe ist eine räumliche Zeichnung mit CSS. Ob Safari sie richtig zeigt, sieht man nur im Browser selbst, die Tests laufen in Chromium.
+- Truhe und Riegel sind 3D-Modelle, die man mit dem Finger drehen kann (`js/chest3d/`, gezeichnet mit three.js aus `js/vendor/`). `model.js` baut sie aus denselben Maßen wie die Druckdateien. Darüber liegt unsichtbar die gezeichnete Truhe mit den Plätzen zum Antippen, beide rechnen mit derselben Kamera (`EYE`, `LEAN`, `OPEN`, `LIFT` in `stage.js` und die Werte in `css/chest.css`). Wer das eine ändert, ändert auch das andere.
+- Kann ein Gerät kein 3D, bleibt die gezeichnete Truhe sichtbar. Ausprobieren lässt sich das mit `?3d=0` hinter der Adresse. Heft und Karten nehmen immer die Zeichnung und die Fotos aus `assets/img/`.
+- Ob Safari alles richtig zeigt, sieht man nur im Browser selbst, die Tests laufen in Chromium.
+- Papier geben wir in g/m² an: 72 Karten passen bis 200 g/m² in die Truhe, 144 Karten bis 100 g/m².
+- Ist der goldene Verschluss zu, ist auch das Geheimfach gesperrt. Texte zum Geheimfach sagen deshalb immer, dass er offen sein muss.
 - Das Logo steht in `js/art/logo.js`. Die `icon-*.png` sind daraus erzeugt.
 - `MW_URL` in `js/config.js` ist der Link zu MakerWorld. Solange er leer ist, zeigt die App ihn nirgends.
+
+three.js steht unter der MIT-Lizenz, der Hinweis steht oben in `js/vendor/three.module.min.js`.
 
 Schriften: Fredoka und Lexend, beide unter der SIL Open Font License. Die Lizenztexte liegen in `assets/fonts/`.

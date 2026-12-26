@@ -17,11 +17,12 @@ export const de = {
   with: 'mit',
   without: 'ohne',
   drawerH: 'Pssst! Hat deine Truhe ein Geheimnis?',
-  drawerP: 'Lass den Deckel zu und zieh vorne am Schloss. Geht unten ein Fach auf?',
+  drawerP:
+    'Lass den Deckel zu und den goldenen Verschluss offen. Zieh dann vorne am Schloss. Geht unten ein Fach auf?',
   drawerYes: 'Ja, ein Geheimfach!',
   drawerNo: 'Nein, da ist nichts',
   secretPrint:
-    'Manche Truhen haben ein Geheimfach. Es geht nur auf, wenn du den Schatz richtig gesichert hast. Zieh vorne am Schloss!',
+    'Manche Truhen haben ein Geheimfach. Es geht nur auf, wenn du den Schatz richtig gesichert hast. Lass den goldenen Verschluss offen und zieh vorne am Schloss!',
   noChest: 'Ich habe keine Truhe',
   noChestH: 'Ohne Truhe geht es nicht',
   noChestP:
@@ -124,7 +125,8 @@ export const de = {
   rodHereFull: 'So liegt Riegel {n} richtig. Leg ihn genauso in deine Truhe.',
   showSolution: 'Ganze Lösung zeigen',
   showSolutionP: 'Dafür gibt es eine Muschel, keine Münze.',
-  tapTurn: 'Tippe auf den Riegel, um ihn umzudrehen.',
+  tapTurn: 'Tippe auf den Riegel oder dreh ihn mit dem Finger.',
+  spin: 'Truhe drehen',
   turnIt: 'umdrehen',
 
   /* Zuklappen */
@@ -132,7 +134,7 @@ export const de = {
   shutP:
     'Alle zehn Riegel müssen drin sein. Klapp den Deckel zu, ohne fest zu drücken. Liegt er ringsum auf?',
   shutP2:
-    'Klapp den Deckel ganz zu, ohne fest zu drücken. Dann zieh vorne am Schloss. Geht das Geheimfach auf, stimmt alles.',
+    'Klapp den Deckel ganz zu, ohne fest zu drücken. Der goldene Verschluss bleibt offen. Dann zieh vorne am Schloss. Geht das Geheimfach auf, stimmt alles.',
   shutYes: 'Ja, zu!',
   shutNo: 'Er klemmt',
   jamH: 'Der Deckel klemmt? Kein Problem!',
@@ -190,8 +192,13 @@ export const de = {
   peekShut: 'Zuklappen',
   secretH: 'Pssst, ein Geheimnis!',
   secretP: 'Deine Truhe hat ein Geheimfach. Es geht nur auf, wenn du den Schatz richtig gesichert hast.',
-  secretSteps: ['Lass den Deckel zu.', 'Zieh vorne am Schloss.', 'Versteck etwas Kleines darin!'],
-  secretNote: 'Geht es nicht auf? Dann fehlt ein Riegel, oder die Truhe steht schief.',
+  secretSteps: [
+    'Lass den Deckel zu und den goldenen Verschluss offen.',
+    'Zieh vorne am Schloss.',
+    'Versteck etwas Kleines darin!',
+  ],
+  secretNote:
+    'Geht es nicht auf? Dann ist der goldene Verschluss zu, ein Riegel fehlt, oder die Truhe steht schief.',
   secretGo: 'Das ist ja toll!',
 
   /* Zu zweit */
@@ -252,7 +259,7 @@ export const de = {
   r7h: 'Zu zweit: Käpt’n, sag an!',
   r7p: 'Ihr spielt mit einer Truhe. Ein Kind ist Käpt’n, sieht den Plan und sagt ihn an. Das andere ist Matrose und legt, ohne zu gucken. In der Mitte tauscht ihr. Am Ende vergleicht ihr und knobelt zusammen.',
   r8h: 'Das Geheimfach',
-  r8p: 'Ist der Deckel zu und sind alle zehn Riegel richtig drin, zieh vorne am Schloss. Wohnen dort auch deine Karten? Zieh das Fach ganz auf und heb sie am goldenen Griff heraus, bevor du den Deckel aufklappst. Zuschieben kannst du das Fach immer. Die Truhe muss dabei gerade stehen.',
+  r8p: 'Ist der Deckel zu und sind alle zehn Riegel richtig drin, zieh vorne am Schloss. Der goldene Verschluss muss dabei offen sein. Wohnen dort auch deine Karten? Zieh das Fach ganz auf und heb sie am goldenen Griff heraus, bevor du den Deckel aufklappst. Zuschieben kannst du das Fach immer. Die Truhe muss dabei gerade stehen.',
   r8hNo: 'Hat die Truhe ein Geheimnis?',
   r8pNo: 'Wer weiß! Sichere deinen ersten Schatz, dann erfährst du es.',
   demoShut: 'Deckel zuklappen',
@@ -264,7 +271,7 @@ export const de = {
   /* Für Erwachsene */
   safeH: 'Sicherheit',
   safeP:
-    'Nicht für Kinder unter 3 Jahren, denn es gibt lösbare Kleinteile. Die Truhe braucht einen ebenen Tisch. Schrauben, Schloss und Goldteile ab und zu nachsehen. Zum Verstauen den goldenen Verschluss am Deckel zuschieben, zum Spielen wieder auf.',
+    'Nicht für Kinder unter 3 Jahren, denn es gibt lösbare Kleinteile. Die Truhe braucht einen ebenen Tisch. Schrauben, Schloss und Goldteile ab und zu nachsehen. Zum Verstauen den goldenen Verschluss am Deckel zuschieben, zum Spielen wieder auf. Ist er zu, bleibt auch ein Geheimfach zu.',
   treatH: 'Tipp: Überraschung verstecken',
   treatP:
     'Manche Truhen haben unten ein Geheimfach, das die App erst nach dem ersten Schatz verrät. Vorn passen die gedruckten Goldmünzen hinein, hinten liegen die Karten auf dem Kartenheber. Süßes nur verpackt hineinlegen. Bei offener Truhe rastet das Fach ein.',
@@ -277,9 +284,9 @@ export const de = {
   cardsOne: 'Mit schöner Rückseite',
   cardsKind: 'Art der Karten',
   cardsTwoP:
-    '72 Karten auf 9 Blatt, vorne und hinten ein Schatz. Der ganze Stapel passt in die Truhe, wenn das Papier höchstens 0,3 mm dick ist.',
+    '72 Karten auf 9 Blatt, vorne und hinten ein Schatz. Der ganze Stapel passt in die Truhe, wenn das Papier höchstens 200 g/m² schwer ist. Das steht auf der Packung. Schön fest sind 160 bis 200 g/m².',
   cardsOneP:
-    '144 Karten auf 18 Blatt, hinten sehen alle gleich aus. Bei 0,3 mm dickem Papier passt die Hälfte in die Truhe, bei höchstens 0,15 mm der ganze Stapel.',
+    '144 Karten auf 18 Blatt, hinten sehen alle gleich aus. Bei Papier mit 160 bis 200 g/m² passt die Hälfte in die Truhe, bei höchstens 100 g/m² der ganze Stapel. Das Gewicht steht auf der Packung, normales Druckerpapier hat 80 g/m².',
   fixH: 'Druck verrutscht?',
   fixP: 'Vorder- und Rückseite passen nicht aufeinander? Druck ein Blatt zur Probe, miss nach und verschiebe hier. Die Richtung gilt so, wie du die Seite in der Druckvorschau siehst.',
   fixFront: 'Vorderseite',

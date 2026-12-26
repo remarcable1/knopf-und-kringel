@@ -1,8 +1,8 @@
 import { boat, captain, compass, octopus, waves } from '../art/figures.js';
 import { cardBack } from '../art/cardback.js';
 import { cardScene } from '../art/scenes.js';
-import { barPicture } from '../chest/bar.js';
-import { chestPicture } from '../chest/pictures.js';
+import { barDrawing } from '../chest/bar.js';
+import { chestPhoto } from '../chest/pictures.js';
 import { CARD_PRINT } from '../config.js';
 import { app } from '../core/state.js';
 import { LEVEL_TASKS, TASKS } from '../core/tasks.js';
@@ -64,8 +64,8 @@ export function cardPages({ single = false, fix = CARD_PRINT } = {}) {
     boat('host', 'worry', 'worry'),
     octopus('host', 'worry'),
     app.data.drawer === false
-      ? chestPicture('closed', 'host')
-      : box(t('secretH'), `<p>${t('secretPrint')}</p>`) + chestPicture('drawer', 'host'),
+      ? chestPhoto('closed', 'host')
+      : box(t('secretH'), `<p>${t('secretPrint')}</p>`) + chestPhoto('drawer', 'host'),
   ];
 
   const sides = [
@@ -75,7 +75,7 @@ export function cardPages({ single = false, fix = CARD_PRINT } = {}) {
     textCard(T.readH, numbered(T.read), 'dense'),
     textCard(
       t('r4h'),
-      `<p>${t('r4p')}</p><div class="sides">${barPicture(7, 0)}${barPicture(7, 1)}</div><p>${T.colors}</p>`,
+      `<p>${t('r4p')}</p><div class="sides">${barDrawing(7, 0)}${barDrawing(7, 1)}</div><p>${T.colors}</p>`,
     ),
     textCard(t('r7h'), `<p>${t('r7p')}</p>${duoScene(0)}`),
     ...LEVEL_TASKS.flatMap((l, lv) => [isleCard(lv, titles[lv]), ...l.map(taskCard)]),

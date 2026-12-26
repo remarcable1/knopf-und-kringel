@@ -84,10 +84,15 @@ export function taskChest(x) {
         }),
       );
   }
-  return `<div class="fold">${chestHTML(o)}</div>`;
+  o.step = `${phase}${st.setup | 0}${st.duo | 0}${!!ui.entry}${!!ui.clash}`;
+  return `<div class="fold" data-live>${chestHTML(o)}</div>`;
 }
 
-/** Unter der Truhe: Einlegen noch einmal zeigen, Partner erklären, Regel nachschauen. */
+/** Unter der Truhe steht immer der Knopf zum Drehen, dazu passend zum Schritt noch einer. */
+const underRow = x =>
+  `${underChest(x)}${cover(x) ? '' : `<button class="pill spin" data-act="spin" aria-label="${esc(t('spin'))}">${ic('spin')}</button>`}`;
+
+/** Einlegen noch einmal zeigen, Partner erklären, Regel nachschauen. */
 function underChest(x) {
   const phase = taskPhase(x),
     { ui } = app;
@@ -277,7 +282,7 @@ export function viewTask() {
       <span id="left">${coinLeft(x)}</span>
       <button class="ib" data-act="more" aria-label="${esc(t('more'))}">${ic('more')}</button></header>
     <div class="steps" id="steps">${stepsHTML(stepIndex(x))}</div></div>
-    <div class="bbox">${landscape(x.lv)}<div id="chest">${stage(x)}</div><div class="under" id="under">${underChest(x)}</div></div>
+    <div class="bbox">${landscape(x.lv)}<div id="chest">${stage(x)}</div><div class="under" id="under">${underRow(x)}</div></div>
     <div class="side"><div class="guide" id="guide" aria-hidden="true">${guide(x)}</div><section class="dock" id="dock">${taskDock(x)}</section></div></main>`;
 }
 
@@ -294,7 +299,7 @@ export function redrawTask() {
   patch(el('chest'), stage(x));
   /* Aus einem Platz kann ein anderer geworden sein, dann darf er nicht markiert bleiben */
   if (focus && focus.dataset.k !== place) focus.blur();
-  patch(el('under'), underChest(x));
+  patch(el('under'), underRow(x));
   const dock = document.createElement('div');
   dock.innerHTML = taskDock(x);
   if (el('dock').innerHTML !== dock.innerHTML) {

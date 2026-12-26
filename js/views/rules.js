@@ -28,7 +28,7 @@ export const fits = () =>
 /** Truhe zum Anfassen: Feld antippen zeigt den Partner, der Knopf klappt den Deckel zu. */
 export function demoChest() {
   const { pair = [1, 3], shut } = app.ui.demo || {};
-  return `<div class="fold demo" id="demo">${chestHTML({
+  return `<div class="fold demo" id="demo" data-live>${chestHTML({
     bars: TASKS[0].sol.map(s => ({ s })),
     pair: shut ? null : pair,
     tap: true,
