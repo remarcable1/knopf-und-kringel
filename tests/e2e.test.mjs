@@ -477,6 +477,64 @@ describe('Durchspielen', { concurrency: 4 }, () => {
         await a.close();
       });
 
+  test('3D-Truhe: Riegel sitzen auch nach schnellem Tippen richtig', async () => {
+    const a = await open({
+      data: { ...saved(), lid: 'flat', drawer: false, motion: true },
+      motion: 'no-preference',
+      model: true,
+    });
+    const { page } = a;
+    await page.waitForSelector('html.gl-on');
+    /* Welche Riegel sind mehr als einen Hauch von ihrem Platz entfernt? */
+    const lost = () =>
+      page.evaluate(async () => {
+        const [{ viewOf }, { placeBar }, { Group }] = await Promise.all([
+          import('./js/chest3d/stage.js'),
+          import('./js/chest3d/model.js'),
+          import('./js/vendor/three.module.min.js'),
+        ]);
+        return [...viewOf(document.querySelector('#chest .fold')).bars.values()]
+          .filter(({ b, object }) => {
+            const home = placeBar(new Group(), { ax: b.k[0], pos: +b.k[1], side: b.s, flip: b.f });
+            return !object.visible || object.position.distanceTo(home.position) > 0.01;
+          })
+          .map(({ b }) => b.k);
+      });
+    const act = async q => {
+      await page.waitForSelector(q, { state: 'attached', timeout: 4000 });
+      await page.evaluate(s => document.querySelector(s).click(), q);
+    };
+    for (const i of [0, 5]) {
+      await page.evaluate(n => T.go('task', { i: n }), i);
+      await act('[data-act=cleared]');
+      const steps = await page.evaluate(n => T.TASKS[n].clues.length, i);
+      for (let s = 0; s < steps; s++) {
+        await page.waitForTimeout(260);
+        await act('[data-act=placed]');
+      }
+      await page.waitForTimeout(1500);
+      assert.deepEqual(await lost(), [], 'nach dem Aufbauen');
+      await closeSheet(page);
+      /* noch einmal von vorn, alle auf einmal zeigen und sofort zuklappen */
+      await page.evaluate(n => {
+        T.taskState(T.TASKS[n]).setup = 0;
+        T.go('task', { i: n });
+      }, i);
+      await page.waitForTimeout(300);
+      await act('[data-act=showAll]');
+      await page.waitForTimeout(500);
+      await closeSheet(page);
+      await act('.dock [data-act=check]');
+      await page.waitForTimeout(100);
+      await act('[data-act=shutYes]');
+      await page.waitForTimeout(250);
+      assert.deepEqual(await lost(), [], 'beim Zuklappen sitzen alle sofort');
+      await page.waitForTimeout(2000);
+      assert.deepEqual(await lost(), [], 'Truhe zu');
+    }
+    await a.close();
+  });
+
   test('geteilter Link öffnet die Aufgabe', async () => {
     const a = await open({ data: saved(), hash: '#a57' });
     assert.match(await a.page.innerText('.tbar h1'), /57/);

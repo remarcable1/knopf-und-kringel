@@ -316,6 +316,10 @@
 .gl-on .spin {
   display: inline-flex;
 }
+/* Beim Jubeln läge er halb hinter der Münze. Drehen geht trotzdem. */
+.gl-on #app:has(.win) .spin {
+  display: none;
+}
 .spin svg {
   width: 27px;
 }

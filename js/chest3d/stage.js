@@ -241,11 +241,15 @@ class FoldView extends View {
     data.bars.forEach(b => {
       const key = barKey(b),
         old = this.bars.get(key),
-        moving = b.in !== undefined && !calm();
+        moving = b.in !== undefined && !calm(),
+        object = old ? old.object : barAt(b);
       next.set(key, {
         b,
-        object: old ? old.object : barAt(b),
-        from: moving ? now + b.in + 120 : old ? old.from : 0,
+        object,
+        /* Der feste Platz. Nicht aus einem Riegel ablesen, der gerade noch gleitet. */
+        base: old ? old.base : object.position.clone(),
+        /* Klappt der Deckel zu, sitzt jeder Riegel sofort */
+        from: shut ? 0 : moving ? now + b.in + 120 : old ? old.from : 0,
       });
     });
     this.bars = next;
@@ -290,7 +294,6 @@ class FoldView extends View {
         { position: p } = o.object,
         inner = o.object.children[0];
       o.object.visible = !o.from || now >= o.from;
-      if (o.base === undefined) o.base = p.clone();
       if (h) {
         const down = clamp((t - 0.22) / 0.62, 0, 1) ** 2,
           rest = 1 - down;
