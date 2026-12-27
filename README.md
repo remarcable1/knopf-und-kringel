@@ -2,6 +2,8 @@
 
 # Knopf & Kringel
 
+**Truhe zu, bevor die Möwen kommen!** App öffnen: https://remarcable1.github.io/knopf-und-kringel/
+
 Die Begleit-App zur Schatztruhe aus dem 3D-Drucker. Gespielt wird mit den echten Riegeln auf dem Tisch. Die App erzählt die Geschichte, zeigt den Aufbau Schritt für Schritt, gibt Tipps und sammelt Münzen.
 
 Die App ist eine Web-App ohne Framework und ohne Build-Schritt. Was hier liegt, läuft genau so im Browser. Nach dem ersten Öffnen funktioniert sie ohne Internet.
