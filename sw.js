@@ -1,6 +1,6 @@
 /* Service Worker: speichert die komplette App auf dem Gerät, damit sie ohne Internet läuft.
    VERSION und FILES schreibt "npm run release" (tools/release.mjs). Nicht von Hand ändern. */
-const VERSION = '1.9.1';
+const VERSION = '1.10';
 const FILES = [
   './',
   './assets/fonts/fredoka-latin-wght-normal.woff2',
@@ -73,6 +73,7 @@ const FILES = [
   './js/core/win.js',
   './js/features/backup.js',
   './js/features/colors.js',
+  './js/features/install.js',
   './js/features/share.js',
   './js/i18n/de.js',
   './js/i18n/en.js',
@@ -90,6 +91,7 @@ const FILES = [
   './js/print/output.js',
   './js/print/parts.js',
   './js/print/qr.js',
+  './js/print/testsheet.js',
   './js/print/texts.js',
   './js/ui/chrome.js',
   './js/ui/crew.js',

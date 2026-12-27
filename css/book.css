@@ -17,6 +17,9 @@
   padding: 14mm 14mm 17mm;
   background: #fff;
 }
+#print .page:last-child {
+  break-after: auto;
+}
 #print.a5 .page {
   zoom: 0.70711;
 }
@@ -884,4 +887,101 @@
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/* ---------- Testblatt für den beidseitigen Druck, siehe js/print/testsheet.js ---------- */
+#print .test .plan {
+  position: absolute;
+  inset: 0;
+  width: 210mm;
+  height: 297mm;
+}
+#print .test .frame {
+  fill: none;
+  stroke: #d62f1f;
+  stroke-width: 0.7;
+}
+#print .test.rear .frame {
+  stroke: #1f5fd6;
+}
+#print .test .plan text {
+  font: 600 2.3px/1 var(--display);
+  fill: #14283a;
+}
+#print .test .plan .name {
+  font-size: 6px;
+}
+#print .test .ruler path {
+  stroke: #14283a;
+  stroke-width: 0.45;
+}
+#print .test .ruler path.neg {
+  stroke: #0c6f8a;
+  stroke-width: 0.2;
+}
+#print .test .ruler path.pos {
+  stroke: #b8480a;
+  stroke-width: 0.2;
+}
+#print .test .ruler text.neg {
+  fill: #0c6f8a;
+}
+#print .test .ruler text.pos {
+  fill: #b8480a;
+}
+#print .test .ruler text.dir {
+  font-size: 5px;
+}
+#print .test .intro,
+#print .test .outro {
+  position: absolute;
+  left: 16mm;
+  right: 16mm;
+  font-size: 10.2pt;
+  line-height: 1.32;
+}
+#print .test .intro {
+  top: 11mm;
+}
+#print .test .outro {
+  top: 192mm;
+}
+#print .test .boat {
+  position: absolute;
+  width: 46mm;
+  right: 18mm;
+  bottom: 18mm;
+}
+#print .test ol {
+  gap: 1.6mm;
+  margin-top: 3mm;
+}
+#print .test li i {
+  width: 6mm;
+  height: 6mm;
+  font-size: 9pt;
+}
+#print .test li b {
+  font-size: 11.5pt;
+}
+#print .test .outro b {
+  font: 600 13pt/1.2 var(--display);
+}
+#print .blanks {
+  display: flex;
+  gap: 14mm;
+  margin: 9mm 0 12mm;
+}
+#print .blanks i {
+  display: inline-block;
+  width: 18mm;
+  border-bottom: 0.3mm solid #14283a;
+}
+#print .test .cm i {
+  display: block;
+  width: 100mm;
+  height: 3mm;
+  margin-bottom: 1.5mm;
+  border: solid #14283a;
+  border-width: 0 0.3mm 0.3mm;
 }

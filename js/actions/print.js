@@ -83,7 +83,7 @@ Object.assign(ACTIONS, {
         [f === 'c', 'pfmt', 'c', t('fmtCards')],
         [f === 'a5', 'pfmt', 'a5', t('fmtBook', { f: 'A5' })],
         [f === 'a4', 'pfmt', 'a4', t('fmtBook', { f: 'A4' })],
-      ])}<h2 class="ph2">${t(f === 'c' ? 'cardsH' : 'bookH', { f: f.toUpperCase() })}</h2><p>${t(f === 'c' ? 'cardsP' : 'bookP', { f: f.toUpperCase() })}</p>${f === 'c' ? kinds : ''}<div class="stack">${btn(f)}</div>${f === 'c' ? fixPanel(open) : ''}`,
+      ])}<h2 class="ph2">${t(f === 'c' ? 'cardsH' : 'bookH', { f: f.toUpperCase() })}</h2><p>${t(f === 'c' ? 'cardsP' : 'bookP', { f: f.toUpperCase() })}</p>${f === 'c' ? kinds : ''}<div class="stack">${btn(f)}${f === 'c' ? `<button class="btn ton wide" data-act="print" data-std="1" data-k="t">${t('testBtn')}</button>` : ''}</div>${f === 'c' ? fixPanel(open) : ''}`,
     );
   },
 
@@ -118,20 +118,22 @@ Object.assign(ACTIONS, {
 
   async print(d) {
     const std = d.std === '1',
+      test = d.k === 't',
       cards = d.k === 'c',
-      fmt = cards ? '' : d.k === 'a5' ? 'A5' : 'A4';
+      fmt = cards || test ? '' : d.k === 'a5' ? 'A5' : 'A4';
     closeSheet(true);
     try {
       const { preparePrint, printTitle } = await import('../print/output.js');
-      const n = preparePrint(cards ? (app.ui.pone ? 'single' : 'cards') : fmt, std).querySelectorAll(
-        '.page',
-      ).length;
+      const n = preparePrint(
+        test ? 'test' : cards ? (app.ui.pone ? 'single' : 'cards') : fmt,
+        std,
+      ).querySelectorAll('.page').length;
       app.ui.title = document.title;
-      document.title = NAME[app.data.lang] + ' – ' + printTitle(cards);
+      document.title = NAME[app.data.lang] + ' – ' + printTitle(d.k);
       const ov = document.createElement('div');
       ov.id = 'pov';
-      ov.innerHTML = `<div class="povc">${logo('povl')}<h1>${t(cards ? 'cardsReady' : 'printReady')}</h1><p>${t(
-        cards ? 'cardsReadyP' : 'printReadyP',
+      ov.innerHTML = `<div class="povc">${logo('povl')}<h1>${t(test ? 'testReady' : cards ? 'cardsReady' : 'printReady')}</h1><p>${t(
+        test ? 'testReadyP' : cards ? 'cardsReadyP' : 'printReadyP',
         {
           n,
           s: n / 2,

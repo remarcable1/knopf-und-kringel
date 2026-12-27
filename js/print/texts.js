@@ -1,6 +1,32 @@
 /* Texte, die nur im Heft und auf den Karten stehen. Alles andere kommt aus js/i18n. */
 export const PRINT_TEXTS = {
   de: {
+    test: {
+      title: 'Testblatt',
+      steps: [
+        [
+          'Gegen das Licht halten',
+          'Liegen das rote und das blaue Viereck genau übereinander? Dann passt alles und du bist fertig.',
+        ],
+        [
+          'Falten',
+          'Sonst falte das Blatt genau in der Mitte: einmal längs, einmal quer. Dann klapp es wieder auf.',
+        ],
+        [
+          'Ablesen',
+          'Jeder Knick kreuzt ein Lineal. Dort steht, wie viele Millimeter und in welche Richtung. Lies vorne und hinten ab.',
+        ],
+        [
+          'Einstellen',
+          'Tippe diese Werte in der App bei „{fix}“ ein. Druck das Testblatt zur Kontrolle noch einmal.',
+        ],
+      ],
+      note: 'Das habe ich abgelesen:',
+      size: 'Dieser Strich ist genau 10 cm lang. Sonst stell beim Drucken 100 % ein.',
+      backH: 'Die Rückseite',
+      backP:
+        'Blättere das Blatt um wie eine Buchseite. Steht diese Seite auf dem Kopf? Dann wähle in der App bei „{edge}“ die andere Kante und druck noch einmal.',
+    },
     book: 'Das Heft',
     bookSub: 'Geschichte, Anleitung, 105 Schätze und alle Lösungen',
     cards: 'Die Schatzkarten',
@@ -34,6 +60,29 @@ export const PRINT_TEXTS = {
     files: '3D-Druckdateien',
   },
   en: {
+    test: {
+      title: 'Test sheet',
+      steps: [
+        [
+          'Hold it up to the light',
+          'Are the red and the blue square exactly on top of each other? Then everything fits and you are done.',
+        ],
+        [
+          'Fold it',
+          'If not, fold the sheet exactly in the middle: once lengthwise, once across. Then open it again.',
+        ],
+        [
+          'Read it',
+          'Each crease crosses a ruler. It shows how many millimetres and in which direction. Read the front and the back.',
+        ],
+        ['Set it', 'Enter these values in the app under “{fix}”. Print the test sheet again to check.'],
+      ],
+      note: 'This is what I read:',
+      size: 'This line is exactly 10 cm long. If not, set the print size to 100 %.',
+      backH: 'The back',
+      backP:
+        'Turn the sheet over like the page of a book. Is this side upside down? Then choose the other edge in the app under “{edge}” and print again.',
+    },
     book: 'The booklet',
     bookSub: 'Story, instructions, 105 treasures and all the solutions',
     cards: 'The treasure cards',
@@ -67,6 +116,32 @@ export const PRINT_TEXTS = {
     files: '3D print files',
   },
   fr: {
+    test: {
+      title: 'Feuille d’essai',
+      steps: [
+        [
+          'Regarde à la lumière',
+          'Le carré rouge et le carré bleu sont-ils exactement l’un sur l’autre ? Alors tout est bon, c’est fini.',
+        ],
+        [
+          'Plie',
+          'Sinon, plie la feuille exactement au milieu : une fois en long, une fois en large. Puis rouvre-la.',
+        ],
+        [
+          'Lis',
+          'Chaque pli croise une règle. Tu y lis le nombre de millimètres et la direction. Lis le recto et le verso.',
+        ],
+        [
+          'Règle',
+          'Entre ces valeurs dans l’application, sous « {fix} ». Imprime encore une fois la feuille d’essai pour vérifier.',
+        ],
+      ],
+      note: 'Voici ce que j’ai lu :',
+      size: 'Ce trait mesure exactement 10 cm. Sinon, règle l’impression sur 100 %.',
+      backH: 'Le verso',
+      backP:
+        'Tourne la feuille comme la page d’un livre. Ce côté est-il à l’envers ? Alors choisis l’autre bord dans l’application, sous « {edge} », et imprime encore une fois.',
+    },
     book: 'Le livret',
     bookSub: 'L’histoire, les règles, 105 trésors et toutes les solutions',
     cards: 'Les cartes au trésor',
@@ -100,6 +175,32 @@ export const PRINT_TEXTS = {
     files: 'Fichiers 3D',
   },
   es: {
+    test: {
+      title: 'Hoja de prueba',
+      steps: [
+        [
+          'Mírala a contraluz',
+          '¿El cuadrado rojo y el azul están justo uno encima del otro? Entonces todo encaja y has terminado.',
+        ],
+        [
+          'Dobla',
+          'Si no, dobla la hoja justo por la mitad: una vez a lo largo y otra a lo ancho. Después ábrela.',
+        ],
+        [
+          'Lee',
+          'Cada pliegue cruza una regla. Ahí ves cuántos milímetros y en qué dirección. Lee la cara y el dorso.',
+        ],
+        [
+          'Ajusta',
+          'Pon estos valores en la app, en «{fix}». Imprime otra vez la hoja de prueba para comprobarlo.',
+        ],
+      ],
+      note: 'Esto es lo que he leído:',
+      size: 'Esta línea mide exactamente 10 cm. Si no, pon la impresión al 100 %.',
+      backH: 'El dorso',
+      backP:
+        'Pasa la hoja como la página de un libro. ¿Esta cara está al revés? Entonces elige el otro borde en la app, en «{edge}», e imprime otra vez.',
+    },
     book: 'El cuaderno',
     bookSub: 'La historia, las instrucciones, 105 tesoros y todas las soluciones',
     cards: 'Las tarjetas del tesoro',

@@ -2,6 +2,7 @@ import { ACTIONS } from '../actions/registry.js';
 import { TABS } from '../config.js';
 import { app, calm, freshUi } from './state.js';
 import { keepRhythm, patch } from '../lib/dom.js';
+import { offerInstall } from '../features/install.js';
 import { stopSpeaking } from '../lib/speech.js';
 import { closeSheet, sheetOpen } from '../ui/sheet.js';
 import { viewBars } from '../views/bars.js';
@@ -31,6 +32,7 @@ function draw(anim) {
   else patch(el, view(false));
   app.drawn = app.route;
   if (anim) raidStart();
+  if (anim && (view === viewHome || view === viewWelcome)) offerInstall();
   keepRhythm();
   if (view === viewIslandDone && anim) islandDoneEffects();
   if (view === viewIsland) setTimeout(() => (app.just = null), 1500);

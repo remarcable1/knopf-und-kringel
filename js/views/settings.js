@@ -1,6 +1,7 @@
 import { APP_VERSION, LANGS, MW_URL, NAME } from '../config.js';
 import { app, player } from '../core/state.js';
 import { TASKS } from '../core/tasks.js';
+import { canInstall } from '../features/install.js';
 import { t } from '../i18n/index.js';
 import { esc } from '../lib/text.js';
 import { avatarPick } from '../ui/chrome.js';
@@ -75,6 +76,7 @@ export function settingsSheet() {
       )}
       <div class="safe"><b>${t('safeH')}</b><p>${t('safeP')}</p><b>${t('treatH')}</b><p>${t('treatP')}</p></div>
       <div class="stack"><button class="btn ton wide" data-act="printSheet">${ic('print')}${t('printG')}</button>
+        ${canInstall() ? `<button class="btn ton wide" data-act="install">${ic('check')}${t('instSet')}</button>` : ''}
         ${MW_URL ? `<a class="btn ton wide" href="${esc(MW_URL)}" target="_blank" rel="noopener">${t('mwH')}</a>` : ''}
         <button class="btn ton wide" data-act="backup">${t('backup')}</button><button class="btn ton wide" data-act="restore">${t('restore')}</button><span class="note">${t('backupP')}</span></div>
       <div class="stack"><button class="btn bad wide" data-act="askReset">${esc(t('reset', { name: player().name }))}</button><button class="btn bad wide" data-act="askRemove" data-id="${player().id}">${esc(t('removePlayer', { name: player().name }))}</button><button class="btn bad wide" data-act="askWipe">${t('wipe')}</button><button class="btn bad wide" data-act="askFactory">${t('factory')}</button></div>

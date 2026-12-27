@@ -239,6 +239,85 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await a.close();
   });
 
+  test('Testblatt: Lineale bleiben in der Blattmitte, die Vierecke gehen mit dem Ausgleich', async () => {
+    const a = await open({ data: saved() });
+    const middle = fix =>
+      a.page.evaluate(async f => {
+        Object.assign(T.app.data.cardPrint, f);
+        const { preparePrint } = await import('/js/print/output.js');
+        preparePrint('test', true);
+        return [...document.querySelectorAll('#print .plan')].map(svg => {
+          const frame = k => +svg.querySelector('.frame').getAttribute(k),
+            rulers = [...svg.querySelectorAll('.ruler')].map(r => r.transform.baseVal.getItem(0).matrix);
+          return [
+            frame('x') + frame('width') / 2,
+            frame('y') + frame('height') / 2,
+            rulers[0].e,
+            rulers[1].f,
+          ];
+        });
+      }, fix);
+    assert.deepEqual(await middle({}), [
+      [105, 148.5, 105, 148.5],
+      [105, 148.5, 105, 148.5],
+    ]);
+    assert.deepEqual(await middle({ front_x_mm: -6, back_x_mm: -2, back_y_mm: 3 }), [
+      [99, 148.5, 105, 148.5],
+      [103, 151.5, 105, 148.5],
+    ]);
+    const pdf = await a.page.pdf({ preferCSSPageSize: true, printBackground: true });
+    assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g).length, 2, 'genau ein Blatt');
+    await a.close();
+  });
+
+  test('Installieren: Die App fragt beim ersten Start einmal und nutzt das Angebot vom Browser', async () => {
+    const agents = {
+      android: 'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36',
+      iphone:
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 Version/26.0 Safari/604.1',
+      pc: undefined,
+    };
+    for (const [kind, userAgent] of Object.entries(agents)) {
+      const context = await browser.newContext({ userAgent, locale: 'de-DE', serviceWorkers: 'block' });
+      const page = await context.newPage();
+      const offer = () =>
+        page.evaluate(() => {
+          const e = new Event('beforeinstallprompt', { cancelable: true });
+          e.prompt = async () => (window.prompted = true);
+          dispatchEvent(e);
+        });
+      const ask = page.locator('#sheet.open [data-act=install]');
+      await page.goto(`${url}?3d=0`);
+      await page.waitForSelector('.welcome');
+      if (kind === 'pc') {
+        /* Am PC gibt es ohne Angebot vom Browser nichts zu fragen */
+        await page.waitForTimeout(1800);
+        assert.equal(await ask.count(), 0);
+        await offer();
+        await ask.click();
+        assert.equal(await page.evaluate(() => window.prompted), true);
+      } else {
+        await ask.click();
+        await page.waitForSelector('.inststeps');
+        assert.match(
+          await page.innerText('.inststeps'),
+          kind === 'iphone' ? /Home-Bildschirm/ : /App installieren/,
+        );
+        if (kind === 'android') {
+          await offer();
+          await page.click('#instnow [data-act=install]');
+          assert.equal(await page.evaluate(() => window.prompted), true);
+        }
+      }
+      /* Beim nächsten Öffnen kommt die Frage nicht wieder */
+      await page.reload();
+      await page.waitForSelector('.welcome');
+      await page.waitForTimeout(1800);
+      assert.equal(await page.locator('#sheet.open').count(), 0, kind);
+      await context.close();
+    }
+  });
+
   for (let part = 0; part < 4; part++)
     test(`alle Schätze lassen sich sichern, Teil ${part + 1} von 4`, async () => {
       const a = await open({ data: saved() });
