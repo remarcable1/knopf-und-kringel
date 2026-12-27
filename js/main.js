@@ -14,6 +14,7 @@ import { startOffline, UPDATED } from './core/offline.js';
 import { TASKS } from './core/tasks.js';
 import { openShared } from './core/shared-link.js';
 import { t } from './i18n/index.js';
+import './ui/keyboard.js';
 import { closeSheet, sheetOpen } from './ui/sheet.js';
 import { applyTheme, setUiz } from './ui/theme.js';
 import { toast } from './ui/toast.js';

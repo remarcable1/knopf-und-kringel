@@ -5,6 +5,9 @@ export const colorOf = n => app.data.colors[n - 1] || '#888888';
 
 export const isDark = () => document.documentElement.classList.contains('dark');
 
+/** Platz bei offener Bildschirmtastatur, gesetzt in js/ui/keyboard.js. 0 = keine Tastatur. */
+export const room = { seen: 0, covered: 0 };
+
 /* --uiz vergrößert Schrift und Bedienung. --vh und --vw sind die Fenstermaße ohne diese Vergrößerung:
    Safari und Chrome rechnen dvh bei zoom verschieden, deshalb nie dvh direkt benutzen. */
 export function setUiz() {
@@ -14,7 +17,8 @@ export function setUiz() {
     z = Math.max(1, Math.min(([1, 1.12, 1.25][app.data.fs | 0] || 1) * tablet, w / 320)),
     r = document.documentElement.style;
   r.setProperty('--uiz', z.toFixed(3));
-  r.setProperty('--vh', (h / z).toFixed(1) + 'px');
+  r.setProperty('--vh', ((room.seen || h) / z).toFixed(1) + 'px');
+  r.setProperty('--kb', (room.covered / z).toFixed(1) + 'px');
   r.setProperty('--vw', (w / z).toFixed(1) + 'px');
 }
 

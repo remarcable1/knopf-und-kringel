@@ -167,6 +167,66 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await a.close();
   });
 
+  test('Bildschirmtastatur verdeckt weder Namen noch Tiere, Farbcode oder neuen Spieler', async () => {
+    const context = await browser.newContext({
+      viewport: { width: 411, height: 860 },
+      locale: 'de-DE',
+      hasTouch: true,
+      isMobile: true,
+      serviceWorkers: 'block',
+    });
+    /* Im Test gibt es keine Tastatur. Der sichtbare Bereich wird so klein gemeldet, wie sie ihn macht. */
+    await context.addInitScript(() => {
+      let h = 0;
+      Object.defineProperty(visualViewport, 'height', { get: () => h || innerHeight });
+      window.keys = v => {
+        h = v;
+        visualViewport.dispatchEvent(new Event('resize'));
+      };
+    });
+    const page = await context.newPage();
+    const free = 500;
+    const seen = async sel => {
+      await page.waitForTimeout(500);
+      const b = await page.locator(sel).boundingBox();
+      assert.ok(b && b.y >= 0 && b.y + b.height <= free, `${sel}: ${JSON.stringify(b)}`);
+    };
+    const type = async sel => {
+      await page.tap(sel);
+      await page.evaluate(v => window.keys(v), free);
+    };
+    await page.goto(`${url}?3d=0`);
+    await page.evaluate(async () => (window.S = await import('./js/core/state.js')));
+    await page.tap('.wcard [data-act=wStep]');
+    await page.tap('.lids [data-l=arch]');
+    await type('#nm');
+    await page.keyboard.type('Mia');
+    await seen('#nm');
+    await seen('#avpick');
+    await page.tap('#avpick [data-i="3"]');
+    assert.equal(await page.evaluate(() => window.S.app.form.av), 3);
+    await page.evaluate(() => window.keys(0));
+    await page.waitForFunction(() => !document.documentElement.classList.contains('typing'));
+    assert.equal(await page.inputValue('#nm'), 'Mia');
+    await page.tap('.wcard .pri');
+    await page.tap('[data-act=start]');
+    await page.waitForSelector('.view.home');
+    const act = (name, d) =>
+      page.evaluate(
+        async ([n, v]) => (await import('./js/actions/registry.js')).ACTIONS[n](v),
+        [name, d || {}],
+      );
+    await act('addForm');
+    await type('#nm2');
+    await seen('#nm2');
+    await page.evaluate(() => window.keys(0));
+    await act('mix', { n: 4 });
+    await type('#mixcode');
+    await seen('#mixcode');
+    await seen('#mixpv');
+    await context.close();
+  });
+
   test('Eigene Riegelfarbe mischen und Farbcode eingeben', async () => {
     const a = await open({ data: saved() });
     const mixer = async n => {

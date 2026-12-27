@@ -1030,3 +1030,56 @@ button.chip:active {
   height: 22px;
   vertical-align: -5px;
 }
+
+/* Bildschirmtastatur offen, siehe js/ui/keyboard.js: Das Textfeld bleibt sichtbar, Bilder machen Platz */
+.typing #sheet {
+  bottom: var(--kb, 0px);
+}
+.typing #sheet .sc {
+  max-height: calc(var(--vh) * 0.94);
+}
+.typing #sheet .mixrow:not(.code),
+.typing #sheet h2:has(~ #mixpv) + p {
+  display: none;
+}
+@media (orientation: portrait) {
+  .typing .welcome .wart {
+    flex: none;
+    min-height: 0;
+    height: calc(var(--safe-t) + 64px);
+    padding: 0;
+  }
+  .typing .welcome .tale {
+    display: none;
+  }
+  .typing .welcome .wcard {
+    flex: 1;
+    padding-top: 12px;
+  }
+}
+/* Handy quer: Über der Tastatur ist nur ein schmaler Streifen frei */
+@media (orientation: landscape) and (max-height: 520px) {
+  .typing .welcome .wart,
+  .typing .welcome .wdots,
+  .typing #sheet h2,
+  .typing #sheet .prow {
+    display: none;
+  }
+  .typing .welcome .wcard {
+    width: min(100%, 560px);
+    margin: 0 auto;
+    padding: 8px 20px;
+    max-height: var(--vh);
+  }
+  .typing .welcome .wcard h1 {
+    font-size: 20px;
+    padding-left: 44px;
+  }
+  .typing #sheet .grabz {
+    padding: 8px 0;
+  }
+  .typing #sheet #mixpv {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
