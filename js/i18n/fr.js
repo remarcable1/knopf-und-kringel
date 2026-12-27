@@ -123,6 +123,8 @@ export const fr = {
   askFull: 'C’est la barre {n} qui va ici. Veux-tu aussi voir comment la poser ?',
   cost: 'Après, tu peux encore gagner : {c}.',
   costNone: 'Cela ne coûte plus rien.',
+  costLast:
+    'C’est la dernière barre. Tu connaîtras alors toute la solution et tu recevras un coquillage au lieu d’une pièce.',
   rodHereFull: 'Voilà comment poser la barre {n}. Fais pareil dans ton coffre.',
   showSolution: 'Montrer toute la solution',
   showSolutionP: 'Tu reçois un coquillage, pas de pièce.',

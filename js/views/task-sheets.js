@@ -2,7 +2,7 @@ import { coin } from '../art/figures.js';
 import { barPicture } from '../chest/bar.js';
 import { chestPicture, knowsDrawer } from '../chest/pictures.js';
 import { turnOf } from '../chest/chest.js';
-import { coinFor, helpCount, taskPhase } from '../core/progress.js';
+import { allShown, coinFor, helpCount, taskPhase } from '../core/progress.js';
 import { app, taskState } from '../core/state.js';
 import { TASKS } from '../core/tasks.js';
 import { slotName, symChar, t } from '../i18n/index.js';
@@ -31,7 +31,7 @@ export function slotSheet(k, hint) {
     s = x.sol.find(q => q.k === k);
   openSheet(`${title(hint ? t('tipH') : esc(cap(slotName(k))), 1, 'look')}<p data-say>${hint ? esc(hint) : t('onChest')}</p>
     <p class="ask" data-say>${t(level === 1 ? 'askFull' : 'askRod', { n: s.rod })}</p>
-    ${costLine(!level && helpCount(x) < 2)}
+    ${level === 1 && allShown(x, k) ? `<p class="costn">${coin(0)}<span data-say>${t('costLast')}</span></p>` : costLine(!level && helpCount(x) < 2)}
     <div class="cta"><button class="btn ton" data-act="slotNo">${t('noSelf')}</button><button class="btn pri" data-act="reveal" data-k="${k}">${t('yesShow')}</button></div>
     ${hint ? `<div class="giveup"><button class="lnk" data-act="solution">${t('showSolution')}</button><span class="note">${t('showSolutionP')}</span></div>` : ''}`);
 }

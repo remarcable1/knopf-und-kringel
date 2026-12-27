@@ -372,6 +372,7 @@ button.chip:active {
   gap: 6px;
 }
 .costn svg {
+  flex: none;
   width: 28px;
   height: 28px;
 }

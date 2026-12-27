@@ -45,7 +45,14 @@ export const nextAfter = x => TASKS.slice(x.n).find(y => !player().done[y.id] &&
 /** Wie oft hat die App geholfen? Ein zweiter Blick auf denselben Platz zählt nicht noch einmal. */
 export const helpCount = x => Object.keys(taskState(x).help || {}).length + (taskState(x).wrong | 0);
 
-export const coinFor = x => Math.max(1, 3 - helpCount(x));
+/** Hat die App jeden offenen Riegel genau gezeigt? Mit next: auch dann, wenn dieser Platz noch dazukommt. */
+export const allShown = (x, next) => {
+  const help = taskState(x).help || {};
+  return x.open.every(s => s.k === next || help[s.k] >= 2);
+};
+
+/** Welche Münze ist noch drin? Alle Riegel einzeln zeigen lassen ist dasselbe wie die ganze Lösung: Muschel. */
+export const coinFor = x => (allShown(x) ? 0 : Math.max(1, 3 - helpCount(x)));
 
 /** Der Platz, über den man am meisten weiß: Dort lohnt sich ein Tipp zuerst. */
 export function bestSlot(x) {

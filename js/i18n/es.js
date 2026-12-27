@@ -123,6 +123,7 @@ export const es = {
   askFull: 'Aquí va la barra {n}. ¿Quieres ver también cómo se pone?',
   cost: 'Después aún puedes ganar: {c}.',
   costNone: 'Esto ya no cuesta nada.',
+  costLast: 'Es la última barra. Así ya sabes toda la solución y te llevas una concha en vez de una moneda.',
   rodHereFull: 'Así se pone la barra {n}. Ponla igual en tu cofre.',
   showSolution: 'Ver toda la solución',
   showSolutionP: 'Te llevas una concha, no una moneda.',

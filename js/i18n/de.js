@@ -123,6 +123,8 @@ export const de = {
   askFull: 'Hierhin gehört Riegel {n}. Willst du auch sehen, wie er genau liegt?',
   cost: 'Danach gibt es noch {c}.',
   costNone: 'Das kostet nichts mehr.',
+  costLast:
+    'Das ist der letzte Riegel. Dann kennst du die ganze Lösung und bekommst eine Muschel statt einer Münze.',
   rodHereFull: 'So liegt Riegel {n} richtig. Leg ihn genauso in deine Truhe.',
   showSolution: 'Ganze Lösung zeigen',
   showSolutionP: 'Dafür gibt es eine Muschel, keine Münze.',

@@ -124,6 +124,7 @@ export const en = {
   askFull: 'Bar {n} belongs here. Do you also want to see exactly how it lies?',
   cost: 'After this you can win {c}.',
   costNone: 'This won’t cost you anything more.',
+  costLast: 'This is the last bar. Then you know the whole solution and get a shell instead of a coin.',
   rodHereFull: 'This is how bar {n} should lie. Lay it in your chest the same way.',
   showSolution: 'Show the whole solution',
   showSolutionP: 'You get a shell for this, not a coin.',

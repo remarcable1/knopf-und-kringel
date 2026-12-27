@@ -321,6 +321,32 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await a.close();
   });
 
+  test('Alle Riegel einzeln zeigen lassen gibt eine Muschel wie die ganze Lösung', async () => {
+    const a = await open({ data: saved() });
+    await a.page.evaluate(() => T.go('task', { i: 0 }));
+    await a.tap('[data-act=cleared]');
+    await a.tap('[data-act=showAll]');
+    await closeSheet(a.page);
+    const coin = () =>
+      a.page.evaluate(async () => (await import('./js/core/progress.js')).coinFor(T.TASKS[0]));
+    const count = await a.page.evaluate(() => T.TASKS[0].open.length);
+    for (let i = 0; i < count; i++) {
+      assert.ok((await coin()) > 0, 'solange ein Riegel fehlt, gibt es eine Münze');
+      await a.tap('.dock [data-act=tip]');
+      await a.tap('[data-act=reveal]');
+      const warned = await a.page.locator('#sheet .costn [data-say]').count();
+      assert.equal(warned, i === count - 1 ? 1 : 0, 'Warnung nur vor dem letzten Riegel');
+      await a.tap('[data-act=reveal]');
+      await a.page.waitForFunction(() => !document.getElementById('sheet').innerHTML);
+    }
+    assert.equal(await coin(), 0);
+    await a.tap('.dock [data-act=check]');
+    await a.tap('[data-act=shutYes]');
+    await a.page.waitForSelector('.win');
+    assert.equal(await a.page.evaluate(() => T.player().done[T.TASKS[0].id].coin), 0);
+    await a.close();
+  });
+
   test('erster Schatz verrät das Geheimfach, danach nicht mehr', async () => {
     const a = await open({ data: saved() });
     await a.page.evaluate(() => T.go('rules'));
