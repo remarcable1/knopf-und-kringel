@@ -86,6 +86,7 @@ export const fr = {
   col: 'Place {n} du couvercle',
   stick: 'Barre {n}',
   coinLeft: 'Encore possible : {c}',
+  shoo: ['Ouste !', 'Halte !', 'Va-t’en !'],
   clearH: 'Vide le coffre',
   clearP: 'Ouvre-le en grand et retire toutes les barres. Le cadenas est de ton côté.',
   clearGo: 'Il est vide',

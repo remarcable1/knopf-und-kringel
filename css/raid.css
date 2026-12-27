@@ -1,0 +1,304 @@
+/* Die Möwen versuchen es immer wieder. Szenen: js/views/raid.js, Dauer: --time */
+.raid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.raid > div {
+  position: absolute;
+  inset: 0;
+}
+.raid .fly,
+.raid .guard,
+.raid .loot {
+  position: absolute;
+  left: var(--x);
+  width: var(--size);
+  animation: var(--time) ease-in-out both;
+}
+.raid .wing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flap 0.28s ease-in-out infinite alternate;
+}
+.raid .cheeky {
+  animation: cheeky var(--time) step-end both;
+}
+.raid .scared {
+  animation: scared var(--time) step-end both;
+}
+@keyframes flap {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+@keyframes cheeky {
+  52% {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes scared {
+  52% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Ruf der Figur */
+.shoo {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  padding: 5px 10px 6px;
+  border-radius: 14px;
+  background: #fffdf7;
+  color: #14283a;
+  font: 600 15px/1 var(--display);
+  white-space: nowrap;
+  transform-origin: 50% 120%;
+  animation: shoo var(--time) both;
+}
+.shoo::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 5px);
+  top: calc(100% - 2px);
+  border: 5px solid transparent;
+  border-top-color: #fffdf7;
+  border-bottom: 0;
+}
+@keyframes shoo {
+  0%,
+  49% {
+    transform: translateX(-50%) scale(0);
+  }
+  53% {
+    transform: translateX(-50%) scale(1.15);
+  }
+  56%,
+  76% {
+    transform: translateX(-50%);
+  }
+  80%,
+  to {
+    transform: translateX(-50%) scale(0);
+  }
+}
+
+/* Die Figur springt hinter der Truhe hervor */
+.raid .guard {
+  bottom: calc(100% - var(--y));
+  animation-name: guard;
+}
+.raid .guard svg {
+  display: block;
+  width: 100%;
+}
+@keyframes guard {
+  0%,
+  42% {
+    transform: translateX(-140%) rotate(-14deg);
+  }
+  50% {
+    transform: translateX(4%) rotate(5deg);
+  }
+  54%,
+  62%,
+  70% {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+  58%,
+  66%,
+  74% {
+    transform: translate(0, -9%) rotate(3deg);
+  }
+  84% {
+    transform: none;
+  }
+  94%,
+  to {
+    transform: translateX(-140%) rotate(-10deg);
+  }
+}
+
+/* Anflug von rechts, kurz vor der Truhe erschrickt die Möwe */
+.swoop .fly,
+.steal .fly {
+  bottom: calc(100% - var(--y) + var(--high));
+}
+.swoop .fly {
+  animation-name: swoop;
+}
+@keyframes swoop {
+  0% {
+    transform: translate(190%, -190%) scaleX(-1);
+  }
+  28% {
+    transform: translate(18%, 12%) scaleX(-1) rotate(6deg);
+  }
+  36% {
+    transform: translate(4%, -8%) scaleX(-1);
+  }
+  44% {
+    transform: translate(-6%, 14%) scaleX(-1) rotate(8deg);
+  }
+  51% {
+    transform: translate(-4%, 8%) scaleX(-1);
+  }
+  55% {
+    transform: translate(6%, -30%) scaleX(-1) rotate(-14deg);
+  }
+  55.1% {
+    transform: translate(6%, -30%) rotate(-14deg);
+  }
+  59% {
+    transform: translate(10%, -34%) rotate(-10deg);
+  }
+  76%,
+  to {
+    transform: translate(230%, -260%) rotate(-24deg);
+  }
+}
+
+/* Die Möwe kommt mit einer Münze hinter der Truhe hervor und verliert sie */
+.steal .fly {
+  animation-name: steal;
+}
+@keyframes steal {
+  0%,
+  6% {
+    transform: translate(-145%, 20%);
+  }
+  24% {
+    transform: translate(-22%, 8%);
+  }
+  32% {
+    transform: translate(-30%, 14%);
+  }
+  48% {
+    transform: translate(0, -6%);
+  }
+  55% {
+    transform: translate(4%, -34%) rotate(-14deg);
+  }
+  60% {
+    transform: translate(8%, -34%) rotate(-10deg);
+  }
+  78%,
+  to {
+    transform: translate(230%, -260%) rotate(-24deg);
+  }
+}
+.raid .loot {
+  bottom: calc(100% - var(--y) + var(--high));
+  animation-name: loot;
+}
+.raid .loot svg {
+  display: block;
+  width: 30%;
+  margin-left: 76%;
+}
+@keyframes loot {
+  0%,
+  6% {
+    transform: translate(-145%, 60%);
+  }
+  24% {
+    transform: translate(-22%, 24%);
+  }
+  32% {
+    transform: translate(-30%, 40%);
+  }
+  48% {
+    transform: translate(0, 0);
+  }
+  53% {
+    transform: translate(2%, -40%);
+    animation-timing-function: ease-in;
+  }
+  64% {
+    transform: translate(-24%, 200%);
+  }
+  80% {
+    transform: translate(-24%, 200%);
+  }
+  94%,
+  to {
+    transform: translate(-180%, 200%);
+  }
+}
+
+/* Weiß auf hellem Himmel braucht einen Rand */
+.raid .fly {
+  filter: drop-shadow(0 1px 1.5px rgba(16, 52, 84, 0.45));
+}
+
+/* Heimlich hinter der Karte hervorlugen */
+.sneak .fly {
+  top: var(--y);
+  animation-name: sneak;
+}
+@keyframes sneak {
+  0%,
+  4% {
+    transform: translateY(10%) scaleX(-1);
+  }
+  12%,
+  20% {
+    transform: translateY(-46%) scaleX(-1);
+  }
+  26%,
+  32% {
+    transform: translateY(5%) scaleX(-1);
+  }
+  40%,
+  51% {
+    transform: translateY(-72%) scaleX(-1);
+  }
+  55% {
+    transform: translateY(-120%) scaleX(-1) rotate(-12deg);
+  }
+  55.1% {
+    transform: translateY(-120%) rotate(-12deg);
+  }
+  60% {
+    transform: translateY(-126%) rotate(-8deg);
+  }
+  78%,
+  to {
+    transform: translate(220%, -420%) rotate(-24deg);
+  }
+}
+.guide.scold .f {
+  animation: scold var(--time) ease-in-out both;
+  animation-delay: calc(var(--time) * -0.46);
+}
+.guide .shoo {
+  left: 60%;
+  animation-delay: calc(var(--time) * -0.46);
+}
+@keyframes scold {
+  0%,
+  48%,
+  80%,
+  to {
+    transform: none;
+  }
+  53%,
+  61%,
+  69% {
+    transform: translateY(-16%) rotate(5deg);
+  }
+  57%,
+  65%,
+  73% {
+    transform: translateY(0) rotate(-4deg);
+  }
+}

@@ -347,6 +347,38 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await a.close();
   });
 
+  test('Möwen kommen, stören aber nicht beim Tippen', async () => {
+    const a = await open({ data: { ...saved(), motion: true }, motion: 'no-preference' });
+    await a.page.evaluate(() => T.go('task', { i: 0 }));
+    await a.page.waitForTimeout(500);
+    const raid = name => a.page.evaluate(async n => (await import('./js/views/raid.js')).raid(n), name);
+    for (const name of ['swoop', 'steal', 'sneak']) {
+      assert.equal(await raid(name), true, name);
+      assert.equal(await a.page.locator('#raid .fly').count(), 1, 'nie zwei Szenen auf einmal');
+    }
+    await a.page.waitForSelector('#guide.scold .shoo');
+    await a.tap('[data-act=cleared]');
+    await a.tap('[data-act=placed]');
+    const under = await a.page.evaluate(() => {
+      const r = document.getElementById('raid').getBoundingClientRect();
+      for (let y = r.top + 5; y < r.bottom; y += 20)
+        for (let x = r.left + 5; x < r.right; x += 20) {
+          const hit = document.elementFromPoint(x, y);
+          if (hit && hit.closest('#raid')) return false;
+        }
+      return true;
+    });
+    assert.ok(under, 'die Möwe fängt kein Antippen ab');
+    await a.page.waitForFunction(
+      () => !document.querySelector('#raid *') && !document.querySelector('#guide.scold, #guide .shoo'),
+    );
+    await a.page.evaluate(() => {
+      T.app.data.motion = false;
+    });
+    assert.equal(await raid('swoop'), false, 'ohne bewegte Bilder keine Möwe');
+    await a.close();
+  });
+
   test('erster Schatz verrät das Geheimfach, danach nicht mehr', async () => {
     const a = await open({ data: saved() });
     await a.page.evaluate(() => T.go('rules'));

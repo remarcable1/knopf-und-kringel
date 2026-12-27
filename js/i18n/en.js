@@ -87,6 +87,7 @@ export const en = {
   col: 'Lid slot {n}',
   stick: 'Bar {n}',
   coinLeft: 'You can still win: {c}',
+  shoo: ['Shoo!', 'Stop!', 'Go away!'],
   clearH: 'Empty the chest',
   clearP: 'Open it all the way and take out every bar. The lock faces you.',
   clearGo: 'It’s empty',

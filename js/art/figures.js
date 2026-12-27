@@ -15,6 +15,7 @@ const mouth = (x, y, mood) =>
   ({
     happy: `<path d="M${x - 15} ${y - 2}h30c0 21-30 21-30 0z" fill="#7a1f35"/><path d="M${x - 9} ${y + 10}c5-6 13-6 18 0-5 5-13 5-18 0z" fill="#ff7d92"/>`,
     worry: `<ellipse cx="${x}" cy="${y + 5}" rx="7" ry="8" fill="#7a1f35"/>`,
+    shoo: `<ellipse cx="${x}" cy="${y + 5}" rx="12" ry="10" fill="#7a1f35"/><path d="M${x - 8} ${y + 11}c4-4 12-4 16 0-4 5-12 5-16 0z" fill="#ff7d92"/>`,
     think: `<path d="M${x - 8} ${y + 4}c5-3 10-3 16-1" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
   })[mood] ||
   `<path d="M${x - 15} ${y}c8 10 22 10 30 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`;
@@ -22,9 +23,11 @@ const mouth = (x, y, mood) =>
 const brows = (x1, x2, y, mood) =>
   mood === 'worry'
     ? `<path d="M${x1 - 10} ${y + 2}l16-7M${x2 + 10} ${y + 2}l-16-7" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`
-    : mood === 'think'
-      ? `<path d="M${x1 - 9} ${y}h16M${x2 - 8} ${y - 5}c5-4 12-4 17 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`
-      : '';
+    : mood === 'shoo'
+      ? `<path d="M${x1 - 11} ${y - 4}l18 8M${x2 + 11} ${y - 4}l-18 8" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`
+      : mood === 'think'
+        ? `<path d="M${x1 - 9} ${y}h16M${x2 - 8} ${y - 5}c5-4 12-4 17 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`
+        : '';
 
 /* Ärmel mit Goldrand und weißem Handschuh */
 const arm = (path, x, y, extra = '') =>
@@ -47,10 +50,11 @@ const CAPTAIN_ARMS = {
   worry: [arm('M46 122c-10-8-14-18-8-28', 41, 91), arm('M146 122c10-8 14-18 8-28', 151, 91)],
 };
 CAPTAIN_ARMS.look = CAPTAIN_ARMS.point;
+CAPTAIN_ARMS.shoo = CAPTAIN_ARMS.happy;
 
 /**
  * Käpt'n Knopf: ein runder Goldknopf in blauer Kapitänsjacke, mit Schnurrbart und Dreispitz.
- * mood: hello, happy, point, look, think, worry
+ * mood: hello, happy, point, look, think, worry, shoo (verscheucht Möwen)
  */
 export const captain = (cls = '', mood = 'hello') => {
   const face = mood === 'point' ? 'look' : mood,
@@ -77,12 +81,12 @@ const sucker = (x, y, r = 4) =>
 const goldRing = (x, y) =>
   `<circle cx="${x}" cy="${y + 2}" r="17" fill="none" stroke="#b87a08" stroke-width="9"/><circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#ffd257" stroke-width="8"/><path d="M${x - 12} ${y - 8}a14 14 0 0 1 8-6" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/>`;
 
-/* Außenarme: links im Bild, rechts im Bild. Der Goldring hängt am rechten. */
+/* Außenarme: links im Bild, rechts im Bild. Nur beim Jubeln hält Ringel den Goldring hoch. */
 const OCTO_ARMS = {
   hello: [
     'M58 124c-10 22-24 32-38 26-10-5-8-18 2-18',
     'M132 124c8 14 20 14 27 0 6-12 4-26-6-36',
-    [150, 64],
+    null,
     [
       [50, 146],
       [37, 152, 3.4],
@@ -133,6 +137,7 @@ const OCTO_ARMS = {
   ],
 };
 OCTO_ARMS.think = OCTO_ARMS.look = OCTO_ARMS.hello;
+OCTO_ARMS.shoo = OCTO_ARMS.happy.map((part, i) => (i === 2 ? null : part));
 
 /** Krake Ringel: Saugnäpfe und Kopfschmuck sind Ringe. mood wie beim Käpt'n. */
 export const octopus = (cls = '', mood = 'hello') => {
@@ -149,9 +154,13 @@ ${eye(76, 82, face, 1)}${eye(116, 82, face, -1)}${brows(76, 116, 62, face)}${mou
 ${ringAt ? goldRing(...ringAt) : ''}</svg>`;
 };
 
-/** Eine freche Möwe. */
-export const gull = (cls = '') =>
-  `<svg class="fig ${cls}" viewBox="0 0 120 90" aria-hidden="true"><path d="M46 46C36 20 22 10 4 10c10 6 10 10 12 14-6-1-8 0-10 1 12 6 14 24 34 30z" fill="#c9d8e4"/><path d="M34 52c8-18 26-26 42-22 12 3 18 12 17 22-2 18-20 26-38 24-14-2-34-2-47 4 4-14 14-24 26-28z" fill="#fff"/><path d="M58 50c4-22 20-36 42-40-8 8-6 12-8 16 6-1 8 1 10 3-14 4-16 20-32 28z" fill="#dfeaf2"/><circle cx="82" cy="42" r="4" fill="${INK}"/><path d="M76 33l12 4" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M92 44l24 8-22 6z" fill="#f59a23"/><circle cx="108" cy="58" r="7" fill="#ffd257" stroke="#c98a0a" stroke-width="2"/></svg>`;
+/** Eine freche Möwe. loot: Sie trägt eine Münze im Schnabel. Das erschrockene Gesicht zeigt nur css/raid.css. */
+export const gull = (cls = '', loot = true) =>
+  `<svg class="fig ${cls}" viewBox="0 0 120 90" aria-hidden="true"><path class="wing" d="M46 46C36 20 22 10 4 10c10 6 10 10 12 14-6-1-8 0-10 1 12 6 14 24 34 30z" fill="#c9d8e4"/><path d="M34 52c8-18 26-26 42-22 12 3 18 12 17 22-2 18-20 26-38 24-14-2-34-2-47 4 4-14 14-24 26-28z" fill="#fff"/><path class="wing" d="M58 50c4-22 20-36 42-40-8 8-6 12-8 16 6-1 8 1 10 3-14 4-16 20-32 28z" fill="#dfeaf2"/><g class="cheeky"><circle cx="82" cy="42" r="4" fill="${INK}"/><path d="M76 33l12 4" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M92 44l24 8-22 6z" fill="#f59a23"/></g>${
+    loot
+      ? '<circle cx="108" cy="58" r="7" fill="#ffd257" stroke="#c98a0a" stroke-width="2"/>'
+      : `<g class="scared" opacity="0"><circle cx="82" cy="40" r="9" fill="#fff" stroke="${INK}" stroke-width="2.500"/><circle cx="83" cy="40" r="3" fill="${INK}"/><path d="M92 42l24-6-14 13 12 15-22-8z" fill="#f59a23"/></g>`
+  }</svg>`;
 
 const palm = (x, y, s = 1, flip = 1) =>
   `<g transform="translate(${x} ${y}) scale(${s * flip} ${s})"><path d="M0 0c2-18 6-30 14-42" fill="none" stroke="#9a6231" stroke-width="7" stroke-linecap="round"/><g fill="#2f9e58"><path d="M14-42c-14-14-28-10-34 2 12-4 22-4 34-2z"/><path d="M14-42c-6-18-20-22-30-16 12 2 20 6 30 16z"/><path d="M14-42c4-18 18-20 28-12-12 0-20 4-28 12z"/></g><path d="M14-42c14-8 28-2 32 12-10-8-20-12-32-12z" fill="#26854a"/><circle cx="12" cy="-38" r="4" fill="#7a4a1f"/><circle cx="19" cy="-37" r="4" fill="#8c5626"/></g>`;

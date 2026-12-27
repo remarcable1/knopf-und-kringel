@@ -10,6 +10,7 @@ import { islandDoneEffects, viewIslandDone } from '../views/island-done.js';
 import { viewIsland } from '../views/island.js';
 import { viewRules } from '../views/rules.js';
 import { viewSecret } from '../views/secret.js';
+import { raidStart } from '../views/raid.js';
 import { viewTask } from '../views/task.js';
 import { viewWelcome } from '../views/welcome.js';
 
@@ -29,6 +30,7 @@ function draw(anim) {
   if (anim) el.innerHTML = view(true);
   else patch(el, view(false));
   app.drawn = app.route;
+  if (anim) raidStart();
   keepRhythm();
   if (view === viewIslandDone && anim) islandDoneEffects();
   if (view === viewIsland) setTimeout(() => (app.just = null), 1500);

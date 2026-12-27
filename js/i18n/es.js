@@ -86,6 +86,7 @@ export const es = {
   col: 'Hueco {n} de la tapa',
   stick: 'Barra {n}',
   coinLeft: 'Aún puedes ganar: {c}',
+  shoo: ['¡Fuera!', '¡Alto!', '¡Vete!'],
   clearH: 'Vacía el cofre',
   clearP: 'Ábrelo del todo y saca todas las barras. El candado mira hacia ti.',
   clearGo: 'Está vacío',

@@ -15,6 +15,7 @@ import { crewName, figure } from '../ui/crew.js';
 import { ic } from '../ui/icons.js';
 import { colorOf } from '../ui/theme.js';
 import { duoScene } from './duo.js';
+import { raidCheck } from './raid.js';
 
 /** Vor dem ersten Riegel muss die Truhe leer sein. Sonst liegt noch der vorige Schatz darin. */
 export const needsClearing = x => !(taskState(x).setup | 0) && !taskState(x).clear;
@@ -118,7 +119,7 @@ const facts = s =>
 /* ---------- Wer spricht gerade? ---------- */
 
 /** Käpt'n Knopf hilft bei der Truhe, Krake Ringel beim Deckel. Beim Knobeln wechseln sie sich ab. */
-function speaker(x) {
+export function speaker(x) {
   const phase = taskPhase(x),
     st = taskState(x),
     { ui } = app;
@@ -140,7 +141,7 @@ function speaker(x) {
 }
 
 /** Die Figur steht oben auf der Karte. Nach einem Schatz jubeln beide, und die Möwe geht leer aus. */
-function guide(x) {
+export function guide(x) {
   /* Bei der Rollenverteilung stehen beide schon groß im Bild */
   if (cover(x)) return '';
   const [who, mood] = speaker(x);
@@ -282,7 +283,7 @@ export function viewTask() {
       <span id="left">${coinLeft(x)}</span>
       <button class="ib" data-act="more" aria-label="${esc(t('more'))}">${ic('more')}</button></header>
     <div class="steps" id="steps">${stepsHTML(stepIndex(x))}</div></div>
-    <div class="bbox">${landscape(x.lv)}<div id="chest">${stage(x)}</div><div class="under" id="under">${underRow(x)}</div></div>
+    <div class="bbox">${landscape(x.lv)}<div class="raid" id="raid" data-keep aria-hidden="true"></div><div id="chest">${stage(x)}</div><div class="under" id="under">${underRow(x)}</div></div>
     <div class="side"><div class="guide" id="guide" aria-hidden="true">${guide(x)}</div><section class="dock" id="dock">${taskDock(x)}</section></div></main>`;
 }
 
@@ -311,6 +312,7 @@ export function redrawTask() {
   patch(el('guide'), guide(x));
   patch(el('steps'), stepsHTML(stepIndex(x)));
   patch(el('left'), coinLeft(x));
+  raidCheck();
   keepRhythm();
   settle(x);
 }
