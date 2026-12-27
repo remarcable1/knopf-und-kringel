@@ -59,7 +59,7 @@ export const expected = () => ({
           ...JSON.parse(read('manifest.webmanifest')),
           name: NAME[lang],
           short_name: NAME[lang],
-          description: ABOUT[lang][0].toUpperCase() + ABOUT[lang].slice(1),
+          description: ABOUT[lang],
           lang,
         },
         null,

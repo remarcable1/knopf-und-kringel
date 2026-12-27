@@ -1,7 +1,7 @@
 {
   "name": "Bouton & Annelle",
   "short_name": "Bouton & Annelle",
-  "description": "L’appli de ton coffre au trésor. Elle raconte l’histoire, montre comment préparer et donne des indices.",
+  "description": "Ferme le coffre avant l’arrivée des mouettes ! L’appli de ton coffre au trésor. Elle raconte l’histoire, montre comment préparer et donne des indices.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

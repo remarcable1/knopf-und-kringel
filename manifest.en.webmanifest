@@ -1,7 +1,7 @@
 {
   "name": "Button & Ringlet",
   "short_name": "Button & Ringlet",
-  "description": "The app for your treasure chest. It tells the story, shows you how to set up and gives hints.",
+  "description": "Shut the chest before the seagulls come! The app for your treasure chest. It tells the story, shows you how to set up and gives hints.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

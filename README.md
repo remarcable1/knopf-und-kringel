@@ -1,6 +1,6 @@
-<img src="./icon-512.png" width="160" alt="Logo: Käpt’n Knopf und Krake Ringel in der Schatztruhe" />
+<img src="./icon-512.png" width="160" alt="Logo: Käpt’n Knopf und Krake Kringel in der Schatztruhe" />
 
-# Knopf & Ringel
+# Knopf & Kringel
 
 Die Begleit-App zur Schatztruhe aus dem 3D-Drucker. Gespielt wird mit den echten Riegeln auf dem Tisch. Die App erzählt die Geschichte, zeigt den Aufbau Schritt für Schritt, gibt Tipps und sammelt Münzen.
 
@@ -55,8 +55,8 @@ Die App ist eine Web-App ohne Framework und ohne Build-Schritt. Was hier liegt, 
 - Die Geschichte: Schätze vor den Möwen schützen. Von einer Flut ist nirgends die Rede.
 - Die Landschaften der Inseln (`js/art/scenes.js`) stehen auf den Karten und in der App, die Farben dazu in `css/land.css`.
 - Truhe und Riegel sind 3D-Modelle, die man mit dem Finger drehen kann (`js/chest3d/`, gezeichnet mit three.js aus `js/vendor/`). `model.js` baut sie aus denselben Maßen wie die Druckdateien. `comic.js` malt sie wie gezeichnet: wenige glatte Farbstufen ohne echtes Licht, danach Umrisslinien rund um jede Kante. Darüber liegt unsichtbar die gezeichnete Truhe mit den Plätzen zum Antippen, beide rechnen mit derselben Kamera (`EYE`, `LEAN`, `OPEN`, `LIFT` in `stage.js` und die Werte in `css/chest.css`). Wer das eine ändert, ändert auch das andere.
-- Beim Aufbauen und Knobeln kommt ab und zu eine Möwe, und Käpt'n Knopf oder Krake Ringel verscheucht sie (`js/views/raid.js`, `css/raid.css`). Die Szenen liegen hinter der Truhe und der Karte, lassen sich nicht antippen, machen kein Geräusch und fehlen, wenn „Bewegte Bilder“ aus ist.
-- Käpt'n Knopf und Krake Ringel passen sich der Insel an (`js/art/outfits.js`, Bewegungen in `css/land.css`): Sonnenbrille, Blüten, Fernrohr und Laterne, Schweiß, Zittern. Auf der Geisterinsel verscheucht ein kleiner Geist die Möwen mit.
+- Beim Aufbauen und Knobeln kommt ab und zu eine Möwe, und Käpt'n Knopf oder Krake Kringel verscheucht sie (`js/views/raid.js`, `css/raid.css`). Die Szenen liegen hinter der Truhe und der Karte, lassen sich nicht antippen, machen kein Geräusch und fehlen, wenn „Bewegte Bilder“ aus ist.
+- Käpt'n Knopf und Krake Kringel passen sich der Insel an (`js/art/outfits.js`, Bewegungen in `css/land.css`): Sonnenbrille, Blüten, Fernrohr und Laterne, Schweiß, Zittern. Auf der Geisterinsel verscheucht ein kleiner Geist die Möwen mit.
 - Kann ein Gerät kein 3D, bleibt die gezeichnete Truhe sichtbar. Ausprobieren lässt sich das mit `?3d=0` hinter der Adresse. Heft und Karten nehmen immer die Zeichnung und die Fotos aus `assets/img/`.
 - Ob Safari alles richtig zeigt, sieht man nur im Browser selbst, die Tests laufen in Chromium.
 - Papier geben wir in g/m² an: 72 Karten passen bis 200 g/m² in die Truhe, 144 Karten bis 100 g/m².

@@ -2,7 +2,9 @@
 export const es = {
   /* Geschichte und Start */
   tagline: 'La app de tu cofre del tesoro',
-  about: 'la app de tu cofre del tesoro. Cuenta la historia, enseña cómo prepararlo y da pistas.',
+  motto: '¡Cierra el cofre antes de que lleguen las gaviotas!',
+  about:
+    '¡Cierra el cofre antes de que lleguen las gaviotas! La app de tu cofre del tesoro. Cuenta la historia, enseña cómo prepararlo y da pistas.',
   w1H: '¡Que vienen las gaviotas!',
   w1P: 'El Capitán Botón y la pulpita Anilla han encontrado tesoros en cinco islas. ¡Pero unas gaviotas traviesas se llevan todo lo que brilla! Ayúdales a guardar los tesoros en el cofre.',
   w1Go: '¡Yo ayudo!',

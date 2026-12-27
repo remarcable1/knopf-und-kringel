@@ -1,5 +1,5 @@
 /* Kleine Szenen am Rand, solange ein Schatz offen ist: Eine Möwe will an die Truhe, Käpt'n Knopf oder
-   Krake Ringel verscheuchen sie. Alles liegt hinter der Truhe und der Karte, lässt sich nicht antippen und
+   Krake Kringel verscheuchen sie. Alles liegt hinter der Truhe und der Karte, lässt sich nicht antippen und
    bleibt weg, wenn „Bewegte Bilder“ aus ist. */
 
 import { coin, gull } from '../art/figures.js';

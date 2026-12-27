@@ -1,7 +1,7 @@
 {
   "name": "Botón y Anilla",
   "short_name": "Botón y Anilla",
-  "description": "La app de tu cofre del tesoro. Cuenta la historia, enseña cómo prepararlo y da pistas.",
+  "description": "¡Cierra el cofre antes de que lleguen las gaviotas! La app de tu cofre del tesoro. Cuenta la historia, enseña cómo prepararlo y da pistas.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

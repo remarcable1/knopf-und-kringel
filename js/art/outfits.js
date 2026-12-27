@@ -1,4 +1,4 @@
-/* Käpt'n Knopf und Krake Ringel passen sich der Insel an: Ausrüstung und Stimmung je Insel.
+/* Käpt'n Knopf und Krake Kringel passen sich der Insel an: Ausrüstung und Stimmung je Insel.
    Bewegungen dazu (.o0 bis .o4) stehen in css/land.css. */
 
 import { captain, octopus } from './figures.js';
@@ -63,7 +63,7 @@ const ISLANDS = [
   ],
 ];
 
-/** Figur passend zur Insel. who: 0 = Käpt'n Knopf, 1 = Krake Ringel */
+/** Figur passend zur Insel. who: 0 = Käpt'n Knopf, 1 = Krake Kringel */
 export function dressed(who, mood, cls, lv) {
   const [drawn, extra] = ISLANDS[lv][who](mood);
   return (who ? octopus : captain)(`${cls} o${lv}`, drawn).replace('</svg>', `${extra}</svg>`);

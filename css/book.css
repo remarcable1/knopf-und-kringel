@@ -985,3 +985,34 @@
   border: solid #14283a;
   border-width: 0 0.3mm 0.3mm;
 }
+#print .cover .motto {
+  margin: 1mm 0 0;
+  font: 600 19pt/1.2 var(--display);
+}
+#print .cover .motto + h2 {
+  margin-top: 3mm;
+  font-size: 17pt;
+}
+#print .cover h2 + p {
+  font-size: 12pt;
+  margin-top: 1mm;
+}
+#print .ccover .motto {
+  margin: 0.5mm 0 1.5mm;
+  font: 600 10.5pt/1.2 var(--display);
+}
+#print .motto {
+  text-wrap: balance;
+}
+#print .ccover h1 {
+  font-size: 18pt;
+  white-space: nowrap;
+}
+#print .ccover h2 + p {
+  font-size: 9pt;
+  margin-top: 1mm;
+}
+#print .ccover .boat {
+  width: 40mm;
+  left: 11.5mm;
+}

@@ -118,7 +118,7 @@ const facts = s =>
 
 /* ---------- Wer spricht gerade? ---------- */
 
-/** Käpt'n Knopf hilft bei der Truhe, Krake Ringel beim Deckel. Beim Knobeln wechseln sie sich ab. */
+/** Käpt'n Knopf hilft bei der Truhe, Krake Kringel beim Deckel. Beim Knobeln wechseln sie sich ab. */
 export function speaker(x) {
   const phase = taskPhase(x),
     st = taskState(x),

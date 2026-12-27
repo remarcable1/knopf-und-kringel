@@ -29,7 +29,7 @@ const stepStory = () => ({
   top: languages(),
   art: `<div class="tale">${gull('g1')}${gull('g2')}${boat('', 'worry', 'worry')}</div>`,
   card: `<div class="wbrand">${logo()}<span><b>${gameName()}</b><small>${t('tagline')}</small></span>${sayButton()}</div>
-    <h1 data-say>${t('w1H')}</h1><p data-say>${t('w1P')}</p>
+    <h1 data-say>${t('motto')}</h1><p data-say>${t('w1P')}</p>
     <button class="btn pri wide" data-act="wStep" data-s="${STEP.name}">${t('w1Go')}</button>`,
 });
 

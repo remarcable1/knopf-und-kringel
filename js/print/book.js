@@ -52,7 +52,7 @@ export function bookPages() {
     firstSolution = 6 + taskPages;
 
   add(
-    `${gull('g1')}${gull('g2')}<h1>${gameName()}</h1><h2>${T.book}</h2><p>${T.bookSub}</p>${chestPhoto('open')}${captain('cap')}${octopus('oct')}${waves()}`,
+    `${gull('g1')}${gull('g2')}<h1>${gameName()}</h1><p class="motto">${t('motto')}</p><h2>${T.book}</h2><p>${T.bookSub}</p>${chestPhoto('open')}${captain('cap')}${octopus('oct')}${waves()}`,
     'cover',
     '',
   );

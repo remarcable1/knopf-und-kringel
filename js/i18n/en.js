@@ -2,7 +2,9 @@
 export const en = {
   /* Geschichte und Start */
   tagline: 'The app for your treasure chest',
-  about: 'the app for your treasure chest. It tells the story, shows you how to set up and gives hints.',
+  motto: 'Shut the chest before the seagulls come!',
+  about:
+    'Shut the chest before the seagulls come! The app for your treasure chest. It tells the story, shows you how to set up and gives hints.',
   w1H: 'The seagulls are coming!',
   w1P: 'Captain Button and Ringlet the octopus have found treasure on five islands. But cheeky seagulls snatch everything that glitters! Help the two of them lock the treasure safely in the chest.',
   w1Go: 'I’ll help!',

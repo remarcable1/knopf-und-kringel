@@ -165,7 +165,7 @@ describe('Durchspielen', { concurrency: 4 }, () => {
 
   test('Sprache: Deutsch, Französisch und Spanisch nach dem Gerät, sonst Englisch, die eigene Wahl bleibt', async () => {
     for (const [locale, lang, name] of [
-      ['de-AT', 'de', 'Knopf & Ringel'],
+      ['de-AT', 'de', 'Knopf & Kringel'],
       ['es-MX', 'es', 'Botón y Anilla'],
       ['fr-CA', 'fr', 'Bouton & Annelle'],
       ['en-US', 'en', 'Button & Ringlet'],

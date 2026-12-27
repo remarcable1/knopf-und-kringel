@@ -69,7 +69,10 @@ export function cardPages({ single = false, fix = CARD_PRINT } = {}) {
   ];
 
   const sides = [
-    card(`<h1>${gameName()}</h1><h2>${T.cards}</h2><p>${t('w1P')}</p>${boat()}${waves()}`, 'ccover'),
+    card(
+      `<h1>${gameName()}</h1><p class="motto">${t('motto')}</p><h2>${T.cards}</h2><p>${t('w1P')}</p>${boat()}${waves()}`,
+      'ccover',
+    ),
     textCard(T.playH, `${numbered(T.play)}<p>${T.one} ${T.solCards}</p>`, 'dense'),
     textCard(t('r2h'), `<p>${t('r2p')}</p>${fitsRow()}`),
     textCard(T.readH, numbered(T.read), 'dense'),

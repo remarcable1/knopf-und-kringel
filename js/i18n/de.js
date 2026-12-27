@@ -2,9 +2,11 @@
 export const de = {
   /* Geschichte und Start */
   tagline: 'Die App zu deiner Schatztruhe',
-  about: 'die App zu deiner Schatztruhe. Sie erzählt die Geschichte, zeigt den Aufbau und gibt Tipps.',
+  motto: 'Truhe zu, bevor die Möwen kommen!',
+  about:
+    'Truhe zu, bevor die Möwen kommen! Die App zu deiner Schatztruhe. Sie erzählt die Geschichte, zeigt den Aufbau und gibt Tipps.',
   w1H: 'Die Möwen kommen!',
-  w1P: 'Käpt’n Knopf und Krake Ringel haben auf fünf Inseln Schätze gefunden. Aber freche Möwen klauen alles, was glitzert! Hilf den beiden, die Schätze in der Truhe zu sichern.',
+  w1P: 'Käpt’n Knopf und Krake Kringel haben auf fünf Inseln Schätze gefunden. Aber freche Möwen klauen alles, was glitzert! Hilf den beiden, die Schätze in der Truhe zu sichern.',
   w1Go: 'Ich helfe mit!',
   w2H: 'Hol deine Schatztruhe!',
   w2P: 'Du spielst mit deiner echten Truhe auf dem Tisch. Die App erzählt, zeigt den Aufbau und gibt Tipps.',
@@ -100,7 +102,7 @@ export const de = {
   islePerfect: 'Alle {n} Schätze mit Gold. Besser geht es nicht!',
   isleNext: 'Weiter: {lv}',
   allDoneH: 'Alle {n} Schätze gerettet!',
-  allDoneP: 'Die Möwen gehen leer aus! Käpt’n Knopf und Krake Ringel sind stolz auf dich.',
+  allDoneP: 'Die Möwen gehen leer aus! Käpt’n Knopf und Krake Kringel sind stolz auf dich.',
 
   /* Ein Schatz */
   ph: ['Aufbauen', 'Knobeln', 'Zuklappen'],
@@ -272,7 +274,7 @@ export const de = {
   rulesH: 'So geht’s',
   rulesP: 'Alles, was du über deine Truhe wissen musst.',
   r1h: 'Rette die Schätze vor den Möwen',
-  r1p: 'Freche Möwen klauen alles, was glitzert. Leg alle zehn Riegel richtig in deine Truhe. Geht der Deckel ganz zu, kommen die Möwen nicht mehr an den Schatz. Käpt’n Knopf hilft dir bei der Truhe, Krake Ringel beim Deckel.',
+  r1p: 'Freche Möwen klauen alles, was glitzert. Leg alle zehn Riegel richtig in deine Truhe. Geht der Deckel ganz zu, kommen die Möwen nicht mehr an den Schatz. Käpt’n Knopf hilft dir bei der Truhe, Krake Kringel beim Deckel.',
   r2h: 'Jeder Knopf braucht einen Ring',
   r2p: 'Beim Zuklappen trifft jedes Feld im Deckel auf ein Feld in der Truhe. Ein Knopf passt nur in einen Ring. Zwei Knöpfe oder zwei Ringe klemmen.',
   r3h: 'Wer trifft wen?',
@@ -487,7 +489,7 @@ export const de = {
   mwH: 'Truhe selbst drucken',
 
   /* Figuren, Schatzkarte, zu zweit */
-  who: ['Käpt’n Knopf', 'Krake Ringel'],
+  who: ['Käpt’n Knopf', 'Krake Kringel'],
   tale: [
     'Hier üben wir. Fünf Schätze im Sand, schnell in die Truhe damit, bevor die Möwen sie sehen!',
     'Unter den Palmen ist es gemütlich. Leider finden das die Möwen auch!',

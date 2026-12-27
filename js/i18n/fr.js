@@ -2,8 +2,9 @@
 export const fr = {
   /* Geschichte und Start */
   tagline: 'L’appli de ton coffre au trésor',
+  motto: 'Ferme le coffre avant l’arrivée des mouettes !',
   about:
-    'l’appli de ton coffre au trésor. Elle raconte l’histoire, montre comment préparer et donne des indices.',
+    'Ferme le coffre avant l’arrivée des mouettes ! L’appli de ton coffre au trésor. Elle raconte l’histoire, montre comment préparer et donne des indices.',
   w1H: 'Les mouettes arrivent !',
   w1P: 'Capitaine Bouton et Annelle la pieuvre ont trouvé des trésors sur cinq îles. Mais des mouettes coquines volent tout ce qui brille ! Aide-les à mettre les trésors à l’abri dans le coffre.',
   w1Go: 'Je vous aide !',
