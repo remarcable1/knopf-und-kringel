@@ -1,5 +1,5 @@
 import { RODS } from '../config.js';
-import { glow, luminance, shade } from '../lib/color.js';
+import { glow, luminance, shade, visible } from '../lib/color.js';
 import { colorOf } from '../ui/theme.js';
 import { painters } from './painters.js';
 
@@ -10,17 +10,14 @@ export const BAR = { l: 130, w: 19.4, knob: 4, ring: 7.5, hole: 5.2 };
 
 const field = i => (i - 2) * PITCH;
 
-/** Auf sehr dunklen Riegeln muss der Ring heller werden, sonst sieht man ihn nicht. */
-export const tones = color => {
-  const dark = luminance(color) < 70;
-  return {
-    edge: shade(color, dark ? 0.35 : 0.32),
-    light: glow(color, dark ? 0.32 : 0.45),
-    rim: glow(color, dark ? 0.2 : 0.22),
-    hole: dark ? '#000' : shade(color, 0.58),
-    ink: luminance(color) >= 150 ? '#2a1c10' : '#fff',
-  };
-};
+/** Schatten, Licht und Schrift zu einer Riegelfarbe. Für alle Farben gleich, damit dunkle Riegel genauso plastisch wirken wie helle. */
+export const tones = color => ({
+  edge: shade(color, 0.32),
+  light: glow(color, 0.45),
+  rim: glow(color, 0.22),
+  hole: shade(color, 0.58),
+  ink: luminance(color) >= 150 ? '#2a1c10' : '#fff',
+});
 
 export const knob = (x, y, c, t = tones(c)) =>
   `<circle cx="${x + 1.1}" cy="${y + 1.5}" r="4.9" fill="#000" fill-opacity=".28"/><circle cx="${x}" cy="${y}" r="4.7" fill="${t.edge}"/><circle cx="${x - 0.3}" cy="${y - 0.4}" r="3.9" fill="${t.rim}"/><circle cx="${x - 0.9}" cy="${y - 1.1}" r="2" fill="${t.light}"/>`;
@@ -47,7 +44,7 @@ function mark(rod, side, t) {
 
 /** Ein Riegel, liegend, Mitte bei 0/0, Zeichen links, Zahl rechts. */
 export function bar(rod, side, extra = '', flat = false) {
-  const c = colorOf(rod),
+  const c = visible(colorOf(rod)),
     t = tones(c),
     { l, w } = BAR;
   const studs = [...RODS[rod][side]]
@@ -64,7 +61,7 @@ const base = (b, x, t) =>
 
 /** Knöpfe und Ringe in einer Höhe, für die schräge Ansicht. level: 0 = unten, 1 = oberer Rand. */
 export function studs(rod, side, level) {
-  const c = colorOf(rod),
+  const c = visible(colorOf(rod)),
     t = tones(c),
     wall = level < 0.4 ? t.edge : shade(c, 0.14 * (1 - level) + 0.06);
   return [...RODS[rod][side]]

@@ -8,13 +8,13 @@ export function luminance(hex) {
 
 export const ink = c => (luminance(c) >= 150 ? '#14201B' : '#fff');
 
+/* Schatten: Farbe Richtung Schwarz, auch bei dunklen Farben */
 export function shade(hex, a) {
-  const h = String(hex).replace('#', ''),
-    tg = luminance(hex) < 70 ? 255 : 0;
+  const h = String(hex).replace('#', '');
   return (
     '#' +
     [0, 2, 4]
-      .map(i => ('0' + Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - a) + tg * a).toString(16)).slice(-2))
+      .map(i => ('0' + Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - a)).toString(16)).slice(-2))
       .join('')
   );
 }
@@ -60,6 +60,9 @@ export function hslToHex(h, sa, l) {
   const f = v => ('0' + Math.max(0, Math.min(255, Math.round((v + m) * 255))).toString(16)).slice(-2);
   return '#' + f(r) + f(g) + f(b);
 }
+
+/* Fast schwarze Farben werden ein wenig aufgehellt. Sonst wäre darauf kein Schatten mehr zu sehen. */
+export const visible = hex => glow(hex, Math.max(0, 50 - luminance(hex)) / 350);
 
 /* Lichtkante auf den Rundungen: Farbe Richtung Weiß */
 export function glow(hex, a) {

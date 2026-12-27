@@ -4,7 +4,7 @@
 import * as T from '../vendor/three.module.min.js';
 import { RODS } from '../config.js';
 import { tones } from '../chest/bar.js';
-import { glow, shade } from '../lib/color.js';
+import { glow, shade, visible } from '../lib/color.js';
 import { comic, picture } from './comic.js';
 import {
   SIDEWAYS,
@@ -120,7 +120,8 @@ const WELL = [
 const bars = new Map();
 
 /** Ein Riegel mit beiden Seiten. Vorn (z nach oben) ist die Seite mit dem Kreis. */
-export function buildBar(rod, color) {
+export function buildBar(rod, filament) {
+  const color = visible(filament);
   const key = rod + color;
   if (!bars.has(key)) {
     /* dieselben Farbtöne wie in der Zeichnung für Heft und Karten */

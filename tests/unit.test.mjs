@@ -1,3 +1,5 @@
+import { hslToHex, luminance, visible } from '../js/lib/color.js';
+import { tones } from '../js/chest/bar.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -128,6 +130,18 @@ test('Texte sind in allen Sprachen vollständig', () => {
   for (const lang of ['en', 'fr', 'es'])
     for (const key of new Set([...Object.keys(I18N.de), ...Object.keys(I18N[lang])]))
       assert.deepEqual(shape(I18N[lang][key]), shape(I18N.de[key]), `${lang}: ${key}`);
+});
+
+test('Riegel wirken in jeder Farbe gleich plastisch: Schatten dunkler, Licht heller', () => {
+  for (let h = 0; h < 360; h += 30)
+    for (const s of [0, 0.5, 1])
+      for (let l = 0; l < 0.85; l += 0.05) {
+        const hex = hslToHex(h, s, l),
+          c = visible(hex),
+          t = tones(c),
+          order = [t.hole, t.edge, c, t.rim, t.light].map(luminance);
+        for (let i = 1; i < order.length; i++) assert.ok(order[i] > order[i - 1] + 1, `${hex}: ${order}`);
+      }
 });
 
 test('beschädigte Spielstände werden repariert', () => {
