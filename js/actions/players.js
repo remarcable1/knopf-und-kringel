@@ -7,8 +7,9 @@ import { t } from '../i18n/index.js';
 import { sfx } from '../lib/feedback.js';
 import { esc } from '../lib/text.js';
 import { ic } from '../ui/icons.js';
-import { closeSheet, confirmSheet, openSheet } from '../ui/sheet.js';
+import { closeSheet, confirmSheet, openSheet, sheetOpen } from '../ui/sheet.js';
 import { profileSheet, settingsSheet } from '../views/settings.js';
+import { STEP } from '../views/welcome.js';
 import { ACTIONS } from './registry.js';
 
 Object.assign(ACTIONS, {
@@ -65,7 +66,7 @@ Object.assign(ACTIONS, {
     go('home', null, true);
   },
 
-  /* Willkommen: 0 = Geschichte, 1 = Truhe holen, 2 = Name, 3 = Farben vergleichen */
+  /* Einrichten, die Schritte stehen in js/views/welcome.js */
   wStep(d) {
     const name = document.getElementById('nm');
     if (name) app.form.name = name.value;
@@ -73,18 +74,53 @@ Object.assign(ACTIONS, {
     app.form.paint = false;
     sfx.tap();
     render(true);
-    if (+d.s === 2) setTimeout(() => document.getElementById('nm')?.focus({ preventScroll: true }), 400);
+    if (+d.s === STEP.name)
+      setTimeout(() => document.getElementById('nm')?.focus({ preventScroll: true }), 400);
   },
 
   /* Runder oder flacher Deckel: Danach zeigt die App immer die eigene Truhe */
   lid(d) {
     app.data.lid = d.l;
     save();
-    if (app.data.players.length) {
-      sfx.tap();
-      render(false);
-      settingsSheet();
-    } else ACTIONS.wStep({ s: 2 });
+    sfx.tap();
+    app.form.lid = true;
+    render(false);
+    if (sheetOpen()) settingsSheet();
+  },
+
+  drawerPick(d) {
+    app.data.drawer = !!+d.v;
+    save();
+    sfx.tap();
+    render(false);
+  },
+
+  /* Von der Schatzkarte aus fertig einrichten */
+  setup() {
+    app.form = { av: 0, setup: true, step: STEP.chest };
+    sfx.tap();
+    render(true);
+  },
+
+  setupEnd() {
+    app.form = { av: 0 };
+    render(true);
+  },
+
+  /* Gedruckt oder auf später verschoben. Dann erinnert die Schatzkarte daran. */
+  setupDone() {
+    app.data.printTodo = !app.form.printed;
+    app.data.setupHide = false;
+    save();
+    if (app.form.setup) ACTIONS.setupEnd();
+    else ACTIONS.wStep({ s: STEP.ready });
+  },
+
+  setupHide() {
+    app.data.setupHide = true;
+    save();
+    sfx.tap();
+    render(false);
   },
 
   noChest() {
@@ -96,7 +132,7 @@ Object.assign(ACTIONS, {
 
   lookAround() {
     closeSheet();
-    ACTIONS.wStep({ s: 2 });
+    ACTIONS.start();
   },
 
   /* Andere Farben: Die Riegel werden gleich in der Einführung umgemalt */

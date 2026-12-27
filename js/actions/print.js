@@ -1,4 +1,5 @@
 import { CARD_PRINT, CARD_PRINT_MAX, DEF_COLORS, NAME } from '../config.js';
+import { render } from '../core/router.js';
 import { app, save } from '../core/state.js';
 import { t } from '../i18n/index.js';
 import { sfx } from '../lib/feedback.js';
@@ -87,6 +88,13 @@ Object.assign(ACTIONS, {
     );
   },
 
+  /* Aus dem Einrichten: gleich mit Heft oder Karten öffnen */
+  printKind(d) {
+    app.ui.pfmt = d.v;
+    sfx.tap();
+    ACTIONS.printSheet();
+  },
+
   pfmt(d) {
     app.ui.pfmt = d.v;
     sfx.tap();
@@ -142,6 +150,12 @@ Object.assign(ACTIONS, {
         },
       )}</p><div class="stack"><button class="btn pri wide" data-act="printNow">${ic('print')}${t('printNow')}</button><button class="btn txt wide" data-act="printClose">${t('close')}</button></div></div>`;
       document.body.appendChild(ov);
+      if (!test) {
+        app.data.printTodo = false;
+        app.form.printed = true;
+        save();
+        render(false);
+      }
     } catch (e) {
       toast('Error');
     }

@@ -21,6 +21,14 @@ function ranking() {
     .join('')}</div>`;
 }
 
+/** Hinweis für Erwachsene, solange das Einrichten oder Drucken noch aussteht. */
+function grownCard() {
+  const { drawer, printTodo, setupHide } = app.data;
+  if (setupHide || (drawer !== null && !printTodo)) return '';
+  const setup = drawer === null;
+  return `<section class="gcard"><button class="ib" data-act="setupHide" aria-label="${esc(t('setupHide'))}">${ic('close')}</button><b>${t('adults')}</b><p>${t(setup ? 'setupP' : 'printTodoP')}</p><button class="btn ton" data-act="${setup ? 'setup' : 'printSheet'}">${ic(setup ? 'gear' : 'print')}${t(setup ? 'setupGo' : 'printG')}</button></section>`;
+}
+
 export function viewHome() {
   const x = nextTask(),
     started = x && (taskState(x).setup | 0) > 0,
@@ -31,5 +39,5 @@ export function viewHome() {
       ${boat('', 'hello', x ? 'hello' : 'happy')}</div>${waves()}</div>
     <div class="deep">${x ? `<div class="herob"><button class="btn pri big1" data-act="open" data-i="${x.n - 1}">${coin(3, x.n)}<span>${t(started ? 'goOnTask' : 'goTask', { n: x.n })}</span></button><button class="btn sea2" data-act="duoNext">${ic('duo')}<span>${t('duoGo')}</span></button></div>` : ''}</div></section>
     <div class="body"><div class="secth"><h2>${t('mapH')}</h2>${myPurse()}</div>
-    ${worldMap(x)}${ranking()}</div>${navBar()}</main>`;
+    ${worldMap(x)}${grownCard()}${ranking()}</div>${navBar()}</main>`;
 }

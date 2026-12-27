@@ -55,10 +55,10 @@ export function viewRules() {
     ],
     knowsDrawer()
       ? ['r8h', 'r8p', chestPicture('drawer', 'pic')]
-      : app.data.drawer === false
-        ? null
-        : ['r8hNo', 'r8pNo', ''],
+      : app.data.drawer === true
+        ? ['r8hNo', 'r8pNo', '']
+        : null,
   ].filter(Boolean);
   return `<main class="view rulesv"><section class="phead sea">${topBar()}<h1>${t('rulesH')}</h1><p>${t('rulesP')}</p></section>
-    <div class="body rules">${cards.map(([h, p, art], i) => rule(i + 1, t(h), t(p), art)).join('')}</div>${navBar()}</main>`;
+    <div class="body rules">${cards.map(([h, p, art], i) => rule(i + 1, t(h), t(p), art)).join('')}<section class="gcard"><b>${t('paperH')}</b><p>${t('paperRules')}</p><button class="btn ton" data-act="printSheet">${ic('print')}${t('printG')}</button></section></div>${navBar()}</main>`;
 }

@@ -390,15 +390,6 @@ Object.assign(ACTIONS, {
     go('secret', { i: app.route.i, lv: task().lv, levelUp }, true);
   },
 
-  drawer(d) {
-    app.data.drawer = !!+d.v;
-    save();
-    if (app.data.drawer) {
-      sfx.fanfare(0.2);
-      render(true);
-    } else ACTIONS.secretDone();
-  },
-
   secretDone() {
     const { lv, levelUp } = app.route;
     if (levelUp) go('islanddone', { lv }, true);

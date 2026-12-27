@@ -16,9 +16,9 @@ export function preparePrint(what, std) {
   document.getElementById('print')?.remove();
   document.getElementById('printpage')?.remove();
   const el = document.createElement('div'),
-    { colors, lid, drawer } = app.data;
+    { colors } = app.data;
   el.id = 'print';
-  if (std) Object.assign(app.data, { colors: DEF_COLORS.slice(), lid: 'arch', drawer: null });
+  if (std) app.data.colors = DEF_COLORS.slice();
   try {
     el.innerHTML =
       what === 'test'
@@ -27,7 +27,7 @@ export function preparePrint(what, std) {
           ? cardPages({ single: what === 'single', fix: app.data.cardPrint })
           : bookPages();
   } finally {
-    Object.assign(app.data, { colors, lid, drawer });
+    app.data.colors = colors;
   }
   if (what === 'A5') {
     const size = document.createElement('style');

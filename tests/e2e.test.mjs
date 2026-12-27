@@ -137,24 +137,67 @@ async function lay({ page, tap }, list) {
 }
 
 describe('Durchspielen', { concurrency: 4 }, () => {
-  test('Willkommen führt in vier Schritten zur Schatzkarte', async () => {
+  test('Einrichten: erst das Kind, dann ein Erwachsener, dann wieder das Kind', async () => {
     const a = await open();
     await a.tap('.wcard [data-act=wStep]');
-    await a.tap('[data-act=noChest]');
-    await closeSheet(a.page);
-    await a.tap('.lids [data-l=flat]');
-    assert.equal(await a.page.evaluate(() => T.app.data.lid), 'flat');
     await a.page.fill('#nm', 'Mia');
     await a.tap('.wcard .pri');
+    /* Übergabe: Bis hier steht nirgends etwas vom Geheimfach */
+    assert.doesNotMatch(await a.page.innerText('#app'), /Geheimfach/);
+    await a.tap('.wcard .pri');
+    await a.tap('.lids [data-l=flat]');
+    assert.equal(await a.page.locator('.wcard .pri').count(), 0, 'erst das Geheimfach wählen');
+    await a.tap('[data-act=drawerPick][data-v="0"]');
+    await a.tap('.wcard .pri');
+    await a.tap('.wcard .pri');
+    await a.tap('[data-act=printKind][data-v="a4"]');
+    await a.tap('#sheet [data-act=print]');
+    await a.page.waitForSelector('#pov');
+    await a.tap('[data-act=printClose]');
+    await a.tap('[data-act=setupDone]');
+    assert.doesNotMatch(await a.page.innerText('#app'), /Geheimfach/);
     await a.tap('[data-act=start]');
     assert.match(await a.page.innerText('.bubble'), /Mia/);
+    assert.equal(await a.page.locator('.gcard').count(), 0);
+    assert.deepEqual(await a.page.evaluate(() => [T.app.data.lid, T.app.data.drawer]), ['flat', false]);
+    await a.close();
+  });
+
+  test('Kein Erwachsener da: Die Schatzkarte erinnert ans Einrichten und ans Drucken', async () => {
+    const a = await open();
+    await a.tap('.wcard [data-act=wStep]');
+    await a.tap('.wcard .pri');
+    await a.tap('.wcard .txt');
+    await a.tap('[data-act=start]');
+    /* Solange die App die Truhe nicht kennt, verspricht sie kein Geheimfach */
+    await solve(a, 0);
+    assert.equal(await a.page.locator('[data-act=secret]').count(), 0);
+    await a.page.evaluate(() => T.go('home'));
+    await a.tap('.gcard [data-act=setup]');
+    await a.tap('.lids [data-l=arch]');
+    await a.tap('[data-act=drawerPick][data-v="1"]');
+    await a.tap('.wcard .pri');
+    await a.tap('.wcard .pri');
+    await a.tap('[data-act=setupDone]');
+    await a.page.waitForSelector('.view.home');
+    await a.tap('.gcard [data-act=printSheet]');
+    await a.tap('#sheet [data-act=print]');
+    await a.page.waitForSelector('#pov');
+    await a.tap('[data-act=printClose]');
+    assert.equal(await a.page.locator('.gcard').count(), 0);
+    await solve(a, 1);
+    await a.tap('[data-act=secret]');
+    await a.page.waitForSelector('.secret');
     await a.close();
   });
 
   test('Andere Riegelfarben: Die Einführung geht danach weiter', async () => {
     const a = await open();
     await a.tap('.wcard [data-act=wStep]');
+    await a.tap('.wcard .pri');
+    await a.tap('.wcard .pri');
     await a.tap('.lids [data-l=arch]');
+    await a.tap('[data-act=drawerPick][data-v="1"]');
     await a.tap('.wcard .pri');
     await a.tap('[data-act=paint]');
     await a.tap('.paint [data-n="3"]');
@@ -162,6 +205,8 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await a.page.waitForFunction(() => T.app.data.colors[2] === '#c2185b');
     await a.page.waitForFunction(() => !document.getElementById('sheet').innerHTML);
     assert.equal(await a.page.locator('.welcome .paint button').count(), 10);
+    await a.tap('.wcard .pri');
+    await a.tap('[data-act=setupDone]');
     await a.tap('[data-act=start]');
     await a.page.waitForSelector('.view.home');
     await a.close();
@@ -198,7 +243,6 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await page.goto(`${url}?3d=0`);
     await page.evaluate(async () => (window.S = await import('./js/core/state.js')));
     await page.tap('.wcard [data-act=wStep]');
-    await page.tap('.lids [data-l=arch]');
     await type('#nm');
     await page.keyboard.type('Mia');
     await seen('#nm');
@@ -209,6 +253,7 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await page.waitForFunction(() => !document.documentElement.classList.contains('typing'));
     assert.equal(await page.inputValue('#nm'), 'Mia');
     await page.tap('.wcard .pri');
+    await page.tap('.wcard .txt');
     await page.tap('[data-act=start]');
     await page.waitForSelector('.view.home');
     const act = (name, d) =>
@@ -533,13 +578,11 @@ describe('Durchspielen', { concurrency: 4 }, () => {
   });
 
   test('erster Schatz verrät das Geheimfach, danach nicht mehr', async () => {
-    const a = await open({ data: saved() });
+    const a = await open({ data: { ...saved(), drawer: true } });
     await a.page.evaluate(() => T.go('rules'));
     assert.equal(await a.page.locator('img[src*=drawer]').count(), 0);
     await solve(a, 0);
     await a.tap('[data-act=secret]');
-    await a.page.waitForSelector('.secret.ask');
-    await a.tap('[data-act=drawer][data-v="1"]');
     await a.tap('[data-act=secretDone]');
     await a.page.waitForSelector('.view.task');
     await solve(a, 1);
@@ -548,7 +591,7 @@ describe('Durchspielen', { concurrency: 4 }, () => {
   });
 
   test('Truhe ohne Geheimfach: Die App erzählt nichts mehr davon', async () => {
-    const a = await open({ data: { ...saved(), lid: 'flat' } });
+    const a = await open({ data: { ...saved(), lid: 'flat', drawer: false } });
     await solve(a, 0);
     assert.ok(await a.page.locator('.chest.flat.low').count(), 'flacher Deckel');
     /* Erst messen, wenn der Deckel fertig zugeklappt ist */
@@ -567,9 +610,7 @@ describe('Durchspielen', { concurrency: 4 }, () => {
       return [(Math.max(...top) * z('.half.box .reliefs').m33) / mm, -z('.roof').m43 / mm];
     });
     assert.ok(studs < lid - 1, `Knöpfe (${studs}) bleiben unter dem flachen Deckel (${lid})`);
-    await a.tap('[data-act=secret]');
-    await a.tap('[data-act=drawer][data-v="0"]');
-    await a.page.waitForSelector('.view.task');
+    assert.equal(await a.page.locator('[data-act=secret]').count(), 0);
     await solve(a, 1);
     assert.equal(await a.page.locator('[data-act=secret]').count(), 0);
     await a.page.evaluate(() => T.go('rules'));

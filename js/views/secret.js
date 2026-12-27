@@ -10,31 +10,19 @@ import { ic } from '../ui/icons.js';
 const page = (cls, pictures, moods, card) =>
   `<main class="full sea secret ${cls}"><div class="scenec"><i class="rays"></i><div class="flipc">${pictures}</div>${captain('peek l', moods[0])}${octopus('peek', moods[1])}</div><div class="wcard">${card}</div></main>`;
 
-/** Die eigene Truhe zum Drehen. pull: Das Geheimfach geht auf. */
-const model3d = pull =>
+/** Die eigene Truhe zum Drehen, das Geheimfach geht auf. */
+const model3d = () =>
   viewer3d()
-    ? `<div class="gl show" data-keep data-gl="${esc(JSON.stringify({ kind: 'drawer', flat: isFlat(), drawer: pull || !isFlat(), pull }))}"></div>`
+    ? `<div class="gl show" data-keep data-gl="${esc(JSON.stringify({ kind: 'drawer', flat: isFlat(), drawer: true, pull: true }))}"></div>`
     : '';
 
 const head = key => `<div class="shead"><h1 data-say>${t(key)}</h1>${sayButton()}</div>`;
 
-/** Nicht jede Truhe hat ein Geheimfach. Das Kind probiert es aus, die App merkt sich die Antwort. */
-const ask = () =>
-  page(
-    'ask',
-    model3d(false) || chestPicture('closed', 'a'),
-    ['think', 'think'],
-    `${head('drawerH')}<p data-say>${t('drawerP')}</p>
-    <button class="btn pri wide" data-act="drawer" data-v="1">${ic('check')}${t('drawerYes')}</button>
-    <button class="btn ton wide" data-act="drawer" data-v="0">${t('drawerNo')}</button>`,
-  );
-
 /** Überraschung nach dem ersten Schatz: Die Truhe hat ein Geheimfach. */
 export function viewSecret() {
-  if (app.data.drawer === null) return ask();
   return page(
     '',
-    model3d(true) || chestPicture('closed', 'a') + chestPicture('drawer', 'b'),
+    model3d() || chestPicture('closed', 'a') + chestPicture('drawer', 'b'),
     ['worry', 'happy'],
     `${head('secretH')}<p data-say>${t('secretP')}</p>
     <ol class="mini">${t('secretSteps')

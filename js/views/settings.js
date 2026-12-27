@@ -74,7 +74,7 @@ export function settingsSheet() {
         t('drawerSet'),
         [1, 0].map(v => [d.drawer === !!v, 'drawerSet', `data-v="${v}"`, t(v ? 'with' : 'without')]),
       )}
-      <div class="safe"><b>${t('safeH')}</b><p>${t('safeP')}</p><b>${t('treatH')}</b><p>${t('treatP')}</p></div>
+      <div class="safe"><b>${t('safeH')}</b><p>${t('safeP')}${app.data.drawer === false ? '' : ` ${t('safeDrawer')}`}</p><b>${t('treatH')}</b><p>${t('treatP')}</p></div>
       <div class="stack"><button class="btn ton wide" data-act="printSheet">${ic('print')}${t('printG')}</button>
         ${canInstall() ? `<button class="btn ton wide" data-act="install">${ic('check')}${t('instSet')}</button>` : ''}
         ${MW_URL ? `<a class="btn ton wide" href="${esc(MW_URL)}" target="_blank" rel="noopener">${t('mwH')}</a>` : ''}

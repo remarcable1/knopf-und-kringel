@@ -26,7 +26,7 @@ const VIEWS = {
 };
 
 function draw(anim) {
-  const view = app.data.players.length ? VIEWS[app.route.view] || viewHome : viewWelcome;
+  const view = app.data.players.length && !app.form.setup ? VIEWS[app.route.view] || viewHome : viewWelcome;
   const el = document.getElementById('app');
   if (anim) el.innerHTML = view(true);
   else patch(el, view(false));
@@ -85,6 +85,7 @@ window.addEventListener('popstate', e => {
     return;
   }
   closeSheet(true);
+  if (app.form.setup) app.form = { av: 0 };
   app.route = { view: 'home', ...(e.state || {}) };
   app.ui = freshUi();
   render(true);

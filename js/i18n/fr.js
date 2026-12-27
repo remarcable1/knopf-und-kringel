@@ -16,11 +16,6 @@ export const fr = {
   drawerSet: 'Tiroir secret',
   with: 'avec',
   without: 'sans',
-  drawerH: 'Chut ! Ton coffre a-t-il un secret ?',
-  drawerP:
-    'Laisse le couvercle fermé et le verrou doré ouvert. Puis tire le cadenas devant. Un tiroir s’ouvre en bas ?',
-  drawerYes: 'Oui, un tiroir secret !',
-  drawerNo: 'Non, il n’y a rien',
   secretPrint:
     'Certains coffres ont un tiroir secret. Il ne s’ouvre que si tu as bien sauvé le trésor. Laisse le verrou doré ouvert et tire le cadenas devant !',
   noChest: 'Je n’ai pas de coffre',
@@ -30,13 +25,41 @@ export const fr = {
   noChestLook: 'Je regarde seulement',
   pickPet: 'Choisis un animal',
   pets: ['Crabe', 'Poisson', 'Étoile de mer', 'Tortue', 'Baleine', 'Perroquet'],
-  w3H: 'Tes barres sont-elles comme ça ?',
-  w3P: 'Tu les reconnaîtras tout de suite dans l’appli.',
+  grownH: 'Au tour d’un adulte !',
+  grownP: 'Donne l’appareil à un adulte. Il prépare tout. Ensuite, c’est de nouveau à toi !',
+  grownGo: 'Je suis adulte',
+  grownSkip: 'Il n’y a personne pour l’instant',
+  grownStep: 'Pour les adultes, étape {a} sur 3',
+  chestH: 'Quel coffre avez-vous ?',
+  drawerQ: 'A-t-il un tiroir secret en bas ?',
+  drawerWith: 'Avec tiroir secret',
+  drawerWithout: 'Sans tiroir secret',
+  drawerNote:
+    'L’appli ne révèle le tiroir secret qu’après le premier trésor, pour la surprise. Si vous n’en avez pas, elle n’en parle pas à l’enfant.',
+  paperH: 'Imprimer les règles',
+  paperP:
+    'Le jeu est alors complet : avec le livret ou les cartes, vous pouvez aussi jouer sans l’appli. Les deux contiennent les règles, les 105 trésors et les solutions.',
+  paperBook: 'Livret',
+  paperBookP: '36 pages sur papier normal',
+  paperCards: 'Cartes',
+  paperCardsP: 'Papier épais, à découper',
+  paperLater: 'Imprimer plus tard',
+  paperRules:
+    'Avec le livret ou les cartes, vous pouvez aussi jouer sans l’appli. Un adulte peut t’aider à imprimer.',
+  giveBack: 'Rends maintenant l’appareil à l’enfant.',
+  w2Go: 'C’est parti !',
+  setupP: 'Choisissez encore votre coffre et imprimez les règles.',
+  setupGo: 'Terminer les réglages',
+  printTodoP:
+    'Les règles ne sont pas encore imprimées. Avec le livret ou les cartes, vous pouvez aussi jouer sans l’appli.',
+  setupHide: 'Masquer ce message',
+  w3H: 'Les barres sont-elles comme ça ?',
+  w3P: 'L’enfant les reconnaîtra tout de suite dans l’appli.',
   w3Yes: 'Oui, exactement',
   w3No: 'Non, d’autres couleurs',
   w3PaintH: 'Quelles sont leurs couleurs ?',
   w3PaintP: 'Touche une barre sur l’image et choisis sa couleur. Tu pourras la changer plus tard.',
-  w3Done: 'C’est bon, on y va !',
+  w3Done: 'C’est bon',
 
   /* Schatzkarte und Inseln */
   navMap: 'Carte',
@@ -275,7 +298,8 @@ export const fr = {
   /* Für Erwachsene */
   safeH: 'Sécurité',
   safeP:
-    'Ne convient pas aux enfants de moins de 3 ans, car de petites pièces peuvent se détacher. Le coffre a besoin d’une table bien plane. Vérifiez de temps en temps les vis, le cadenas et les pièces dorées. Pour ranger le coffre, fermer le verrou doré du couvercle ; le rouvrir pour jouer. Tant qu’il est fermé, un tiroir secret reste bloqué aussi.',
+    'Ne convient pas aux enfants de moins de 3 ans, car de petites pièces peuvent se détacher. Le coffre a besoin d’une table bien plane. Vérifiez de temps en temps les vis, le cadenas et les pièces dorées. Pour ranger le coffre, fermer le verrou doré du couvercle ; le rouvrir pour jouer.',
+  safeDrawer: 'Tant qu’il est fermé, un tiroir secret reste bloqué aussi.',
   treatH: 'Astuce : cacher une surprise',
   treatP:
     'Certains coffres ont en bas un tiroir secret, que l’appli ne révèle qu’après le premier trésor. Les pièces d’or imprimées vont devant, les cartes derrière, sur le lève-cartes. Des bonbons seulement emballés. Le tiroir s’enclenche quand le coffre est ouvert.',

@@ -66,7 +66,7 @@ export function bookPages() {
   const rule = (n, art = '') => `<div class="rulep"><h2>${t(`r${n}h`)}</h2><p>${t(`r${n}p`)}</p>${art}</div>`;
   add(
     `<h1>${t('rulesH')}</h1><div class="two">${rule(1, chestPhoto('closed'))}${rule(2, fitsRow())}${rule(4, `<div class="sides">${barDrawing(7, 0)}${barDrawing(7, 1)}</div>`)}${rule(5)}${rule(6)}${rule(7)}</div>
-    <div class="safe"><b>${t('safeH')}</b><p>${t('safeP')}</p></div>`,
+    <div class="safe"><b>${t('safeH')}</b><p>${t('safeP')}${app.data.drawer === false ? '' : ` ${t('safeDrawer')}`}</p></div>`,
     'rulespage',
   );
 

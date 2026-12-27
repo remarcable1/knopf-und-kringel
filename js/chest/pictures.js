@@ -14,9 +14,8 @@ export const isFlat = () => app.data.lid === 'flat';
 export const knowsDrawer = () => app.data.drawer === true && !!player()?.secret;
 
 /** Bild der Truhe: open, closed, jam, half oder drawer. In der App vom 3D-Modell, passend zur eigenen Truhe. */
-export function chestPicture(name, cls = '', flat = isFlat()) {
-  const drawer = app.data.drawer === null ? !flat : app.data.drawer,
-    shot = painters.chest && painters.chest(name, flat, drawer, app.data.colors);
+export function chestPicture(name, cls = '', flat = isFlat(), drawer = app.data.drawer ?? !flat) {
+  const shot = painters.chest && painters.chest(name, flat, drawer, app.data.colors);
   return shot
     ? `<img${cls && ` class="${cls}"`} src="${shot.src}" alt="" width="${shot.w}" height="${shot.h}">`
     : chestPhoto(name, cls, flat);

@@ -30,6 +30,9 @@ export function normalize(s) {
   if (['long', 'short'].includes(fix.flip_edge)) s.cardPrint.flip_edge = fix.flip_edge;
   if (s.lid !== 'flat') s.lid = 'arch';
   if (typeof s.drawer !== 'boolean') s.drawer = s.players.some(p => p && p.secret) ? true : null;
+  /* Schatzkarte: ans Drucken erinnern, Hinweis für Erwachsene ausgeblendet */
+  s.printTodo = s.printTodo === true;
+  s.setupHide = s.setupHide === true;
   s.players = s.players.filter(p => p && p.id && typeof p.name === 'string');
   s.players.forEach(p => {
     p.done = p.done && typeof p.done === 'object' ? p.done : {};

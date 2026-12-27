@@ -16,11 +16,6 @@ export const en = {
   drawerSet: 'Secret drawer',
   with: 'with',
   without: 'without',
-  drawerH: 'Psst! Does your chest have a secret?',
-  drawerP:
-    'Keep the lid closed and the golden latch open. Then pull the lock at the front. Does a drawer open at the bottom?',
-  drawerYes: 'Yes, a secret drawer!',
-  drawerNo: 'No, nothing there',
   secretPrint:
     'Some chests have a secret drawer. It only opens when you have saved the treasure correctly. Leave the golden latch open and pull the lock at the front!',
   noChest: 'I don’t have a chest',
@@ -30,13 +25,41 @@ export const en = {
   noChestLook: 'I’m just looking around',
   pickPet: 'Pick an animal',
   pets: ['Crab', 'Fish', 'Starfish', 'Turtle', 'Whale', 'Parrot'],
-  w3H: 'Do your bars look like this?',
-  w3P: 'Then you will spot them in the app right away.',
+  grownH: 'Time for a grown-up!',
+  grownP: 'Please hand over the device. A grown-up gets everything ready. Then it’s your turn again!',
+  grownGo: 'I’m a grown-up',
+  grownSkip: 'Nobody is here right now',
+  grownStep: 'For grown-ups, step {a} of 3',
+  chestH: 'Which chest do you have?',
+  drawerQ: 'Does it have a secret drawer at the bottom?',
+  drawerWith: 'Secret drawer',
+  drawerWithout: 'No drawer',
+  drawerNote:
+    'The app reveals the secret drawer only after the first treasure, as a surprise. If you don’t have one, it won’t mention it to your child.',
+  paperH: 'Print the instructions',
+  paperP:
+    'This makes the game complete, because with the booklet or the cards you can also play without the app. Both contain the instructions, all 105 treasures and the solutions.',
+  paperBook: 'Booklet',
+  paperBookP: '36 pages on normal paper',
+  paperCards: 'Cards',
+  paperCardsP: 'Thick paper, to cut out',
+  paperLater: 'Print later',
+  paperRules:
+    'With the booklet or the cards you can also play without the app. A grown-up can help you print.',
+  giveBack: 'Now give the device back to the child.',
+  w2Go: 'Let’s go!',
+  setupP: 'Please choose which chest you have and print the instructions.',
+  setupGo: 'Finish setup',
+  printTodoP:
+    'The instructions are not printed yet. With the booklet or the cards you can also play without the app.',
+  setupHide: 'Hide this note',
+  w3H: 'Do the bars look like this?',
+  w3P: 'Then your child will spot them in the app right away.',
   w3Yes: 'Yes, just like that',
   w3No: 'No, other colours',
   w3PaintH: 'What colours are they?',
   w3PaintP: 'Tap a bar in the picture and choose its colour. You can change this any time later.',
-  w3Done: 'Done, let’s go!',
+  w3Done: 'Done',
 
   /* Schatzkarte und Inseln */
   navMap: 'Treasure map',
@@ -276,7 +299,8 @@ export const en = {
   /* Für Erwachsene */
   safeH: 'Safety',
   safeP:
-    'Not for children under 3, because there are small parts that can come off. The chest needs a level table. Check the screws, lock and gold parts from time to time. Slide the golden latch on the lid shut for storage and open it again to play. While it is shut, a secret drawer stays locked too.',
+    'Not for children under 3, because there are small parts that can come off. The chest needs a level table. Check the screws, lock and gold parts from time to time. Slide the golden latch on the lid shut for storage and open it again to play.',
+  safeDrawer: 'While it is shut, a secret drawer stays locked too.',
   treatH: 'Tip: hide a surprise',
   treatP:
     'Some chests have a secret drawer at the bottom, which the app only reveals after the first treasure. The printed gold coins fit in the front, the cards lie on the card lifter at the back. Sweets only if wrapped. The drawer clicks in when the chest is open.',

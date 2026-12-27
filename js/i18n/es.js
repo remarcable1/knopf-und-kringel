@@ -16,11 +16,6 @@ export const es = {
   drawerSet: 'Cajón secreto',
   with: 'con',
   without: 'sin',
-  drawerH: '¡Chis! ¿Tu cofre tiene un secreto?',
-  drawerP:
-    'Deja la tapa cerrada y el pestillo dorado abierto. Luego tira del candado de delante. ¿Se abre un cajón abajo?',
-  drawerYes: '¡Sí, un cajón secreto!',
-  drawerNo: 'No, no hay nada',
   secretPrint:
     'Algunos cofres tienen un cajón secreto. Solo se abre si has guardado bien el tesoro. ¡Deja abierto el pestillo dorado y tira del candado de delante!',
   noChest: 'No tengo cofre',
@@ -30,13 +25,41 @@ export const es = {
   noChestLook: 'Solo quiero mirar',
   pickPet: 'Elige un animal',
   pets: ['Cangrejo', 'Pez', 'Estrella de mar', 'Tortuga', 'Ballena', 'Loro'],
-  w3H: '¿Tus barras son así?',
-  w3P: 'Así las reconocerás enseguida en la app.',
+  grownH: '¡Ahora, un adulto!',
+  grownP: 'Dale el dispositivo a un adulto para que lo prepare todo. ¡Después te toca otra vez a ti!',
+  grownGo: 'Soy adulto',
+  grownSkip: 'Ahora no hay nadie',
+  grownStep: 'Para adultos, paso {a} de 3',
+  chestH: '¿Qué cofre tenéis?',
+  drawerQ: '¿Tiene un cajón secreto abajo?',
+  drawerWith: 'Con cajón secreto',
+  drawerWithout: 'Sin cajón secreto',
+  drawerNote:
+    'La app revela el cajón secreto después del primer tesoro, como sorpresa. Si no tenéis, no le dirá nada al niño.',
+  paperH: 'Imprimir las instrucciones',
+  paperP:
+    'Así el juego está completo, porque con el cuaderno o las tarjetas también podéis jugar sin la app. Los dos incluyen las instrucciones, los 105 tesoros y las soluciones.',
+  paperBook: 'Cuaderno',
+  paperBookP: '36 páginas en papel normal',
+  paperCards: 'Tarjetas',
+  paperCardsP: 'Papel grueso, para recortar',
+  paperLater: 'Imprimir más tarde',
+  paperRules:
+    'Con el cuaderno o las tarjetas también podéis jugar sin la app. Un adulto puede ayudarte a imprimir.',
+  giveBack: 'Ahora devuelve el dispositivo al niño.',
+  w2Go: '¡Vamos!',
+  setupP: 'Elegid qué cofre tenéis e imprimid las instrucciones.',
+  setupGo: 'Terminar de configurar',
+  printTodoP:
+    'Las instrucciones aún no están impresas. Con el cuaderno o las tarjetas también podéis jugar sin la app.',
+  setupHide: 'Ocultar este aviso',
+  w3H: '¿Las barras son así?',
+  w3P: 'Así el niño las reconocerá enseguida en la app.',
   w3Yes: 'Sí, igualitas',
   w3No: 'No, otros colores',
   w3PaintH: '¿De qué color son?',
   w3PaintP: 'Toca una barra de la imagen y elige su color. Podrás cambiarlo cuando quieras.',
-  w3Done: '¡Listo, vamos!',
+  w3Done: 'Listo',
 
   /* Schatzkarte und Inseln */
   navMap: 'Mapa',
@@ -275,7 +298,8 @@ export const es = {
   /* Für Erwachsene */
   safeH: 'Seguridad',
   safeP:
-    'No apto para menores de 3 años, porque hay piezas pequeñas que se pueden soltar. El cofre necesita una mesa plana. Conviene revisar de vez en cuando los tornillos, el candado y las piezas doradas. Para guardar el cofre, cerrar el pestillo dorado de la tapa; abrirlo otra vez para jugar. Mientras está cerrado, el cajón secreto también queda bloqueado.',
+    'No apto para menores de 3 años, porque hay piezas pequeñas que se pueden soltar. El cofre necesita una mesa plana. Conviene revisar de vez en cuando los tornillos, el candado y las piezas doradas. Para guardar el cofre, cerrar el pestillo dorado de la tapa; abrirlo otra vez para jugar.',
+  safeDrawer: 'Mientras está cerrado, el cajón secreto también queda bloqueado.',
   treatH: 'Idea: esconder una sorpresa',
   treatP:
     'Algunos cofres tienen abajo un cajón secreto que la app solo descubre después del primer tesoro. Delante caben las monedas de oro impresas y detrás van las tarjetas, sobre el elevador de tarjetas. Dulces solo si van envueltos. Con el cofre abierto, el cajón queda encajado.',

@@ -17,6 +17,7 @@ import { t } from './i18n/index.js';
 import './ui/keyboard.js';
 import { closeSheet, sheetOpen } from './ui/sheet.js';
 import { applyTheme, setUiz } from './ui/theme.js';
+import { STEP } from './views/welcome.js';
 import { toast } from './ui/toast.js';
 
 document.addEventListener('click', e => {
@@ -39,7 +40,7 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     e.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   }
-  if (e.key === 'Enter' && e.target.id === 'nm') ACTIONS.wStep({ s: 3 });
+  if (e.key === 'Enter' && e.target.id === 'nm') ACTIONS.wStep({ s: STEP.handOver });
   if (e.key === 'Enter' && e.target.id === 'nm2') ACTIONS.addPlayer();
 });
 
