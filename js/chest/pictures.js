@@ -4,8 +4,8 @@ import { painters } from './painters.js';
 /* Es gibt Truhen mit rundem und flachem Deckel, mit und ohne Geheimfach. Die App zeigt immer die eigene.
    app.data.lid: 'arch' oder 'flat'. app.data.drawer: true, false oder null (weiß die App noch nicht). */
 const SIZES = {
-  chest: { open: [665, 887], closed: [760, 603], jam: [760, 585], half: [760, 832], drawer: [760, 642] },
-  flat: { open: [692, 887], closed: [760, 505], jam: [760, 421], half: [760, 765], drawer: [760, 620] },
+  chest: { open: [666, 887], closed: [760, 603], jam: [760, 585], half: [760, 832], drawer: [760, 642] },
+  flat: { open: [691, 887], closed: [760, 508], jam: [760, 425], half: [760, 770], drawer: [760, 620] },
 };
 
 export const isFlat = () => app.data.lid === 'flat';

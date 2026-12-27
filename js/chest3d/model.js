@@ -185,24 +185,30 @@ function strip(x, z0, z1, nails) {
   return g;
 }
 
-function keyhole(y, z) {
-  const { black } = materials(),
-    round = mesh(new T.CircleGeometry(2.9, 20), black),
-    slit = frontPlate(
-      polygon([
-        [-1.3, z - 1],
-        [1.3, z - 1],
-        [2.4, z - 7.8],
-        [-2.4, z - 7.8],
-      ]),
-      y - 0.1,
-      y + 0.1,
-      black,
-      0,
-    );
-  round.rotation.x = Math.PI / 2;
-  round.position.set(0, y - 0.05, z);
-  return [round, slit];
+/** Flache Scheibe oder flacher Ring auf der Vorderseite. */
+function disc(x, y, z, outer, inner, material) {
+  const o = mesh(inner ? new T.RingGeometry(inner, outer, 32) : new T.CircleGeometry(outer, 24), material);
+  o.rotation.x = Math.PI / 2;
+  o.position.set(x, y, z);
+  return o;
+}
+
+/** Vier Löcher wie bei einem echten Knopf. */
+const buttonHoles = (x, y, z, gap, radius, material) =>
+  [-gap, gap].flatMap(dx => [-gap, gap].map(dz => disc(x + dx, y, z + dz, radius, 0, material)));
+
+/** Das Zeichen des Spiels auf dem Schloss: ein roter Knopf in einem goldenen Ring. */
+function buttonInRing(y, z) {
+  const { red, redDeep, redHole, goldDeep } = materials(),
+    head = new T.Shape();
+  head.absarc(0, z, 5.05, 0, 2 * Math.PI);
+  return [
+    disc(0, y - 0.05, z, 9.2, 8.5, goldDeep),
+    disc(0, y - 0.05, z, 6.5, 0, goldDeep),
+    frontPlate(head, y - 0.8, y + 1, red, 0.6),
+    disc(0, y - 0.85, z, 3.5, 0, redDeep),
+    ...buttonHoles(0, y - 0.9, z, 1.55, 0.9, redHole),
+  ];
 }
 
 /** Vorhängeschloss. Mit Geheimfach ist es der Griff, sonst Zierde. */
@@ -213,7 +219,7 @@ function padlock() {
   g.add(frontPlate(rounded(-15, -22.7, 15, -0.7, 5), -78.4, -71.2, gold, 1.4));
   bow.rotation.x = Math.PI / 2;
   bow.position.set(0, -74.2, 1.3);
-  g.add(bow, ...keyhole(-78.4, -9.7));
+  g.add(bow, ...buttonInRing(-78.4, -11.7));
   [-9.2, 9.2].forEach(x => {
     const post = mesh(new T.CylinderGeometry(2.3, 2.3, 6, 14), gold);
     post.rotation.x = Math.PI / 2;
@@ -244,6 +250,12 @@ function catchPlate(flat, drawer) {
     [5.8, 32.5],
     [5.8, 21],
   ];
+  /* Runde Kleeblatt-Spitze unter dem Schloss */
+  const clover = [
+    [-6.2, -12.6, 4.5],
+    [6.2, -12.6, 4.5],
+    [0, -17.9, 4.8],
+  ].map(([x, z, r]) => new T.Shape().absarc(x, z, r, 0, 2 * Math.PI));
   if (drawer)
     g.add(
       frontPlate(rounded(-7.4, 0.3, 7.4, 12, 1), -73.2, -71, gold),
@@ -254,9 +266,10 @@ function catchPlate(flat, drawer) {
   else
     g.add(
       frontPlate(cut(rounded(-10.3, 9.6, 10.3, 35.8, 6), window), -74.4, -71, gold, 0.7),
-      frontPlate(rounded(-6, -21.5, 6, -1.5, 1.2), -74.3, -71, gold),
+      frontPlate(rounded(-4.5, -17, 4.5, -9, 1), -75.4, -71, gold),
+      ...clover.map(c => frontPlate(c, -75.6, -71, gold, 0.8)),
       frontPlate(rounded(-16.5, -11, 16.5, 16, 5), -75.6, -71, gold, 1.1),
-      ...keyhole(-75.6, 5.2),
+      ...buttonInRing(-75.6, 2.5),
     );
   return g;
 }
@@ -454,7 +467,7 @@ function chestBox(flat, drawer) {
     );
   } else
     g.add(
-      extrude(polygon(OUTER), -22.8, -12.3, wood[0], 0.5, 1),
+      extrude(polygon(OUTER), -23.8, -12.3, wood[0], 0.5, 1),
       extrude(polygon(OUTER), -11.9, -0.4, wood[1], 0.5, 2),
     );
   g.add(
@@ -565,16 +578,22 @@ function archRoof() {
       g.add(o);
     });
   });
-  /* Schieberiegel, beim Spielen steht er links = offen */
+  /* Schieberiegel mit rundem Griff, beim Spielen steht er links = offen */
+  const { goldDeep } = materials(),
+    grip = new T.Shape();
+  grip.absarc(-31.6, 32.55, 4.4, -0.735, Math.PI + 0.735);
+  grip.closePath();
   g.add(
     frontPlate(rounded(-35.4, 29.8, -8.4, 34.2, 1), -74.2, -71, gold),
-    frontPlate(rounded(-35.6, 29.4, -28.8, 34.8, 1.6), -78.2, -71, gold, 0.9),
+    frontPlate(grip, -78.8, -71, gold, 0.8),
+    disc(-31.6, -78.85, 32.55, 3.2, 2.7, goldDeep),
+    ...buttonHoles(-31.6, -78.85, 32.55, 1, 0.6, goldDeep),
   );
   return g;
 }
 
 function flatRoof() {
-  const { wood, gold, black } = materials(),
+  const { wood, gold, goldDeep, black } = materials(),
     g = new T.Group(),
     bar = (x0, y0, x1, y1) => g.add(extrude(rounded(x0, y0, x1, y1, 1.6), 31, 33, gold, 0.6)),
     disc = (r0, r1, z0, z1) => {
@@ -631,8 +650,21 @@ function flatRoof() {
   bar(-8, -63.4, 8, -18);
   bar(-4.9, -67.2, 4.9, -60);
   [-5.2, 5.2].forEach(x =>
-    g.add(nail(x, -60.2, 33, false, 0.7), box(0.7, 28, 0.3, x * 0.69, -41, 33.05, black)),
+    g.add(nail(x, -60.2, 33, false, 0.7), box(0.7, 28, 0.3, x * 0.69, -47.5, 33.05, black)),
   );
+  /* Pfeil: dorthin schieben = zu */
+  const arrow = mesh(
+    new T.ShapeGeometry(
+      polygon([
+        [0, -31],
+        [4, -25],
+        [-4, -25],
+      ]),
+    ),
+    goldDeep,
+  );
+  arrow.position.z = 33.05;
+  g.add(arrow);
   disc(23, 0, 31, 33);
   disc(23, 20.6, 32.5, 34.4);
   disc(14.5, 9.6, 32.5, 35);
@@ -692,7 +724,7 @@ export function buildChest({ flat, drawer }) {
     group,
     inBox,
     inLid,
-    floor: drawer ? -38.8 : -22.8,
+    floor: drawer ? -38.8 : -23.8,
     boxParts: [box3, pulled].filter(Boolean),
     lidParts: [hinge],
     open: deg => (hinge.rotation.x = (-deg * Math.PI) / 180),

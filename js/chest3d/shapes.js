@@ -46,13 +46,18 @@ let kit;
 /** Holz in drei Tönen, Innenholz und Gold. Wird einmal angelegt und von allen Truhen benutzt. */
 export function materials() {
   if (kit) return kit;
+  const flat = c => comic(c, { light: c, mid: c, dark: c });
   const grain = woodGrain(),
     wood = color => comic(color, { grain, light: color });
   return (kit = {
     wood: [wood('#c47d42'), wood('#b9713a'), wood('#ad6731')],
     inner: wood('#9c5f33'),
     gold: comic('#f7c331', { light: '#ffe993', mid: '#e2a820', dark: '#b98214' }),
-    black: comic('#3a2208', { light: '#3a2208', mid: '#3a2208', dark: '#3a2208' }),
+    goldDeep: flat('#8f6410'),
+    red: comic('#e8402f'),
+    redDeep: flat('#c22d1e'),
+    redHole: flat('#5e120b'),
+    black: flat('#3a2208'),
     paper: comic('#fff8e6', { light: '#fff8e6' }),
   });
 }
