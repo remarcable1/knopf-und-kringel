@@ -130,10 +130,12 @@
 
 /* Anflug von rechts, kurz vor der Truhe erschrickt die Möwe */
 .swoop .fly,
+.spook .fly,
 .steal .fly {
   bottom: calc(100% - var(--y) + var(--high));
 }
-.swoop .fly {
+.swoop .fly,
+.spook .fly {
   animation-name: swoop;
 }
 @keyframes swoop {
@@ -301,4 +303,31 @@
   73% {
     transform: translateY(0) rotate(-4deg);
   }
+}
+
+/* Nebelbucht: Die Möwe ist nur ein Schatten, bis eine Figur sie entdeckt */
+.at2 .raid .fly path {
+  animation: fog var(--time) both;
+}
+.at2 .raid .fly .wing {
+  animation:
+    flap 0.28s ease-in-out infinite alternate,
+    fog var(--time) both;
+}
+@keyframes fog {
+  0%,
+  48% {
+    fill: #7d95ab;
+    opacity: 0.55;
+  }
+  54%,
+  to {
+    opacity: 1;
+  }
+}
+
+/* Geisterinsel: Solange der kleine Geist spukt, macht der große in der Landschaft Pause */
+.bbox:has(.spook) .a-ghost {
+  animation-name: none;
+  opacity: 0;
 }

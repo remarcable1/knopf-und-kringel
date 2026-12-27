@@ -146,8 +146,8 @@ export function guide(x) {
   if (cover(x)) return '';
   const [who, mood] = speaker(x);
   return app.route.win && app.route.win.coin > 0
-    ? `${figure(0, 'happy', 'f')}${figure(1, 'happy', 'f two')}${gull('flee')}`
-    : figure(who, mood, 'f');
+    ? `${figure(0, 'happy', 'f', x.lv)}${figure(1, 'happy', 'f two', x.lv)}${gull('flee')}`
+    : figure(who, mood, 'f', x.lv);
 }
 
 const head = (title, text, lead = '') =>

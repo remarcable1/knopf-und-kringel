@@ -87,6 +87,7 @@ export const de = {
   stick: 'Riegel {n}',
   coinLeft: 'Noch möglich: {c}',
   shoo: ['Husch!', 'Halt!', 'Weg da!'],
+  boo: 'Buh!',
   clearH: 'Mach die Truhe leer',
   clearP: 'Klapp sie ganz auf und nimm alle Riegel heraus. Das Schloss zeigt zu dir.',
   clearGo: 'Ist leer',

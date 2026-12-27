@@ -357,6 +357,20 @@ describe('Durchspielen', { concurrency: 4 }, () => {
       assert.equal(await a.page.locator('#raid .fly').count(), 1, 'nie zwei Szenen auf einmal');
     }
     await a.page.waitForSelector('#guide.scold .shoo');
+    const wrong = await a.page.evaluate(async () => {
+      const { figure } = await import('./js/ui/crew.js'),
+        moods = ['hello', 'happy', 'point', 'look', 'think', 'worry', 'shoo'];
+      return [0, 1, 2, 3, 4].flatMap(lv =>
+        [0, 1].flatMap(who =>
+          moods.filter(m => {
+            const box = document.createElement('div');
+            box.innerHTML = figure(who, m, 'f', lv);
+            return !box.querySelector(`svg.o${lv}`) || /undefined|NaN/.test(box.innerHTML);
+          }),
+        ),
+      );
+    });
+    assert.deepEqual(wrong, [], 'jede Figur hat auf jeder Insel jede Stimmung');
     await a.tap('[data-act=cleared]');
     await a.tap('[data-act=placed]');
     const under = await a.page.evaluate(() => {

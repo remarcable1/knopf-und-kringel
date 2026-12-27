@@ -88,6 +88,7 @@ export const en = {
   stick: 'Bar {n}',
   coinLeft: 'You can still win: {c}',
   shoo: ['Shoo!', 'Stop!', 'Go away!'],
+  boo: 'Boo!',
   clearH: 'Empty the chest',
   clearP: 'Open it all the way and take out every bar. The lock faces you.',
   clearGo: 'It’s empty',

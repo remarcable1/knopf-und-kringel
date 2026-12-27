@@ -51,13 +51,15 @@ const CAPTAIN_ARMS = {
 };
 CAPTAIN_ARMS.look = CAPTAIN_ARMS.point;
 CAPTAIN_ARMS.shoo = CAPTAIN_ARMS.happy;
+/* zeigt und hält dabei das Fernrohr */
+CAPTAIN_ARMS.spot = [CAPTAIN_ARMS.point[0], CAPTAIN_ARMS.hello[1]];
 
 /**
  * Käpt'n Knopf: ein runder Goldknopf in blauer Kapitänsjacke, mit Schnurrbart und Dreispitz.
- * mood: hello, happy, point, look, think, worry, shoo (verscheucht Möwen)
+ * mood: hello, happy, point, look, think, worry, shoo (verscheucht Möwen), spot (mit Fernrohr)
  */
 export const captain = (cls = '', mood = 'hello') => {
-  const face = mood === 'point' ? 'look' : mood,
+  const face = mood === 'point' || mood === 'spot' ? 'look' : mood,
     arms = CAPTAIN_ARMS[mood] || CAPTAIN_ARMS.hello,
     front = mood === 'think' || mood === 'worry';
   return `<svg class="fig ${cls}" viewBox="0 0 192 190" aria-hidden="true">

@@ -3,6 +3,7 @@
    bleibt weg, wenn „Bewegte Bilder“ aus ist. */
 
 import { coin, gull } from '../art/figures.js';
+import { ghost } from '../art/outfits.js';
 import { taskPhase } from '../core/progress.js';
 import { app, calm } from '../core/state.js';
 import { TASKS } from '../core/tasks.js';
@@ -74,13 +75,18 @@ const SCENES = {
   /* Die Möwe fliegt an und will hinter die Truhe */
   swoop: {
     place: besideChest,
-    html: who => `${gull('fly', false)}<i class="guard">${figure(who, 'shoo')}${word()}</i>`,
+    html: (who, lv) => `${gull('fly', false)}<i class="guard">${figure(who, 'shoo', '', lv)}${word()}</i>`,
   },
   /* Die Möwe hat schon eine Münze und lässt sie vor Schreck fallen */
   steal: {
     place: besideChest,
-    html: who =>
-      `${gull('fly', false)}<i class="loot">${coin(3)}</i><i class="guard">${figure(who, 'shoo')}${word()}</i>`,
+    html: (who, lv) =>
+      `${gull('fly', false)}<i class="loot">${coin(3)}</i><i class="guard">${figure(who, 'shoo', '', lv)}${word()}</i>`,
+  },
+  /* Auf der Geisterinsel hilft ein kleiner Geist */
+  spook: {
+    place: besideChest,
+    html: () => `${gull('fly', false)}<i class="guard">${ghost()}<b class="shoo">${t('boo')}</b></i>`,
   },
   sneak: { place: behindCard, html: () => gull('fly', false) },
 };
@@ -101,7 +107,7 @@ function finish() {
 function scold(scene) {
   const g = $('guide');
   if (current !== scene || !g) return;
-  patch(g, figure(scene.who, 'shoo', 'f') + word());
+  patch(g, figure(scene.who, 'shoo', 'f', TASKS[app.route.i].lv) + word());
   g.style.setProperty('--time', `${LENGTH}ms`);
   g.classList.add('scold');
 }
@@ -131,7 +137,7 @@ export function raid(name) {
     who = speaker(TASKS[route.i])[0],
     scolds = name === 'sneak';
   /* Neben der Truhe hilft immer die Figur, die gerade nicht auf der Karte steht */
-  el.innerHTML = SCENES[name].html(1 - who);
+  el.innerHTML = SCENES[name].html(1 - who, TASKS[route.i].lv);
   current = { el, scolds, route, who, end: setTimeout(finish, LENGTH) };
   if (scolds) setTimeout(scold, LENGTH * NOTICED, current);
   round++;
@@ -144,12 +150,14 @@ export function raidCheck() {
   if (app.route !== current.route || !allowed() || speaker(TASKS[app.route.i])[0] !== current.who) finish();
 }
 
-const ORDER = ['swoop', 'sneak', 'steal'];
+const ORDER = ['swoop', 'sneak', 'steal'],
+  GHOSTLY = ['spook', 'sneak', 'spook', 'steal'];
 
 function next() {
   if (!current && allowed()) {
-    const i = round % ORDER.length;
-    if (!raid(ORDER[i])) raid(ORDER[(i + 1) % ORDER.length]);
+    const order = TASKS[app.route.i].lv === 4 ? GHOSTLY : ORDER,
+      i = round % order.length;
+    if (!raid(order[i])) raid(order[(i + 1) % order.length]);
   }
   plan(PAUSE);
 }

@@ -414,3 +414,84 @@ html.dark .land .l-sky {
     transform: scaleY(0.45);
   }
 }
+
+/* Die Figuren auf den Inseln, gezeichnet in js/art/outfits.js. Nebelbucht: nach Möwen Ausschau halten */
+.guide .f.o2,
+.talk > .fig.o2 {
+  animation: scan 7s ease-in-out infinite;
+}
+@keyframes scan {
+  0%,
+  12%,
+  88%,
+  to {
+    transform: rotate(-5deg);
+  }
+  38%,
+  62% {
+    transform: translateX(5%) rotate(7deg);
+  }
+}
+.glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glow 1.8s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from {
+    transform: scale(0.86);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+/* Vulkaninsel: schwitzen */
+.drip {
+  animation: drip 2.8s ease-in infinite both;
+}
+.drip.d2 {
+  animation-delay: -1.3s;
+}
+@keyframes drip {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  15%,
+  55% {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translateY(46px);
+    opacity: 0;
+  }
+}
+/* Geisterinsel: immer wieder zittern, mit Pausen */
+.guide .f.o4,
+.talk > .fig.o4 {
+  animation: shiver 4.2s linear infinite;
+}
+@keyframes shiver {
+  0%,
+  4%,
+  8%,
+  12%,
+  16%,
+  20%,
+  24% {
+    transform: translateX(-2%);
+  }
+  2%,
+  6%,
+  10%,
+  14%,
+  18%,
+  22% {
+    transform: translateX(2%);
+  }
+  27%,
+  to {
+    transform: none;
+  }
+}
