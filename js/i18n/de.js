@@ -2,6 +2,7 @@
 export const de = {
   /* Geschichte und Start */
   tagline: 'Die App zu deiner Schatztruhe',
+  about: 'die App zu deiner Schatztruhe. Sie erzählt die Geschichte, zeigt den Aufbau und gibt Tipps.',
   w1H: 'Die Möwen kommen!',
   w1P: 'Käpt’n Knopf und Krake Ringel haben auf fünf Inseln Schätze gefunden. Aber freche Möwen klauen alles, was glitzert! Hilf den beiden, die Schätze in der Truhe zu sichern.',
   w1Go: 'Ich helfe mit!',

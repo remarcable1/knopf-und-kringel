@@ -1,5 +1,6 @@
-import { LEVEL_COLORS } from '../config.js';
+import { LEVEL_COLORS, manifestFile, NAME } from '../config.js';
 import { app, calm } from '../core/state.js';
+import { t } from '../i18n/index.js';
 
 export const colorOf = n => app.data.colors[n - 1] || '#888888';
 
@@ -22,6 +23,17 @@ export function setUiz() {
   r.setProperty('--vw', (w / z).toFixed(1) + 'px');
 }
 
+/** Titel, Name und Beschreibung für Browser und Startbildschirm in der gewählten Sprache. */
+function applyLang() {
+  const { lang } = app.data,
+    set = (q, key, value) => document.querySelector(q)?.setAttribute(key, value);
+  document.documentElement.lang = lang;
+  document.title = NAME[lang];
+  set('meta[name=apple-mobile-web-app-title]', 'content', NAME[lang]);
+  set('meta[name=description]', 'content', `${NAME[lang]}: ${t('about')}`);
+  set('link[rel=manifest]', 'href', manifestFile(lang));
+}
+
 export function applyTheme() {
   setUiz();
   const dark =
@@ -29,7 +41,7 @@ export function applyTheme() {
     (app.data.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches);
   document.documentElement.classList.toggle('dark', dark);
   document.documentElement.classList.toggle('calm', calm());
-  document.documentElement.lang = app.data.lang;
+  applyLang();
   const m = document.querySelector('meta[name=theme-color]');
   if (m) m.content = dark ? '#0b2a3c' : '#0f7f9c';
 }

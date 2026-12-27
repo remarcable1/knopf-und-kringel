@@ -38,7 +38,7 @@ Die App ist eine Web-App ohne Framework und ohne Build-Schritt. Was hier liegt, 
 
 1. Datei ändern. Neue Texte immer in allen vier Sprachen ergänzen.
 2. In `js/config.js` die `APP_VERSION` erhöhen. Ohne neue Version bekommen installierte Apps die Änderung nicht.
-3. `npm run release` trägt Version, Dateiliste und Namen in `sw.js`, `index.html` und `manifest.webmanifest` ein.
+3. `npm run release` trägt Version, Dateiliste und Namen in `sw.js`, `index.html` und den vier Dateien `manifest*.webmanifest` ein (je Sprache eine).
 4. `npm test` prüft Schätze, Texte und Dateiliste. `npm run test:e2e` spielt alle Schätze im Browser durch.
 
 `npm start` startet die App zum Ausprobieren auf dem eigenen Computer. Ein Doppelklick auf `index.html` reicht nicht, weil Browser Module nur über eine Adresse laden.

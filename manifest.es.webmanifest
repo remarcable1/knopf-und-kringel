@@ -1,0 +1,32 @@
+{
+  "name": "Botón y Anilla",
+  "short_name": "Botón y Anilla",
+  "description": "La app de tu cofre del tesoro. Cuenta la historia, enseña cómo prepararlo y da pistas.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#8edbea",
+  "theme_color": "#0f7f9c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "es"
+}

@@ -2,6 +2,7 @@
 export const es = {
   /* Geschichte und Start */
   tagline: 'La app de tu cofre del tesoro',
+  about: 'la app de tu cofre del tesoro. Cuenta la historia, enseña cómo prepararlo y da pistas.',
   w1H: '¡Que vienen las gaviotas!',
   w1P: 'El Capitán Botón y la pulpita Anilla han encontrado tesoros en cinco islas. ¡Pero unas gaviotas traviesas se llevan todo lo que brilla! Ayúdales a guardar los tesoros en el cofre.',
   w1Go: '¡Yo ayudo!',
@@ -197,7 +198,7 @@ export const es = {
     '¿Cada barra está plana en su fila?',
     '¿Las barras de la tapa están abajo del todo?',
     '¿Todas las barras están igual que en el dibujo?',
-    '¿Está abierto el cierre dorado de la tapa?',
+    '¿Está abierto el pestillo dorado de la tapa?',
   ],
   entryOkGo: 'Voy a mirar',
 

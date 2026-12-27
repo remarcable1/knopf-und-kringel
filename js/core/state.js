@@ -10,17 +10,20 @@ export function load() {
   return normalize(s);
 }
 
+/** Deutsch, Französisch oder Spanisch, wenn das Gerät so eingestellt ist. Für alle anderen Englisch. */
+export function deviceLang() {
+  const l = String(navigator.language || '')
+    .slice(0, 2)
+    .toLowerCase();
+  return LANGS.includes(l) ? l : 'en';
+}
+
 /** Repariert unvollständige oder beschädigte Spielstände. */
 export function normalize(s) {
   const hex = c => /^#[0-9a-f]{6}$/i.test(c || '');
   if (!Array.isArray(s.colors) || s.colors.length !== 10 || !s.colors.every(hex))
     s.colors = DEF_COLORS.slice();
-  if (!LANGS.includes(s.lang)) {
-    const l = String(navigator.language || 'en')
-      .slice(0, 2)
-      .toLowerCase();
-    s.lang = LANGS.includes(l) ? l : 'en';
-  }
+  if (!LANGS.includes(s.lang)) s.lang = deviceLang();
   if (!['auto', 'light', 'dark'].includes(s.theme)) s.theme = 'auto';
   s.motion = s.motion !== false;
   const fix = s.cardPrint && typeof s.cardPrint === 'object' ? s.cardPrint : {};

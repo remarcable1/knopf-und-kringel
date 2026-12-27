@@ -163,6 +163,37 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await a.close();
   });
 
+  test('Sprache: Deutsch, Französisch und Spanisch nach dem Gerät, sonst Englisch, die eigene Wahl bleibt', async () => {
+    for (const [locale, lang, name] of [
+      ['de-AT', 'de', 'Knopf & Ringel'],
+      ['es-MX', 'es', 'Botón y Anilla'],
+      ['fr-CA', 'fr', 'Bouton & Annelle'],
+      ['en-US', 'en', 'Button & Ringlet'],
+      ['it-IT', 'en', 'Button & Ringlet'],
+      ['pl', 'en', 'Button & Ringlet'],
+    ]) {
+      const context = await browser.newContext({ locale, serviceWorkers: 'block' });
+      const page = await context.newPage();
+      await page.goto(url);
+      await page.waitForSelector('.welcome');
+      const seen = () =>
+        page.evaluate(() =>
+          [
+            document.documentElement.lang,
+            document.title,
+            fetch(document.querySelector('link[rel=manifest]').href).then(r => r.json()),
+          ].reduce(async (all, x) => [...(await all), await x], Promise.resolve([])),
+        );
+      const [is, title, manifest] = await seen();
+      assert.deepEqual([is, title, manifest.name, manifest.lang], [lang, name, name, lang], locale);
+      await page.click('.langs [data-l=fr]');
+      await page.reload();
+      await page.waitForSelector('.welcome');
+      assert.equal((await seen())[0], 'fr', locale);
+      await context.close();
+    }
+  });
+
   test('Kein Erwachsener da: Die Schatzkarte erinnert ans Einrichten und ans Drucken', async () => {
     const a = await open();
     await a.tap('.wcard [data-act=wStep]');

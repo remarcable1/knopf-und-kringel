@@ -1,6 +1,6 @@
 /* Service Worker: speichert die komplette App auf dem Gerät, damit sie ohne Internet läuft.
    VERSION und FILES schreibt "npm run release" (tools/release.mjs). Nicht von Hand ändern. */
-const VERSION = '1.11';
+const VERSION = '1.12';
 const FILES = [
   './',
   './assets/fonts/fredoka-latin-wght-normal.woff2',
@@ -114,6 +114,9 @@ const FILES = [
   './js/views/task-sheets.js',
   './js/views/task.js',
   './js/views/welcome.js',
+  './manifest.en.webmanifest',
+  './manifest.es.webmanifest',
+  './manifest.fr.webmanifest',
   './manifest.webmanifest',
 ];
 

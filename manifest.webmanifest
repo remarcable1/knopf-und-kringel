@@ -1,7 +1,7 @@
 {
   "name": "Knopf & Ringel",
   "short_name": "Knopf & Ringel",
-  "description": "Die App zu deiner Schatztruhe: erzählt die Geschichte, zeigt den Aufbau und gibt Tipps.",
+  "description": "Die App zu deiner Schatztruhe. Sie erzählt die Geschichte, zeigt den Aufbau und gibt Tipps.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -3,7 +3,13 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NAME } from '../js/config.js';
+import { LANGS, NAME, manifestFile } from '../js/config.js';
+import { de } from '../js/i18n/de.js';
+import { en } from '../js/i18n/en.js';
+import { es } from '../js/i18n/es.js';
+import { fr } from '../js/i18n/fr.js';
+
+const ABOUT = { de: de.about, en: en.about, fr: fr.about, es: es.about };
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = file => readFileSync(join(root, file), 'utf8');
@@ -17,7 +23,7 @@ export const appFiles = () =>
   [
     './',
     './index.html',
-    './manifest.webmanifest',
+    ...LANGS.map(manifestFile),
     ...readdirSync(root)
       .filter(f => /^icon-[\w-]+\.png$/.test(f))
       .map(f => `./${f}`),
@@ -40,16 +46,27 @@ export const expected = () => ({
         .map(f => `  '${f}',\n`)
         .join('')}];`,
     ),
+  /* Solange die App noch nicht läuft, steht alles auf Englisch da. Danach gilt die Sprache des Geräts. */
   'index.html': read('index.html')
-    .replace(/<title>[^<]*</, `<title>${html(NAME.de)}<`)
-    .replace(/(apple-mobile-web-app-title" content=")[^"]*/, `$1${html(NAME.de)}`)
-    .replace(/(name="description"\s+content=")[^:"]*/, `$1${html(NAME.de)}`),
-  'manifest.webmanifest':
-    JSON.stringify(
-      { ...JSON.parse(read('manifest.webmanifest')), name: NAME.de, short_name: NAME.de },
-      null,
-      2,
-    ) + '\n',
+    .replace(/<title>[^<]*</, `<title>${html(NAME.en)}<`)
+    .replace(/(apple-mobile-web-app-title" content=")[^"]*/, `$1${html(NAME.en)}`)
+    .replace(/(name="description"\s+content=")[^"]*/, `$1${html(`${NAME.en}: ${ABOUT.en}`)}`),
+  ...Object.fromEntries(
+    LANGS.map(lang => [
+      manifestFile(lang).slice(2),
+      JSON.stringify(
+        {
+          ...JSON.parse(read('manifest.webmanifest')),
+          name: NAME[lang],
+          short_name: NAME[lang],
+          description: ABOUT[lang][0].toUpperCase() + ABOUT[lang].slice(1),
+          lang,
+        },
+        null,
+        2,
+      ) + '\n',
+    ]),
+  ),
 });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

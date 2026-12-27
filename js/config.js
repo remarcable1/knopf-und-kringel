@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.11';
+export const APP_VERSION = '1.12';
 
 /* Der Name des Spiels. Er steht nur hier. "npm run release" trägt ihn auch in index.html und das Manifest ein. */
 export const NAME = {
@@ -79,6 +79,9 @@ export const LEVEL_COLORS = [
 ];
 
 export const LANGS = ['de', 'en', 'fr', 'es'];
+
+/** Je Sprache eine Datei mit Name und Beschreibung für den Startbildschirm. */
+export const manifestFile = lang => `./manifest${lang === 'de' ? '' : '.' + lang}.webmanifest`;
 
 export const KEY = 'schatztruhe1';
 
