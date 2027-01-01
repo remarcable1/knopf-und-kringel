@@ -1,6 +1,6 @@
 import { captain, octopus } from './figures.js';
 
-/* Das Logo: Käpt'n Knopf und Krake Kringel schauen aus der Truhe. Das Schloss ist ein Knopf in einem Ring. */
+/* Das Logo: Käpt'n Knopf und Krake Ringel schauen aus der Truhe. Das Schloss ist ein Knopf in einem Ring. */
 
 const WOOD = '#b5652f',
   DARK = '#7b3e19',

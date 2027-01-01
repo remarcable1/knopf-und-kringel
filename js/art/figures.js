@@ -1,4 +1,4 @@
-/* Zeichnungen für die Geschichte: Käpt'n Knopf, Krake Kringel, die Möwen, fünf Inseln und die Münzen. */
+/* Zeichnungen für die Geschichte: Käpt'n Knopf, Krake Ringel, die Möwen, fünf Inseln und die Münzen. */
 
 const INK = '#2b1b3d';
 
@@ -83,7 +83,7 @@ const sucker = (x, y, r = 4) =>
 const goldRing = (x, y) =>
   `<circle cx="${x}" cy="${y + 2}" r="17" fill="none" stroke="#b87a08" stroke-width="9"/><circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#ffd257" stroke-width="8"/><path d="M${x - 12} ${y - 8}a14 14 0 0 1 8-6" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/>`;
 
-/* Außenarme: links im Bild, rechts im Bild. Nur beim Jubeln hält Kringel den Goldring hoch. */
+/* Außenarme: links im Bild, rechts im Bild. Nur beim Jubeln hält Ringel den Goldring hoch. */
 const OCTO_ARMS = {
   hello: [
     'M58 124c-10 22-24 32-38 26-10-5-8-18 2-18',
@@ -141,7 +141,7 @@ const OCTO_ARMS = {
 OCTO_ARMS.think = OCTO_ARMS.look = OCTO_ARMS.hello;
 OCTO_ARMS.shoo = OCTO_ARMS.happy.map((part, i) => (i === 2 ? null : part));
 
-/** Krake Kringel: Saugnäpfe und Kopfschmuck sind Ringe. mood wie beim Käpt'n. */
+/** Krake Ringel: Saugnäpfe und Kopfschmuck sind Ringe. mood wie beim Käpt'n. */
 export const octopus = (cls = '', mood = 'hello') => {
   const [left, right, ringAt, sl, sr] = OCTO_ARMS[mood] || OCTO_ARMS.hello,
     face = mood === 'point' ? 'look' : mood;

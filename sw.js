@@ -1,6 +1,6 @@
 /* Service Worker: speichert die komplette App auf dem Gerät, damit sie ohne Internet läuft.
    VERSION und FILES schreibt "npm run release" (tools/release.mjs). Nicht von Hand ändern. */
-const VERSION = '1.13';
+const VERSION = '1.14';
 const FILES = [
   './',
   './assets/fonts/fredoka-latin-wght-normal.woff2',
@@ -122,7 +122,7 @@ const FILES = [
 
 /* Der Anfang des Namens bleibt gleich. So räumt jede Version ihre Vorgänger auf.
    Apps unter anderen Adressen derselben Seite haben einen eigenen Anfang. */
-const PREFIX = 'knopf-und-kringel-';
+const PREFIX = 'knopf-und-ringel-';
 const CACHE = `${PREFIX}v${VERSION}`;
 
 self.addEventListener('install', event => {

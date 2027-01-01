@@ -1,8 +1,8 @@
-export const APP_VERSION = '1.13';
+export const APP_VERSION = '1.14';
 
 /* Der Name des Spiels. Er steht nur hier. "npm run release" trägt ihn auch in index.html und das Manifest ein. */
 export const NAME = {
-  de: 'Knopf & Kringel',
+  de: 'Knopf & Ringel',
   en: 'Button & Ringlet',
   fr: 'Bouton & Annelle',
   es: 'Botón y Anilla',

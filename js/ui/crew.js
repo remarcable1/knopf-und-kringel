@@ -2,7 +2,7 @@ import { captain, octopus } from '../art/figures.js';
 import { dressed } from '../art/outfits.js';
 import { t } from '../i18n/index.js';
 
-/* Käpt'n Knopf (0) kümmert sich um die Truhe, Krake Kringel (1) um den Deckel. */
+/* Käpt'n Knopf (0) kümmert sich um die Truhe, Krake Ringel (1) um den Deckel. */
 /* Mit lv sind sie passend zur Insel ausgerüstet. */
 export const figure = (who, mood, cls = '', lv) =>
   lv === undefined ? (who ? octopus : captain)(cls, mood) : dressed(who, mood, cls, lv);
